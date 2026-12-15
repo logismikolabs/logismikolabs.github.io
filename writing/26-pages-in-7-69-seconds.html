@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>26 pages in 7.69 seconds: benchmarking screencap | Logismiko Labs</title>
-  <meta name="description" content="Measured benchmarks for screencap v0.3.0: auto-discovery of 26 pages in 6.39 s, concurrent desktop capture in 7.69 s, and 78 multi-viewport shots in 29.65 s, with method and rerun commands." />
+  <meta name="description" content="Measured benchmarks for screencap v0.1.0: auto-discovery of 26 pages in 6.39 s, concurrent desktop capture in 7.69 s, and 78 multi-viewport shots in 29.65 s, with method and rerun commands." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#0b1220" />
   <link rel="canonical" href="https://logismikolabs.github.io/writing/26-pages-in-7-69-seconds.html" />
@@ -38,7 +38,7 @@
       <div class="container">
         <p class="eyebrow">screencap · Benchmarks</p>
         <h1>26 pages in 7.69 seconds</h1>
-        <p class="meta">December 15, 2026 · Measured December 14, 2026 with screencap v0.3.0</p>
+        <p class="meta">December 15, 2026 · Measured December 14, 2026 with screencap v0.1.0</p>
         <p class="lede">
           <a href="https://github.com/logismikolabs/screencap">screencap</a> captures screenshots
           across every page of a web app. This post publishes the numbers behind that claim:
@@ -49,7 +49,7 @@
         <h2>The setup</h2>
         <p>
           Target: <code>https://awesome-apps.amplify.app/</code>, a production marketing and
-          app-shell site with 26 live pages at measurement time. Tool: screencap v0.3.0 with
+          app-shell site with 26 live pages at measurement time. Tool: screencap v0.1.0 with
           Playwright 1.66.0 (Chromium, headless) on Node.js v24.22.3 under Windows. Discovery
           combined in-browser link crawling with <code>sitemap.xml</code> lookup; capture runs
           reused the discovered URL list so the timings isolate screenshotting from crawling.
@@ -109,7 +109,7 @@
         </p>
 
         <h2>Rerun it yourself</h2>
-        <pre><code>npm install https://github.com/logismikolabs/screencap/releases/download/v0.3.0/screencap-0.3.0.tgz
+        <pre><code>npm install https://github.com/logismikolabs/screencap/releases/download/v0.1.0/screencap-0.1.0.tgz
 npx playwright install chromium
 npx screencap --url https://awesome-apps.amplify.app/ --viewports desktop,mobile --out ./screenshots</code></pre>
         <p>
