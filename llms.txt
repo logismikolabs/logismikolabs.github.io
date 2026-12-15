@@ -13,6 +13,19 @@
 - screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.github.io/screencheck/ Repository: https://github.com/logismikolabs/screencheck
 - pngtool: Pure-Node PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling for screenshots. Zero dependencies, extracted from screencheck. Docs: https://logismikolabs.github.io/pngtool/ Repository: https://github.com/logismikolabs/pngtool
 
+## Services
+
+- Android Development
+- iOS Development
+- Mobile Application Development
+- Web Development
+- Web Design
+- Cloud Application Development
+- SaaS Development
+- Custom Software Development
+- Application Development
+- Software Testing
+
 ## Writing
 
 - https://logismikolabs.github.io/writing/26-pages-in-7-69-seconds.html (screencap benchmarks: 26 pages in 7.69 s at concurrency 4)
