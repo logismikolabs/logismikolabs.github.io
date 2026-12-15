@@ -1,0 +1,20 @@
+# Logismiko Labs
+
+> Measured tools for shipping software: open-source engineering standards, CLI tools, and automation libraries designed for production verification. Fast, measurable, and zero-fluff.
+
+- Website: https://logismikolabs.github.io/
+- GitHub: https://github.com/logismikolabs
+- Contact: logismikolabs@gmail.com
+
+## Projects
+
+- mobile-engineering-standards: Measurable production standards for Android and iOS apps (universal budgets, store rules, five stack tracks), with a doctor CLI, agent skill, and GitHub Action. Docs: https://logismikolabs.github.io/mobile-engineering-standards/ Repository: https://github.com/logismikolabs/mobile-engineering-standards
+- screencap: Playwright-powered TypeScript library and CLI to auto-discover pages (link crawling, sitemap.xml, robots.txt) and capture screenshots across desktop, tablet, and mobile viewports. Docs: https://logismikolabs.github.io/screencap/ Repository: https://github.com/logismikolabs/screencap
+- screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.github.io/screencheck/ Repository: https://github.com/logismikolabs/screencheck
+- pngtool: Pure-Node PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling for screenshots. Zero dependencies, extracted from screencheck. Docs: https://logismikolabs.github.io/pngtool/ Repository: https://github.com/logismikolabs/pngtool
+
+## Writing
+
+- https://logismikolabs.github.io/writing/26-pages-in-7-69-seconds.html (screencap benchmarks: 26 pages in 7.69 s at concurrency 4)
+- https://logismikolabs.github.io/writing/deterministic-market-data.html (deterministic synthetic market data benchmarks)
+- https://logismikolabs.github.io/writing/mobile-budgets.html (universal mobile budgets and the budget calculator)
