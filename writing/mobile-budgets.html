@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budgets a store delivery size can actually meet | Logismiko Labs</title>
+  <meta name="description" content="Universal mobile budgets from the Mobile Engineering Standards: under 15 MB simple and 25 MB medium store delivery size, 2.5 s cold start, piloted versus draft stack tracks, and an interactive calculator." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.github.io/writing/mobile-budgets.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Budgets a store delivery size can actually meet" />
+  <meta property="og:description" content="15 MB and 25 MB delivery tiers, reference devices, and honest piloted-versus-draft labels." />
+  <meta property="og:url" content="https://logismikolabs.github.io/writing/mobile-budgets.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../#projects">Projects</a>
+        <a href="./">Writing</a>
+        <a href="https://github.com/logismikolabs">GitHub</a>
+        <a href="mailto:logismikolabs@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="container">
+        <p class="eyebrow">Mobile Engineering Standards</p>
+        <h1>Budgets a store delivery size can actually meet</h1>
+        <p class="meta">December 15, 2026 · From the Mobile Engineering Standards, v0.1.0</p>
+        <p class="lede">
+          The <a href="https://github.com/logismikolabs/mobile-engineering-standards">Mobile
+          Engineering Standards</a> set five universal budgets for production apps. They are
+          deliberately few, numeric, and measured where users pay for them: at the store
+          delivery size, on low-end reference devices.
+        </p>
+
+        <h2>The five budgets</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric</th><th>Target</th></tr></thead>
+            <tbody>
+              <tr><td>Simple app download size</td><td>Under 15 MB</td></tr>
+              <tr><td>Medium app download size</td><td>Under 25 MB</td></tr>
+              <tr><td>Cold startup on the reference device</td><td>Under 2.5 s</td></tr>
+              <tr><td>Animation</td><td>60 FPS target on the reference device</td></tr>
+              <tr><td>Critical crashes</td><td>Zero known</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Reference devices are a Galaxy A15 class Android phone and an iPhone 12. The size
+          budgets apply to <strong>store delivery size</strong>: what users download after Play
+          splits the AAB or Apple thins the IPA. Raw artifact size is what CI measures, and the
+          standards keep the four sizes (raw artifact, universal artifact, store delivery,
+          installed) conceptually separate, because teams that report one as another end up
+          celebrating a number nobody downloads.
+        </p>
+
+        <h2>Piloted tracks carry receipts; draft tracks carry targets</h2>
+        <p>
+          Five stack tracks ship with the standards. Expo/React Native is piloted, with
+          budgets verified on real projects. Capacitor is piloted for size, verified on
+          Universal TV Remote 1.1.8, with startup verification still pending. Native Android,
+          native iOS, and Flutter are draft: their numbers are goals to confirm on first
+          adoption, never measured results. The distinction stays visible in the tooling
+          output, because a budget copied from a draft track deserves a verification task,
+          not quiet trust.
+        </p>
+
+        <h2>From budget to gate in one file</h2>
+        <p>
+          A budget nobody checks is a wish. Each project declares its numbers in a
+          <code>quality-gates.json</code> file (tier, maximum store delivery bytes, growth
+          threshold), and the <code>mes doctor</code> CLI enforces them: dependency policy,
+          asset validation, size gates against a per-artifact baseline, committed-secret
+          scans, and permission checks. Growth over 10% between releases triggers
+          investigation by default.
+        </p>
+        <p>
+          The same checks now run as a GitHub Action, so a pull request workflow needs no
+          tarball wiring:
+        </p>
+        <pre><code>- uses: logismikolabs/mobile-engineering-standards@main
+  with:
+    dir: .
+    artifact: artifacts/app.aab</code></pre>
+        <p>
+          The action writes a per-check table to the job summary and exposes the doctor exit
+          code plus a JSON report as outputs.
+        </p>
+
+        <h2>Try the calculator</h2>
+        <p>
+          Pick a stack, tier, and platforms on the
+          <a href="https://logismikolabs.github.io/mobile-engineering-standards/calculator/">budget calculator</a>
+          to see your budgets, stack track status, platform store checklist, and a starter
+          <code>quality-gates.json</code> you can copy into a project. Games and media-heavy
+          apps declare a custom budget in their README instead of pretending the tiers fit,
+          and the calculator says so.
+        </p>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Measured tools for shipping software.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

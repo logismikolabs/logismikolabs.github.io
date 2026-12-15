@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26 pages in 7.69 seconds: benchmarking screencap | Logismiko Labs</title>
+  <meta name="description" content="Measured benchmarks for screencap v0.3.0: auto-discovery of 26 pages in 6.39 s, concurrent desktop capture in 7.69 s, and 78 multi-viewport shots in 29.65 s, with method and rerun commands." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.github.io/writing/26-pages-in-7-69-seconds.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="26 pages in 7.69 seconds: benchmarking screencap" />
+  <meta property="og:description" content="Discovery in 6.39 s, concurrent desktop capture in 7.69 s, multi-viewport in 29.65 s. Method and rerun commands included." />
+  <meta property="og:url" content="https://logismikolabs.github.io/writing/26-pages-in-7-69-seconds.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../#projects">Projects</a>
+        <a href="./">Writing</a>
+        <a href="https://github.com/logismikolabs">GitHub</a>
+        <a href="mailto:logismikolabs@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="container">
+        <p class="eyebrow">screencap · Benchmarks</p>
+        <h1>26 pages in 7.69 seconds</h1>
+        <p class="meta">December 15, 2026 · Measured December 14, 2026 with screencap v0.3.0</p>
+        <p class="lede">
+          <a href="https://github.com/logismikolabs/screencap">screencap</a> captures screenshots
+          across every page of a web app. This post publishes the numbers behind that claim:
+          discovery, capture at two concurrency levels, and a three-viewport sweep, all
+          measured against one live site with zero failed captures.
+        </p>
+
+        <h2>The setup</h2>
+        <p>
+          Target: <code>https://awesome-apps.amplify.app/</code>, a production marketing and
+          app-shell site with 26 live pages at measurement time. Tool: screencap v0.3.0 with
+          Playwright 1.66.0 (Chromium, headless) on Node.js v24.22.3 under Windows. Discovery
+          combined in-browser link crawling with <code>sitemap.xml</code> lookup; capture runs
+          reused the discovered URL list so the timings isolate screenshotting from crawling.
+        </p>
+
+        <h2>The numbers</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Run</th><th>Work</th><th>Concurrency</th><th>Total</th><th>Average</th><th>Output</th><th>Failures</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Auto-discovery (crawl + sitemap)</td><td>26 pages found</td><td>1</td><td>6.39 s</td><td>246 ms/page</td><td>n/a</td><td>0</td></tr>
+              <tr><td>Desktop capture, sequential</td><td>26 shots at 1440x900</td><td>1</td><td>23.35 s</td><td>898 ms/page</td><td>8.76 MB</td><td>0</td></tr>
+              <tr><td>Desktop capture, concurrent</td><td>26 shots at 1440x900</td><td>4</td><td><strong>7.69 s</strong></td><td><strong>296 ms/page</strong></td><td>8.85 MB</td><td>0</td></tr>
+              <tr><td>Multi-viewport sweep</td><td>78 shots (desktop, tablet, mobile)</td><td>4</td><td>29.65 s</td><td>380 ms/shot</td><td>58.34 MB</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Raising concurrency from 1 to 4 cut the 26-page desktop capture from 23.35 s to
+          7.69 s, a 3.04x speedup. The multi-viewport sweep triples the shot count and still
+          lands under 30 seconds because captures for different viewports share the same
+          concurrency pool per viewport.
+        </p>
+
+        <h2>Why discovery is fast enough to ignore</h2>
+        <p>
+          Discovery took 6.39 s for 26 pages including full page loads for crawling. Two
+          details do most of the work. The crawler skips heavy asset requests (images, media,
+          fonts) and non-HTML responses, and sitemap URLs merge with crawled URLs before
+          deduplication, so pages reachable only through client-side routing still get found
+          without a second pass.
+        </p>
+
+        <h2>What these numbers do not prove</h2>
+        <ul>
+          <li>One site, one machine, one network path. A heavier app or a slower link will move every row.</li>
+          <li>Timings are wall-clock totals from the run manifest, not averages of repeated trials. Treat the second decimal as decoration.</li>
+          <li>Authenticated apps, forced waits (<code>waitForTimeout</code>), and stable-frame shooting all add time per page by design.</li>
+        </ul>
+        <p>
+          The numbers that stay stable across machines are the ratios: concurrency 4 is
+          roughly three times faster than sequential capture on the same machine, and
+          discovery costs about one capture pass.
+        </p>
+
+        <h2>Deterministic captures, on purpose</h2>
+        <p>
+          Speed only matters if the screenshots are comparable. screencap disables CSS
+          animations by default, and v0.2 added seeded per-page state, a frozen clock, and
+          stable-frame shooting that waits for two identical consecutive frames. Those
+          options exist so baseline screenshots and later runs diff on real changes instead
+          of clocks and hydration timing. The companion tool
+          <a href="https://github.com/logismikolabs/screencheck">screencheck</a> consumes the
+          same captures for pixel-diff baselines and visual review.
+        </p>
+
+        <h2>Rerun it yourself</h2>
+        <pre><code>npm install https://github.com/logismikolabs/screencap/releases/download/v0.3.0/screencap-0.3.0.tgz
+npx playwright install chromium
+npx screencap --url https://awesome-apps.amplify.app/ --viewports desktop,mobile --out ./screenshots</code></pre>
+        <p>
+          The manifest written to the output folder records per-shot duration, HTTP status,
+          and total time, so your rerun produces comparable evidence. Full method and options
+          live in the <a href="https://logismikolabs.github.io/screencap/">screencap documentation</a>
+          and the <a href="https://github.com/logismikolabs/screencap">GitHub repository</a>.
+        </p>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Measured tools for shipping software.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

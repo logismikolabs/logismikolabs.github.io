@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Writing: Logismiko Labs</title>
+  <meta name="description" content="Engineering notes from Logismiko Labs: measured benchmarks for screencap, deterministic synthetic market data, and mobile size budgets that fit store limits." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.github.io/writing/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Writing: Logismiko Labs" />
+  <meta property="og:description" content="Measured benchmarks, determinism notes, and mobile budgets from the Logismiko Labs bench." />
+  <meta property="og:url" content="https://logismikolabs.github.io/writing/" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../#projects">Projects</a>
+        <a href="./">Writing</a>
+        <a href="https://github.com/logismikolabs">GitHub</a>
+        <a href="mailto:logismikolabs@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="container">
+        <p class="eyebrow">Logismiko Labs · Writing</p>
+        <h1>Notes from the bench</h1>
+        <p class="lede">Short engineering posts backed by numbers we measured on our own tools. Each claim links to the method that produced it.</p>
+
+        <div class="post-list">
+          <section class="post-card">
+            <p class="post-date">December 15, 2026 · screencap</p>
+            <h2><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h2>
+            <p>How we benchmark full-app screenshot capture: discovery, sequential versus concurrent capture, and multi-viewport runs against a live 26-page site, with the commands to rerun it.</p>
+            <a href="./26-pages-in-7-69-seconds.html">Read the benchmark post</a>
+          </section>
+
+          <section class="post-card">
+            <p class="post-date">December 15, 2026 · deterministic data</p>
+            <h2><a href="./deterministic-market-data.html">Same seed, same candles</a></h2>
+            <p>Deterministic synthetic market data for testing trading software: 525,600 one-minute bars in 285 ms, hash-verified reproducibility, and why a seed belongs in a bug report.</p>
+            <a href="./deterministic-market-data.html">Read the determinism post</a>
+          </section>
+
+          <section class="post-card">
+            <p class="post-date">December 15, 2026 · mobile standards</p>
+            <h2><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></h2>
+            <p>Universal mobile budgets (15 MB simple, 25 MB medium, 2.5 s cold start), piloted versus draft stack tracks, and the calculator that turns them into a starter quality-gates.json.</p>
+            <a href="./mobile-budgets.html">Read the budgets post</a>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Measured tools for shipping software.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

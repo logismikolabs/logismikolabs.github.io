@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same seed, same candles: deterministic synthetic market data | Logismiko Labs</title>
+  <meta name="description" content="Deterministic synthetic market data with TapeMachine: 525,600 one-minute bars in 285 ms, hash-verified seed reproducibility, and generation benchmarks by interval and range." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.github.io/writing/deterministic-market-data.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Same seed, same candles: deterministic synthetic market data" />
+  <meta property="og:description" content="525,600 one-minute bars in 285 ms, and identical hashes for identical seeds. Benchmarks and method inside." />
+  <meta property="og:url" content="https://logismikolabs.github.io/writing/deterministic-market-data.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <nav class="nav-links">
+        <a href="../#projects">Projects</a>
+        <a href="./">Writing</a>
+        <a href="https://github.com/logismikolabs">GitHub</a>
+        <a href="mailto:logismikolabs@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <div class="container">
+        <p class="eyebrow">TapeMachine · Determinism</p>
+        <h1>Same seed, same candles</h1>
+        <p class="meta">December 15, 2026 · Measured with TapeMachine v0.17.1 on Node.js v24.22.3</p>
+        <p class="lede">
+          Trading software needs test data that behaves like a market and repeats like a
+          fixture. TapeMachine generates deterministic synthetic candles, quotes, ticks, and
+          a fake exchange across 142 instruments. Give it a seed, a symbol, an interval, and
+          a date range, and it returns the same bars every time, on every machine.
+        </p>
+
+        <h2>Generation is fast enough to inline in tests</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Symbol</th><th>Interval</th><th>Range</th><th>Bars</th><th>Time</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>AAPL</td><td>1m</td><td>1 year</td><td>97,530</td><td>64 ms</td></tr>
+              <tr><td>BTC/USD</td><td>1m</td><td>1 year</td><td><strong>525,600</strong></td><td><strong>285 ms</strong></td></tr>
+              <tr><td>BTC/USD</td><td>5m</td><td>1 year</td><td>105,120</td><td>317 ms</td></tr>
+              <tr><td>AAPL</td><td>1d</td><td>10 years</td><td>2,510</td><td>762 ms</td></tr>
+              <tr><td>EUR/USD</td><td>1d</td><td>10 years</td><td>2,609</td><td>2,824 ms</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          A full year of one-minute BTC/USD bars (525,600 bars, since crypto trades around
+          the clock) generates in 285 ms. Equity one-minute data skips weekends and after-hours
+          sessions, so AAPL produces 97,530 bars for the same year in 64 ms. Method: seed 42,
+          generation timed with a warmup run, median of three runs when a case finished under
+          250 ms, single run otherwise. Timings drift between machines; the point is the order
+          of magnitude, which puts dataset generation inside a unit test budget.
+        </p>
+
+        <h2>Reproducibility you can hash</h2>
+        <p>
+          Determinism claims deserve evidence stronger than two runs that look alike. We
+          generated AAPL daily candles for calendar 2026 twice with seed 42 and once with
+          seed 7, serialized each result, and hashed with SHA-256:
+        </p>
+        <pre><code>seed 42, run 1: 77da27c321e694fb...
+seed 42, run 2: 77da27c321e694fb...
+seed 7,  run 1: 0a3e0cc3408cf3b9...</code></pre>
+        <p>
+          Same seed, same hash, byte for byte. A different seed changes the series from the
+          first bars onward. That property turns a bug report into a recipe: symbol, interval,
+          range, and seed reproduce the exact dataset that broke, with no fixture files to
+          email around.
+        </p>
+
+        <h2>Why seeded data wins tests</h2>
+        <ul>
+          <li>Regression tests pin the seed and assert on aggregates (bar count, first close, range), so a generator change that alters output fails loudly instead of silently shifting expectations.</li>
+          <li>Backtest comparisons run identical inputs through old and new strategy code, which isolates logic changes from data changes.</li>
+          <li>Edge cases stay reachable: weekends, holidays, gaps, and zero-volume bars appear from the calendar model every run, not by luck.</li>
+        </ul>
+
+        <h2>Honest limits</h2>
+        <p>
+          Synthetic bars are calibrated to behave like the instruments they imitate; they carry
+          no order-book microstructure and no claim of matching any real session tick for tick.
+          Use TapeMachine where reproducibility matters (tests, demos, forward simulation) and
+          recorded market data where fidelity to a specific historical session matters. The two
+          goals need different data, and pretending one substitutes for the other is how
+          backtests learn to lie.
+        </p>
+
+        <div class="callout">
+          <p>
+            The same determinism discipline shows up in our web tooling: screencap freezes
+            clocks, seeds storage, and shoots stable frames so screenshots repeat exactly.
+            Read the <a href="./26-pages-in-7-69-seconds.html">capture benchmarks</a> for the
+            measured side of that work.
+          </p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Measured tools for shipping software.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
