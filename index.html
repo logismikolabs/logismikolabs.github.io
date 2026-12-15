@@ -161,6 +161,73 @@
       border: 1px solid var(--border-dark);
       display: block;
     }
+    .kit-subhead {
+      margin: 36px 0 14px;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .swatch {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .swatch-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+    .swatch-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.3;
+    }
+    .swatch-name { font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+    .swatch-hex { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: var(--slate); }
+    .kit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .kit-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .kit-preview {
+      height: 88px;
+      border-radius: 10px;
+      background: var(--panel-navy);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+    .kit-preview img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .kit-title { font-weight: 700; font-size: 0.96rem; color: var(--ink); }
+    .kit-desc { font-size: 0.84rem; color: var(--slate); margin-top: 2px; }
+    .kit-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: #0f766e;
+    }
 
     footer {
       background: var(--panel-navy);
@@ -178,6 +245,8 @@
 
     @media (max-width: 820px) {
       .projects { grid-template-columns: 1fr; }
+      .swatches { grid-template-columns: repeat(2, 1fr); }
+      .kit-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -328,8 +397,109 @@
     <section id="brand" class="section section-muted">
       <div class="container">
         <h2>Brand &amp; Visual System</h2>
-        <p class="sub">Unified dark-panel identity across Logismiko Labs tools.</p>
+        <p class="sub">Unified dark-panel identity, color tokens, and downloadable marks across Logismiko Labs tools.</p>
         <img class="brand-img" src="./assets/brand-sheet.jpg" alt="Logismiko Labs Brand Identity Sheet" />
+
+        <h3 class="kit-subhead">Color Palette</h3>
+        <div class="swatches">
+          <div class="swatch">
+            <span class="swatch-dot" style="background:#0B1220;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-name">Panel Navy</span>
+              <span class="swatch-hex">#0B1220</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-dot" style="background:#7C3AED;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-name">Studio Violet</span>
+              <span class="swatch-hex">#7C3AED</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-dot" style="background:#06B6D4;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-name">Signal Cyan</span>
+              <span class="swatch-hex">#06B6D4</span>
+            </div>
+          </div>
+          <div class="swatch">
+            <span class="swatch-dot" style="background:#2DD4BF;"></span>
+            <div class="swatch-meta">
+              <span class="swatch-name">Phosphor Teal</span>
+              <span class="swatch-hex">#2DD4BF</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="kit-subhead">Downloadable Brand Kit</h3>
+        <div class="kit-grid">
+          <div class="kit-card">
+            <div class="kit-preview">
+              <img src="./assets/brand/logismiko-mark.svg" alt="Logismiko Labs Emblem SVG" />
+            </div>
+            <div>
+              <div class="kit-title">Studio Emblem (SVG)</div>
+              <div class="kit-desc">Vector mark for docs, favicons, and headers.</div>
+            </div>
+            <a class="kit-link" href="./assets/brand/logismiko-mark.svg" download>Download SVG →</a>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-preview">
+              <img src="./assets/brand/logismiko-logo-square.png" alt="Logismiko Labs Square Avatar" />
+            </div>
+            <div>
+              <div class="kit-title">Square Avatar (1200×1200)</div>
+              <div class="kit-desc">Safe-margin PNG for GitHub &amp; LinkedIn logos.</div>
+            </div>
+            <a class="kit-link" href="./assets/brand/logismiko-logo-square.png" download>Download PNG →</a>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-preview">
+              <img src="./assets/brand/linkedin-banner-company.png" alt="LinkedIn Company Cover" />
+            </div>
+            <div>
+              <div class="kit-title">LinkedIn Company Cover</div>
+              <div class="kit-desc">3384×573 PNG with left logo safe area.</div>
+            </div>
+            <a class="kit-link" href="./assets/brand/linkedin-banner-company.png" download>Download PNG →</a>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-preview">
+              <img src="./assets/brand/linkedin-banner-personal.png" alt="LinkedIn Personal Banner" />
+            </div>
+            <div>
+              <div class="kit-title">LinkedIn Personal Banner</div>
+              <div class="kit-desc">3168×792 PNG with avatar safe area.</div>
+            </div>
+            <a class="kit-link" href="./assets/brand/linkedin-banner-personal.png" download>Download PNG →</a>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-preview">
+              <img src="./assets/brand/screencap-mark.svg" alt="screencap Mark SVG" />
+            </div>
+            <div>
+              <div class="kit-title">screencap Mark (SVG)</div>
+              <div class="kit-desc">Vector browser-shutter icon for screencap.</div>
+            </div>
+            <a class="kit-link" href="./assets/brand/screencap-mark.svg" download>Download SVG →</a>
+          </div>
+
+          <div class="kit-card">
+            <div class="kit-preview">
+              <img src="./assets/brand/screencheck-mark.svg" alt="screencheck Mark SVG" />
+            </div>
+            <div>
+              <div class="kit-title">screencheck Mark (SVG)</div>
+              <div class="kit-desc">Vector browser-checkmark icon for screencheck.</div>
+            </div>
+            <a class="kit-link" href="./assets/brand/screencheck-mark.svg" download>Download SVG →</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
