@@ -14,6 +14,7 @@
 - screencap: Playwright-powered TypeScript library and CLI to auto-discover pages (link crawling, sitemap.xml, robots.txt) and capture screenshots across desktop, tablet, and mobile viewports. Docs: https://logismikolabs.github.io/screencap/ Repository: https://github.com/logismikolabs/screencap
 - screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.github.io/screencheck/ Repository: https://github.com/logismikolabs/screencheck
 - pngtool: Pure-Node PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling for screenshots. Zero dependencies, extracted from screencheck. Docs: https://logismikolabs.github.io/pngtool/ Repository: https://github.com/logismikolabs/pngtool
+- web-design-system: 152 ready-to-use web components (forms, overlays, navigation, data display, layout, page sections) in the Logismiko Labs design system. Zero dependencies, framework-free Custom Elements on brand tokens. Docs: https://logismikolabs.github.io/web-design-system/ Repository: https://github.com/logismikolabs/web-design-system
 
 ## Services
 
