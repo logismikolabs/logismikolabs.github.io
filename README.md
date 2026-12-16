@@ -4,12 +4,12 @@ Website for [Logismiko Labs](https://logismikolabs.github.io/): project index, b
 
 ## Structure
 
-- `index.html`: homepage: hero, open-source project cards, Writing section, brand sheet. Homepage styles are in `styles.css`.
+- `index.html`: homepage: hero, open-source project cards, Writing section. Homepage styles are in `styles.css`.
 - `writing/`: engineering posts. Add a post as a new HTML file here using `writing/styles.css`, then link it from `writing/index.html` and the homepage Writing section.
-- `assets/`: optimized banner, brand-sheet images, and project icons.
+- `assets/`: optimized banner and project icons.
 - `favicon.svg`, `robots.txt`, `sitemap.xml`: site metadata. Keep the sitemap in sync when adding pages.
 
-Subpath documentation sites (`/screencap/`, `/screencheck/`, `/pngtool/`, `/mobile-engineering-standards/`) are built and deployed from their own repositories by GitHub Pages workflows; they are not part of this repo.
+Subpath documentation sites (`/screencap/`, `/screencheck/`, `/pngtool/`, `/mobile-engineering-standards/`, `/web-design-system/`) are built and deployed from their own repositories by GitHub Pages workflows; they are not part of this repo.
 
 ## Local preview
 

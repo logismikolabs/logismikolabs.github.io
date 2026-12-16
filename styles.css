@@ -73,8 +73,10 @@ header { position: sticky; z-index: 20; top: 12px; padding: 0 16px; background: 
 .section#writing .project-card { min-height: 240px; grid-column: auto; padding-top: 24px; }
 .tagline-reveal { max-width: 1180px; margin: 0 auto; padding: 96px 30px; background: var(--navy); }
 .tagline-reveal h2 { max-width: 680px; margin: 0; font-size: 60px; font-weight: 600; line-height: 60px; letter-spacing: -2px; text-wrap: balance; }
-.reveal-word { color: rgb(248 250 252 / 30%); transition: color .5s cubic-bezier(.22,1,.36,1); }
+.reveal-word { color: rgb(248 250 252 / 70%); transition: color .5s cubic-bezier(.22,1,.36,1); }
 .reveal-word.is-visible { color: var(--white); }
+@media (scripting: none) { .reveal-word { color: var(--white); } }
+@media (forced-colors: active) { .hero-copy h1, .tagline-reveal h2 { color: CanvasText; background: none; } }
 footer { padding: 32px 0; border-top: 1px solid var(--stroke); background: #000; color: var(--muted); font-size: 14px; line-height: 20px; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .footer-row > div:last-child { display: flex; flex-wrap: wrap; gap: 12px; }
