@@ -7,7 +7,7 @@
   <meta name="description" content="Logismiko Labs is a software consultancy in India for startups, agencies and growing companies: mobile apps, web platforms, AI integration and engineering audits, delivered with measurable standards." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#0b1220" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="./styles.css" />
   <link rel="canonical" href="https://logismikolabs.github.io/" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
@@ -54,88 +54,91 @@
     <div class="hero-band">
       <section class="hero" id="top">
         <div class="hero-copy">
-          <div class="kicker"><i aria-hidden="true">→</i> SOFTWARE CONSULTANCY · MOBILE · WEB · AI</div>
-          <h1>Apps built to a budget.<br>Proved in CI.</h1>
-          <p>Logismiko Labs is a software consultancy for startups, agencies and growing companies. We design, build and audit mobile apps, web platforms and AI integrations with budgets declared up front and evidence on every release.</p>
+          <p class="kicker-pill"><span class="kicker-dot" aria-hidden="true"></span> Software consultancy · Mobile · Web · AI</p>
+          <h1>Apps built to a budget. <em>Proved in CI.</em></h1>
+          <p class="hero-sub">Logismiko Labs is a software consultancy for startups, agencies and growing companies. We design, build and audit mobile apps, web platforms and AI integrations with budgets declared up front and evidence on every release.</p>
           <div class="actions">
-            <a class="primary" href="#contact">Book a 30-minute call</a>
+            <a class="primary" href="#contact">Book a 30-minute call <span aria-hidden="true">→</span></a>
             <a class="secondary" href="#process">See how we work</a>
           </div>
           <p class="stack-line" aria-label="Technologies we work with">ANDROID · iOS · FLUTTER · EXPO/RN · CAPACITOR · WEB · CLOUD · AI</p>
         </div>
+
         <aside class="proof-panel" aria-label="Measured results from our bench">
           <div class="panel-bar">
             <span class="panel-title"><i class="dot" aria-hidden="true"></i> bench.log</span>
             <span class="panel-status">CI pass</span>
           </div>
-          <div class="panel-chart">
-            <div class="chart-head">
-              <span>26-page desktop capture</span>
-              <span class="chart-badge">3.04x faster</span>
+          <div class="panel-body">
+            <div class="panel-chart">
+              <div class="chart-head">
+                <span>26-page desktop capture</span>
+                <span class="chart-badge">3.04x faster</span>
+              </div>
+              <div class="chart-row">
+                <span>1 worker</span>
+                <span class="chart-track"><span class="chart-fill" style="width: 100%"></span></span>
+                <span class="chart-val">23.35 s</span>
+              </div>
+              <div class="chart-row">
+                <span>4 workers</span>
+                <span class="chart-track"><span class="chart-fill chart-fill-hot" style="width: 32.9%"></span></span>
+                <span class="chart-val chart-val-hot">7.69 s</span>
+              </div>
+              <a class="chart-link" href="./writing/26-pages-in-7-69-seconds.html">Read the method <span aria-hidden="true">→</span></a>
             </div>
-            <div class="chart-row">
-              <span>1 worker</span>
-              <span class="chart-track"><span class="chart-fill" style="width: 100%"></span></span>
-              <span class="chart-val">23.35 s</span>
-            </div>
-            <div class="chart-row">
-              <span>4 workers</span>
-              <span class="chart-track"><span class="chart-fill chart-fill-hot" style="width: 32.9%"></span></span>
-              <span class="chart-val chart-val-hot">7.69 s</span>
-            </div>
-            <a class="chart-link" href="./writing/26-pages-in-7-69-seconds.html">Read the method →</a>
+            <ul class="bench">
+              <li>
+                <span class="bench-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg></span>
+                <b>29.65 s</b>
+                <span class="bench-desc">for 78 multi-viewport screenshots of the same site</span>
+                <a href="./writing/26-pages-in-7-69-seconds.html">read <span aria-hidden="true">→</span></a>
+              </li>
+              <li>
+                <span class="bench-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg></span>
+                <b>285 ms</b>
+                <span class="bench-desc">for 525,600 deterministic one-minute data bars</span>
+                <a href="./writing/deterministic-market-data.html">read <span aria-hidden="true">→</span></a>
+              </li>
+              <li>
+                <span class="bench-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg></span>
+                <b>15 / 25 MB</b>
+                <span class="bench-desc">mobile delivery tiers enforced in CI</span>
+                <a href="./writing/mobile-budgets.html">read <span aria-hidden="true">→</span></a>
+              </li>
+            </ul>
           </div>
-          <ul class="bench">
-            <li>
-              <span class="bench-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg></span>
-              <b>29.65 s</b>
-              <span class="bench-desc">for 78 multi-viewport screenshots of the same site</span>
-              <a href="./writing/26-pages-in-7-69-seconds.html">read →</a>
-            </li>
-            <li>
-              <span class="bench-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg></span>
-              <b>285 ms</b>
-              <span class="bench-desc">for 525,600 deterministic one-minute data bars</span>
-              <a href="./writing/deterministic-market-data.html">read →</a>
-            </li>
-            <li>
-              <span class="bench-check" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.4 8.2 1.8 1.8 3.4-3.8"/></svg></span>
-              <b>15 / 25 MB</b>
-              <span class="bench-desc">mobile delivery tiers enforced in CI</span>
-              <a href="./writing/mobile-budgets.html">read →</a>
-            </li>
-          </ul>
           <div class="panel-foot">Every number links to the method that produced it.</div>
         </aside>
       </section>
     </div>
 
     <section id="problem" class="section">
-      <div class="container problem-grid">
-        <div class="problem-copy">
+      <div class="container">
+        <div class="section-head reveal">
           <p class="section-label">01 / The problem</p>
-          <h2>Unmeasured software gets expensive.</h2>
+          <h2>Unmeasured software gets <em>expensive.</em></h2>
           <p class="sub">Scope grows without a written baseline. Quality claims cannot be checked. Store rejections and performance regressions show up after launch. We agree the numbers before the first line of code, so every later decision is measured against them.</p>
         </div>
-        <figure class="drift-card">
+        <figure class="drift-card reveal">
           <div class="drift-head"><span>scope vs baseline</span><span class="drift-tag">illustrative</span></div>
-          <svg viewBox="0 0 420 232" aria-hidden="true" focusable="false">
+          <svg viewBox="0 0 760 300" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="drift-line" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#7c3aed"/><stop offset="100%" stop-color="#c4b5fd"/></linearGradient>
-              <linearGradient id="drift-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity=".28"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
+              <linearGradient id="drift-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7c3aed" stop-opacity=".3"/><stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/></linearGradient>
             </defs>
             <g class="drift-grid">
-              <path d="M16 40h388M16 80h388M16 120h388M16 160h388M16 200h388M16 40v160M113 40v160M210 40v160M307 40v160M404 40v160"/>
+              <path d="M40 50h680M40 100h680M40 150h680M40 200h680M40 250h680M40 50v200M210 50v200M380 50v200M550 50v200M720 50v200"/>
             </g>
-            <path d="M16 168C96 166 150 150 210 132S330 74 404 44L404 168Z" fill="url(#drift-fill)"/>
-            <path d="M16 168C96 166 150 150 210 132S330 74 404 44" fill="none" stroke="url(#drift-line)" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M16 168h388" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="5 6"/>
-            <circle cx="404" cy="44" r="9" fill="#c4b5fd" opacity=".2"/>
-            <circle cx="404" cy="44" r="3.5" fill="#c4b5fd"/>
-            <text x="404" y="30" text-anchor="end" class="drift-label drift-label-hot">unmeasured cost</text>
-            <text x="404" y="188" text-anchor="end" class="drift-label drift-label-base">written baseline</text>
-            <text x="16" y="220" class="drift-axis">kickoff</text>
-            <text x="404" y="220" text-anchor="end" class="drift-axis">launch</text>
+            <path d="M40 225C160 222 260 204 380 176S590 100 720 62L720 225Z" fill="url(#drift-fill)"/>
+            <path d="M40 225C160 222 260 204 380 176S590 100 720 62" fill="none" stroke="url(#drift-line)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 225h680" fill="none" stroke="#2dd4bf" stroke-width="1.5" stroke-dasharray="6 7"/>
+            <circle cx="720" cy="62" r="13" fill="#c4b5fd" opacity=".2"/>
+            <circle cx="720" cy="62" r="4.5" fill="#c4b5fd"/>
+            <text x="720" y="42" text-anchor="end" class="drift-label drift-label-hot">unmeasured cost</text>
+            <text x="720" y="255" text-anchor="end" class="drift-label drift-label-base">written baseline</text>
+            <text x="40" y="288" class="drift-axis">kickoff</text>
+            <text x="720" y="288" text-anchor="end" class="drift-axis">launch</text>
           </svg>
           <figcaption>Scope grows without a written baseline.</figcaption>
         </figure>
@@ -144,13 +147,13 @@
 
     <section id="services" class="section section-muted">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-label">02 / Services</p>
-          <h2>What we do</h2>
+          <h2>What we <em>do</em></h2>
           <p class="sub">Three ways to work with us. Fixed scope, written acceptance criteria, and evidence at handover.</p>
         </div>
-        <div class="offers">
-          <article class="offer-card">
+        <div class="offers reveal">
+          <article class="offer-card accent-teal">
             <div class="offer-top">
               <span class="offer-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.6 8.4 7.6 10.4l2 2M14.4 8.4l2 2-2 2M12.9 7.8l-1.8 5.2M10.5 18.5h3"/></svg>
@@ -164,10 +167,10 @@
               <li>Web platforms, dashboards and internal tools</li>
               <li>CI gates, store submission and release evidence</li>
             </ul>
-            <a class="offer-cta" href="mailto:logismikolabs@gmail.com?subject=Product%20build%20enquiry">Scope a build →</a>
+            <a class="offer-cta" href="mailto:logismikolabs@gmail.com?subject=Product%20build%20enquiry">Scope a build <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="offer-card">
+          <article class="offer-card accent-cyan">
             <div class="offer-top">
               <span class="offer-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15a8 8 0 1 1 16 0"/><path d="M12 15l3.6-4.6"/><circle cx="12" cy="15" r="1.2" fill="currentColor" stroke="none"/><path d="M4 19h16M7 11l-1.3-.7M12 6.8v1.5M17 11l1.3-.7"/></svg>
@@ -181,10 +184,10 @@
               <li>Web performance, accessibility and visual QA</li>
               <li>Prioritized fix plan plus CI gates that keep it fixed</li>
             </ul>
-            <a class="offer-cta" href="mailto:logismikolabs@gmail.com?subject=Audit%20enquiry">Request an audit →</a>
+            <a class="offer-cta" href="mailto:logismikolabs@gmail.com?subject=Audit%20enquiry">Request an audit <span aria-hidden="true">→</span></a>
           </article>
 
-          <article class="offer-card">
+          <article class="offer-card accent-violet">
             <div class="offer-top">
               <span class="offer-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3z"/><path d="M3.5 12 12 16.5 20.5 12"/><path d="M3.5 16.5 12 21l8.5-4.5"/></svg>
@@ -198,10 +201,10 @@
               <li>Standards evidence your client can read</li>
               <li>Fixed scope or monthly capacity</li>
             </ul>
-            <a class="offer-cta" href="mailto:logismikolabs@gmail.com?subject=Agency%20capacity%20enquiry">Talk capacity →</a>
+            <a class="offer-cta" href="mailto:logismikolabs@gmail.com?subject=Agency%20capacity%20enquiry">Talk capacity <span aria-hidden="true">→</span></a>
           </article>
         </div>
-        <div class="chips" aria-label="Technologies and services">
+        <div class="chips reveal" aria-label="Technologies and services">
           <span class="chip">Android</span>
           <span class="chip">iOS</span>
           <span class="chip">Flutter</span>
@@ -218,28 +221,83 @@
 
     <section id="process" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-label">03 / Process</p>
-          <h2>How an engagement runs</h2>
+          <h2>How an engagement <em>runs</em></h2>
           <p class="sub">The same discipline our open-source tools enforce, applied to client work.</p>
         </div>
-        <ol class="steps">
-          <li>
+        <div class="flow reveal" aria-hidden="true">
+          <svg viewBox="0 0 1160 240" fill="none" focusable="false">
+            <defs>
+              <linearGradient id="flow-violet" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#7c3aed" stop-opacity="0"/>
+                <stop offset="35%" stop-color="#8b5cf6" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#c4b5fd"/>
+              </linearGradient>
+              <linearGradient id="flow-cyan" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#06b6d4" stop-opacity="0"/>
+                <stop offset="35%" stop-color="#06b6d4" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#67e8f9"/>
+              </linearGradient>
+              <linearGradient id="flow-teal" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#0d9488" stop-opacity="0"/>
+                <stop offset="35%" stop-color="#2dd4bf" stop-opacity=".85"/>
+                <stop offset="100%" stop-color="#5eead4"/>
+              </linearGradient>
+              <linearGradient id="flow-beam" x1="642" y1="120" x2="1004" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity=".9"/>
+                <stop offset="100%" stop-color="#5eead4" stop-opacity=".12"/>
+              </linearGradient>
+              <radialGradient id="flow-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#5eead4" stop-opacity=".26"/>
+                <stop offset="100%" stop-color="#5eead4" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="flow-blur" x="-10%" y="-60%" width="120%" height="220%">
+                <feGaussianBlur stdDeviation="12"/>
+              </filter>
+            </defs>
+            <g filter="url(#flow-blur)" opacity=".55" stroke-width="34" stroke-linecap="round">
+              <path d="M-40 40C140 40 210 130 562 120" stroke="url(#flow-violet)"/>
+              <path d="M-40 122C150 122 250 62 562 120" stroke="url(#flow-cyan)"/>
+              <path d="M-40 204C140 204 250 122 562 120" stroke="url(#flow-teal)"/>
+            </g>
+            <g stroke-width="18" stroke-linecap="round">
+              <path d="M-40 40C140 40 210 130 562 120" stroke="url(#flow-violet)"/>
+              <path d="M-40 122C150 122 250 62 562 120" stroke="url(#flow-cyan)"/>
+              <path d="M-40 204C140 204 250 122 562 120" stroke="url(#flow-teal)"/>
+            </g>
+            <path d="M642 120H1004" stroke="url(#flow-beam)" stroke-width="2.5"/>
+            <circle cx="602" cy="120" r="80" fill="url(#flow-glow)"/>
+            <rect x="562" y="80" width="80" height="80" rx="22" fill="#111c2d" stroke="#3b4f6b" stroke-width="1.5"/>
+            <image href="./favicon.svg" x="578" y="96" width="48" height="48"/>
+            <circle cx="650" cy="120" r="9" fill="#5eead4" opacity=".22"/>
+            <circle cx="650" cy="120" r="3.5" fill="#f8fafc"/>
+            <rect x="1004" y="92" width="56" height="56" rx="16" fill="#111c2d" stroke="#2dd4bf" stroke-opacity=".45" stroke-width="1.5"/>
+            <path d="m1020 120.5 7.5 7.5 15-16" stroke="#5eead4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="1032" y="172" text-anchor="middle" class="flow-label">handover</text>
+            <circle cx="860" cy="54" r="2" fill="#c4b5fd" opacity=".6"/>
+            <circle cx="920" cy="186" r="1.6" fill="#5eead4" opacity=".5"/>
+            <circle cx="300" cy="30" r="1.6" fill="#67e8f9" opacity=".5"/>
+            <path d="M1088 38l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#c4b5fd" opacity=".55"/>
+          </svg>
+        </div>
+        <ol class="steps reveal">
+          <li class="accent-teal">
             <b>01</b>
             <h3>Diagnose</h3>
             <p>A 30-minute call, then a written scope: what is being built, what done means, and what it costs.</p>
           </li>
-          <li>
+          <li class="accent-cyan">
             <b>02</b>
             <h3>Declare</h3>
             <p>Budgets and acceptance criteria are agreed before code: size, startup, performance, accessibility.</p>
           </li>
-          <li>
+          <li class="accent-blue">
             <b>03</b>
             <h3>Build</h3>
             <p>Weekly deliverables behind CI gates. Every week you get a working build.</p>
           </li>
-          <li>
+          <li class="accent-violet">
             <b>04</b>
             <h3>Evidence</h3>
             <p>Handover includes measured results against the declared budgets, and the gates to keep them.</p>
@@ -250,65 +308,70 @@
 
     <section id="projects" class="section section-muted">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-label">04 / Open source</p>
-          <h2>Open source</h2>
+          <h2>Built in the <em>open</em></h2>
           <p class="sub">Our public bench: the tools we use on client work, documented in the open.</p>
         </div>
-        <ul class="bench-list">
+        <ul class="bench-list reveal">
           <li class="bench-item">
-            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/mobile-engineering.jpg" alt="" width="52" height="52" loading="lazy" /></span>
+            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/mobile-engineering.jpg" alt="" width="64" height="64" loading="lazy" /></span>
             <div class="bench-copy">
+              <p class="bench-cat">Mobile · Standards</p>
               <h3>mobile-engineering-standards</h3>
-              <p>Mobile production standards, doctor CLI and GitHub Action for Android and iOS.</p>
+              <p class="bench-desc">Mobile production standards, doctor CLI and GitHub Action for Android and iOS.</p>
             </div>
             <div class="card-links">
-              <a href="https://logismikolabs.github.io/mobile-engineering-standards/">Docs →</a>
-              <a href="https://github.com/logismikolabs/mobile-engineering-standards">GitHub →</a>
+              <a class="pill-link" href="https://logismikolabs.github.io/mobile-engineering-standards/">Docs <span aria-hidden="true">↗</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/mobile-engineering-standards">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="bench-item">
-            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/web-design-system.jpg" alt="" width="52" height="52" loading="lazy" /></span>
+            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/web-design-system.jpg" alt="" width="64" height="64" loading="lazy" /></span>
             <div class="bench-copy">
+              <p class="bench-cat">Web · Components</p>
               <h3>web-design-system</h3>
-              <p>180 framework-free web components on brand tokens.</p>
+              <p class="bench-desc">180 framework-free web components on brand tokens.</p>
             </div>
             <div class="card-links">
-              <a href="https://logismikolabs.github.io/web-design-system/">Docs →</a>
-              <a href="https://github.com/logismikolabs/web-design-system">GitHub →</a>
+              <a class="pill-link" href="https://logismikolabs.github.io/web-design-system/">Docs <span aria-hidden="true">↗</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/web-design-system">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="bench-item">
-            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/screencap.jpg" alt="" width="52" height="52" loading="lazy" /></span>
+            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/screencap.jpg" alt="" width="64" height="64" loading="lazy" /></span>
             <div class="bench-copy">
+              <p class="bench-cat">Capture · Playwright</p>
               <h3>screencap</h3>
-              <p>Playwright screenshots across desktop, tablet and mobile viewports.</p>
+              <p class="bench-desc">Playwright screenshots across desktop, tablet and mobile viewports.</p>
             </div>
             <div class="card-links">
-              <a href="https://logismikolabs.github.io/screencap/">Docs →</a>
-              <a href="https://github.com/logismikolabs/screencap">GitHub →</a>
+              <a class="pill-link" href="https://logismikolabs.github.io/screencap/">Docs <span aria-hidden="true">↗</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/screencap">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="bench-item">
-            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/screencheck.jpg" alt="" width="52" height="52" loading="lazy" /></span>
+            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/screencheck.jpg" alt="" width="64" height="64" loading="lazy" /></span>
             <div class="bench-copy">
+              <p class="bench-cat">QA · Visual diffing</p>
               <h3>screencheck</h3>
-              <p>Visual QA with baseline pixel diffs and pluggable vision models.</p>
+              <p class="bench-desc">Visual QA with baseline pixel diffs and pluggable vision models.</p>
             </div>
             <div class="card-links">
-              <a href="https://logismikolabs.github.io/screencheck/">Docs →</a>
-              <a href="https://github.com/logismikolabs/screencheck">GitHub →</a>
+              <a class="pill-link" href="https://logismikolabs.github.io/screencheck/">Docs <span aria-hidden="true">↗</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/screencheck">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </li>
           <li class="bench-item">
-            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/pngtool.jpg" alt="" width="52" height="52" loading="lazy" /></span>
+            <span class="bench-icon" aria-hidden="true"><img src="./assets/icons/pngtool.jpg" alt="" width="64" height="64" loading="lazy" /></span>
             <div class="bench-copy">
+              <p class="bench-cat">PNG · Zero dependencies</p>
               <h3>pngtool</h3>
-              <p>Pure Node PNG encode, decode and perceptual diffing.</p>
+              <p class="bench-desc">Pure Node PNG encode, decode and perceptual diffing.</p>
             </div>
             <div class="card-links">
-              <a href="https://logismikolabs.github.io/pngtool/">Docs →</a>
-              <a href="https://github.com/logismikolabs/pngtool">GitHub →</a>
+              <a class="pill-link" href="https://logismikolabs.github.io/pngtool/">Docs <span aria-hidden="true">↗</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/pngtool">GitHub <span aria-hidden="true">↗</span></a>
             </div>
           </li>
         </ul>
@@ -317,12 +380,12 @@
 
     <section id="writing" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-label">05 / Writing</p>
-          <h2>Writing</h2>
+          <h2>Notes with <em>numbers</em></h2>
           <p class="sub">Engineering notes with measured numbers behind every claim.</p>
         </div>
-        <div class="projects">
+        <div class="projects reveal">
           <article class="project-card">
             <div class="card-visual" aria-hidden="true">
               <svg viewBox="0 0 320 132" focusable="false">
@@ -348,7 +411,7 @@
               <p>Benchmark method and results for full-app capture: discovery in 6.39 s, concurrent desktop capture in 7.69 s, 78 multi-viewport shots in 29.65 s.</p>
             </div>
             <div class="card-links">
-              <a href="./writing/26-pages-in-7-69-seconds.html">Read →</a>
+              <a href="./writing/26-pages-in-7-69-seconds.html">Read <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -394,7 +457,7 @@
               <p>Synthetic market data that repeats byte for byte: 525,600 one-minute bars in 285 ms, verified by SHA-256 across runs.</p>
             </div>
             <div class="card-links">
-              <a href="./writing/deterministic-market-data.html">Read →</a>
+              <a href="./writing/deterministic-market-data.html">Read <span aria-hidden="true">→</span></a>
             </div>
           </article>
 
@@ -423,7 +486,7 @@
               <p>15 MB and 25 MB delivery tiers, reference devices, piloted versus draft tracks, and the calculator that emits a starter quality-gates.json.</p>
             </div>
             <div class="card-links">
-              <a href="./writing/mobile-budgets.html">Read →</a>
+              <a href="./writing/mobile-budgets.html">Read <span aria-hidden="true">→</span></a>
             </div>
           </article>
         </div>
@@ -432,12 +495,12 @@
 
     <section id="faq" class="section section-muted">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-label">06 / FAQ</p>
-          <h2>Questions</h2>
+          <h2>Questions, <em>answered</em></h2>
           <p class="sub">The things clients ask before the first call.</p>
         </div>
-        <div class="faq">
+        <div class="faq reveal">
           <details>
             <summary>How does an engagement start?</summary>
             <p>A 30-minute call to understand the product, the stage and the timeline. You then get a written scope with fixed milestones and a quote, or a monthly capacity option for ongoing work.</p>
@@ -475,33 +538,68 @@
     </section>
 
     <section id="contact" class="section contact">
-      <img class="contact-mark" src="./favicon.svg" alt="" width="240" height="240" aria-hidden="true" />
       <div class="container">
-        <p class="section-label">07 / Contact</p>
-        <h2>Start with a <span class="nowrap">30-minute call.</span></h2>
-        <p class="sub">Tell us what you are building (or what broke), the stage, and your timeline. We reply with next steps and a rough range.</p>
-        <div class="actions">
-          <a class="primary" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Book a 30-minute call</a>
-          <a class="secondary" href="https://www.linkedin.com/company/logismikolabs">Connect on LinkedIn</a>
+        <div class="contact-card reveal">
+          <img class="contact-mark" src="./favicon.svg" alt="" width="240" height="240" aria-hidden="true" />
+          <p class="section-label">07 / Contact</p>
+          <h2>Start with a <span class="nowrap"><em>30-minute call.</em></span></h2>
+          <p class="sub">Tell us what you are building (or what broke), the stage, and your timeline. We reply with next steps and a rough range.</p>
+          <div class="actions">
+            <a class="primary" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Book a 30-minute call <span aria-hidden="true">→</span></a>
+            <a class="secondary" href="https://www.linkedin.com/company/logismikolabs">Connect on LinkedIn</a>
+          </div>
+          <ul class="assurances" aria-label="How we work">
+            <li>Fixed quote before code</li>
+            <li>Milestone payments</li>
+            <li>NDA on request</li>
+          </ul>
+          <p class="contact-note">Based in India (IST) · Remote-first · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></p>
         </div>
-        <ul class="assurances" aria-label="How we work">
-          <li>Fixed quote before code</li>
-          <li>Milestone payments</li>
-          <li>NDA on request</li>
-        </ul>
-        <p class="contact-note">Based in India (IST) · Remote-first · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></p>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container footer-row">
-      <div><strong>Logismiko Labs</strong> · Software consultancy for mobile, web and AI.</div>
-      <div>
-        <a href="https://github.com/logismikolabs">GitHub</a> ·
-        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
-        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
-        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="./favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Software consultancy for mobile, web and AI. Budgets declared up front, evidence on every release.</p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Product%20build%20enquiry">Product engineering</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Audit%20enquiry">Engineering audits</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Agency%20capacity%20enquiry">White-label for agencies</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Open source</h3>
+          <ul>
+            <li><a href="https://github.com/logismikolabs/mobile-engineering-standards">mobile-engineering-standards</a></li>
+            <li><a href="https://github.com/logismikolabs/web-design-system">web-design-system</a></li>
+            <li><a href="https://github.com/logismikolabs/screencap">screencap</a></li>
+            <li><a href="https://github.com/logismikolabs/screencheck">screencheck</a></li>
+            <li><a href="https://github.com/logismikolabs/pngtool">pngtool</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/logismikolabs/">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>Based in India (IST) · Remote-first</span>
       </div>
     </div>
   </footer>
