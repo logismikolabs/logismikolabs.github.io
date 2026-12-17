@@ -1,12 +1,18 @@
 # Logismiko Labs
 
-> Measured tools for shipping software: open-source engineering standards, CLI tools, and automation libraries designed for production verification. Fast, measurable, and zero-fluff.
+> Software consultancy for mobile, web and AI: product engineering, engineering audits, and white-label capacity for agencies. Measured standards and evidence on every release.
 
 - Website: https://logismikolabs.github.io/
 - GitHub: https://github.com/logismikolabs
 - Contact: logismikolabs@gmail.com
 - Instagram: https://www.instagram.com/logismikolabs/
 - LinkedIn: https://www.linkedin.com/company/logismikolabs
+
+## Services
+
+- Product engineering: Android, iOS, Flutter, Expo/React Native, Capacitor, web platforms, cloud, SaaS and AI integration, with CI gates, store submission and release evidence.
+- Engineering audits: mobile standards audit (delivery size, startup, store policy), web performance, accessibility and visual QA, prioritized fix plan and CI gates.
+- White-label for agencies: extra engineering capacity for mobile, web and QA work shipped under the agency's brand, NDA-friendly, fixed scope or monthly capacity.
 
 ## Projects
 
@@ -15,19 +21,6 @@
 - screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.github.io/screencheck/ Repository: https://github.com/logismikolabs/screencheck
 - pngtool: Pure-Node PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling for screenshots. Zero dependencies, extracted from screencheck. Docs: https://logismikolabs.github.io/pngtool/ Repository: https://github.com/logismikolabs/pngtool
 - web-design-system: 180 ready-to-use web components (forms, overlays, navigation, data display, layout, page sections) in the Logismiko Labs design system. Zero dependencies, framework-free Custom Elements on brand tokens. Docs: https://logismikolabs.github.io/web-design-system/ Repository: https://github.com/logismikolabs/web-design-system
-
-## Services
-
-- Android Development
-- iOS Development
-- Mobile Application Development
-- Web Development
-- Web Design
-- Cloud Application Development
-- SaaS Development
-- Custom Software Development
-- Application Development
-- Software Testing
 
 ## Writing
 

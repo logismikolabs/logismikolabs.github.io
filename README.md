@@ -4,7 +4,7 @@ Website for [Logismiko Labs](https://logismikolabs.github.io/): project index, b
 
 ## Structure
 
-- `index.html`: homepage: hero, open-source project cards, Writing section. Homepage styles are in `styles.css`.
+- `index.html`: homepage: hero, services (three offers), process, open-source project cards, Writing, FAQ, contact. Homepage styles are in `styles.css`.
 - `writing/`: engineering posts. Add a post as a new HTML file here using `writing/styles.css`, then link it from `writing/index.html` and the homepage Writing section.
 - `assets/`: optimized banner and project icons.
 - `favicon.svg`, `robots.txt`, `sitemap.xml`: site metadata. Keep the sitemap in sync when adding pages.
