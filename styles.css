@@ -2,6 +2,7 @@
   --navy: #0b1220;
   --panel: #111c2d;
   --panel-hover: #17243a;
+  --panel-soft: #0e1a2b;
   --stroke: #334155;
   --teal: #2dd4bf;
   --cyan: #06b6d4;
@@ -41,7 +42,7 @@ header { position: sticky; z-index: 20; top: 12px; padding: 0 16px; background: 
 .actions a { display: inline-flex; min-height: 44px; align-items: center; padding: 8px 12px; border: 1px solid transparent; border-radius: 8px; font-size: 14px; font-weight: 600; line-height: 20px; transition: transform .5s cubic-bezier(.22,1,.36,1), opacity .3s cubic-bezier(.22,1,.36,1); }
 .actions .primary { background: var(--teal); color: var(--navy); }
 .actions .primary:hover { transform: translateY(-2px); color: var(--navy); }
-.actions .secondary { border-color: var(--stroke); background: #181818; color: var(--white); }
+.actions .secondary { border-color: var(--stroke); background: var(--panel); color: var(--white); }
 .actions .secondary:hover { color: var(--white); }
 .metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
 .metrics > div { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
@@ -55,7 +56,7 @@ header { position: sticky; z-index: 20; top: 12px; padding: 0 16px; background: 
 .project-card:hover { transform: translateY(-3px); background: var(--panel-hover); }
 .project-card h3 { margin: 0 0 8px; color: var(--white); font-size: 24px; font-weight: 600; line-height: 32px; letter-spacing: -.5px; text-wrap: balance; }
 .project-card p { margin: 0; color: var(--muted); font-size: 16px; line-height: 24px; text-wrap: pretty; }
-.tag { display: inline-block; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 4px 8px; border: 1px solid var(--stroke); border-radius: 4px; background: #181818; color: #5eead4; font: 12px/16px var(--mono); letter-spacing: 0; text-transform: none; }
+.tag { display: inline-block; width: max-content; max-width: 100%; margin: 0 0 16px; padding: 4px 8px; border: 1px solid var(--stroke); border-radius: 4px; background: var(--panel); color: #5eead4; font: 12px/16px var(--mono); letter-spacing: 0; text-transform: none; }
 .card-links { display: flex; flex-wrap: wrap; gap: 12px 16px; font-size: 14px; font-weight: 600; line-height: 20px; }
 .section#projects .projects > .project-card:nth-child(1), .section#projects .projects > .project-card:nth-child(2) { min-height: 360px; grid-column: span 3; }
 .section#projects .projects > .project-card:nth-child(n+3) { min-height: 300px; }
@@ -66,7 +67,7 @@ header { position: sticky; z-index: 20; top: 12px; padding: 0 16px; background: 
 #projects .project-card:nth-child(3)::before { background-image: url('./assets/icons/screencap.jpg'); }
 #projects .project-card:nth-child(4)::before { background-image: url('./assets/icons/screencheck.jpg'); }
 #projects .project-card:nth-child(5)::before { background-image: url('./assets/icons/pngtool.jpg'); }
-.section-muted { border-block: 1px solid var(--stroke); background: #131209; }
+.section-muted { border-block: 1px solid var(--stroke); background: var(--panel-soft); }
 .section-muted .projects { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .section-muted .project-card { min-height: 220px; grid-column: auto; padding-top: 24px; }
 .section#writing .projects { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -77,7 +78,7 @@ header { position: sticky; z-index: 20; top: 12px; padding: 0 16px; background: 
 .reveal-word.is-visible { color: var(--white); }
 @media (scripting: none) { .reveal-word { color: var(--white); } }
 @media (forced-colors: active) { .hero-copy h1, .tagline-reveal h2 { color: CanvasText; background: none; } }
-footer { padding: 32px 0; border-top: 1px solid var(--stroke); background: #000; color: var(--muted); font-size: 14px; line-height: 20px; }
+footer { padding: 32px 0; border-top: 1px solid var(--stroke); background: var(--navy); color: var(--muted); font-size: 14px; line-height: 20px; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .footer-row > div:last-child { display: flex; flex-wrap: wrap; gap: 12px; }
 .section[id] { scroll-margin-top: 96px; }
