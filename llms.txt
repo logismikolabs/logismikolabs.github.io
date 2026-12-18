@@ -12,7 +12,7 @@
 
 - AI Engineering: AI-powered applications, LLM integration, AI agents and workflow automation, retrieval-augmented generation (RAG), and AI application architecture.
 - Web Application Development: Full-stack web applications, backend and API development, SaaS products, and cloud-native application development.
-- Mobile Application Development: Cross-platform applications (Flutter, Expo/React Native, Capacitor), native Android/iOS, mobile architecture, API integration, and store readiness.
+- Mobile Application Development: Cross-platform applications (Flutter, Expo/React Native, Capacitor), mobile architecture, API integration, and Google Play / App Store readiness.
 - Product Engineering and Consulting: Architecture and technical strategy, system design, engineering reviews, modernization and scalability, and CI/CD quality improvements.
 
 ## Studio Projects & Engineering Experiments
