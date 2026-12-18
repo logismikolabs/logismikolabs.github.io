@@ -1,8 +1,8 @@
 # Logismiko Labs
 
-> Software consultancy for mobile, web and AI: product engineering, engineering audits, and white-label capacity for agencies. Measured standards and evidence on every release.
+> Engineering-led software development studio in India working with founders, startups, and businesses worldwide on AI engineering, web applications, cross-platform mobile apps, and product consulting.
 
-- Website: https://logismikolabs.github.io/
+- Website: https://logismikolabs.com/
 - GitHub: https://github.com/logismikolabs
 - Contact: logismikolabs@gmail.com
 - Instagram: https://www.instagram.com/logismikolabs/
@@ -10,20 +10,21 @@
 
 ## Services
 
-- Product engineering: Android, iOS, Flutter, Expo/React Native, Capacitor, web platforms, cloud, SaaS and AI integration, with CI gates, store submission and release evidence.
-- Engineering audits: mobile standards audit (delivery size, startup, store policy), web performance, accessibility and visual QA, prioritized fix plan and CI gates.
-- White-label for agencies: extra engineering capacity for mobile, web and QA work shipped under the agency's brand, NDA-friendly, fixed scope or monthly capacity.
+- AI Engineering: AI-powered applications, LLM integration, AI agents and workflow automation, retrieval-augmented generation (RAG), and AI application architecture.
+- Web Application Development: Full-stack web applications, backend and API development, SaaS products, and cloud-native application development.
+- Mobile Application Development: Cross-platform applications (Flutter, Expo/React Native, Capacitor), native Android/iOS, mobile architecture, API integration, and store readiness.
+- Product Engineering and Consulting: Architecture and technical strategy, system design, engineering reviews, modernization and scalability, and CI/CD quality improvements.
 
-## Projects
+## Studio Projects & Engineering Experiments
 
-- mobile-engineering-standards: Measurable production standards for Android and iOS apps (universal budgets, store rules, five stack tracks), with a doctor CLI, agent skill, and GitHub Action. Docs: https://logismikolabs.github.io/mobile-engineering-standards/ Repository: https://github.com/logismikolabs/mobile-engineering-standards
-- screencap: Playwright-powered TypeScript library and CLI to auto-discover pages (link crawling, sitemap.xml, robots.txt) and capture screenshots across desktop, tablet, and mobile viewports. Docs: https://logismikolabs.github.io/screencap/ Repository: https://github.com/logismikolabs/screencap
-- screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.github.io/screencheck/ Repository: https://github.com/logismikolabs/screencheck
-- pngtool: Pure-Node PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling for screenshots. Zero dependencies, extracted from screencheck. Docs: https://logismikolabs.github.io/pngtool/ Repository: https://github.com/logismikolabs/pngtool
-- web-design-system: 180 ready-to-use web components (forms, overlays, navigation, data display, layout, page sections) in the Logismiko Labs design system. Zero dependencies, framework-free Custom Elements on brand tokens. Docs: https://logismikolabs.github.io/web-design-system/ Repository: https://github.com/logismikolabs/web-design-system
+- mobile-engineering-standards: Measurable production standards for Android and iOS apps (universal budgets, store rules, five stack tracks), with a doctor CLI, agent skill, and GitHub Action. Docs: https://logismikolabs.com/mobile-engineering-standards/ Repository: https://github.com/logismikolabs/mobile-engineering-standards
+- screencap: Playwright-powered TypeScript library and CLI to auto-discover pages (link crawling, sitemap.xml, robots.txt) and capture screenshots across desktop, tablet, and mobile viewports. Docs: https://logismikolabs.com/screencap/ Repository: https://github.com/logismikolabs/screencap
+- screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.com/screencheck/ Repository: https://github.com/logismikolabs/screencheck
+- pngtool: Pure-Node PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling for screenshots. Zero dependencies, extracted from screencheck. Docs: https://logismikolabs.com/pngtool/ Repository: https://github.com/logismikolabs/pngtool
+- web-design-system: 180 ready-to-use web components (forms, overlays, navigation, data display, layout, page sections) in the Logismiko Labs design system. Zero dependencies, framework-free Custom Elements on brand tokens. Docs: https://logismikolabs.com/web-design-system/ Repository: https://github.com/logismikolabs/web-design-system
 
 ## Writing
 
-- https://logismikolabs.github.io/writing/26-pages-in-7-69-seconds.html (screencap benchmarks: 26 pages in 7.69 s at concurrency 4)
-- https://logismikolabs.github.io/writing/deterministic-market-data.html (deterministic synthetic market data benchmarks)
-- https://logismikolabs.github.io/writing/mobile-budgets.html (universal mobile budgets and the budget calculator)
+- https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html (screencap benchmarks: 26 pages in 7.69 s at concurrency 4)
+- https://logismikolabs.com/writing/deterministic-market-data.html (deterministic synthetic market data benchmarks)
+- https://logismikolabs.com/writing/mobile-budgets.html (universal mobile budgets and the budget calculator)
