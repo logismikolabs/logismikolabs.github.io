@@ -295,7 +295,7 @@ footer li a:hover { color: var(--teal); }
   .hero { gap: 24px; padding: 40px 20px 56px; }
   .hero-copy h1 { font-size: 36px; line-height: 40px; letter-spacing: -.6px; }
   .hero-copy .hero-sub { font-size: 16px; line-height: 25px; }
-  .kicker-pill { padding: 7px 12px; font-size: 11px; }
+  .kicker-pill { max-width: 100%; gap: 8px; padding: 6px 12px; border-radius: 14px; font-size: 10.5px; line-height: 15px; letter-spacing: .02em; }
   .actions a { padding: 11px 18px; }
   .section { padding: 52px 0; }
   .section h2 { font-size: 31px; line-height: 35px; letter-spacing: -.6px; }
