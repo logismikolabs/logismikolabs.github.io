@@ -50,10 +50,24 @@
     <article>
       <div class="container">
         <p class="eyebrow">Logismiko Labs · Writing</p>
-        <h1>Notes from the bench</h1>
-        <p class="lede">Short engineering posts backed by numbers we measured on our own tools. Each claim links to the method that produced it.</p>
+        <h1>Engineering notes &amp; benchmarks</h1>
+        <p class="lede">How we keep mobile apps lightweight, test web layouts across devices, and verify software behavior. Every number below comes from our own studio tools and links to the method behind it.</p>
 
         <div class="post-list">
+          <section class="post-card">
+            <p class="post-date">December 18, 2026 · screencheck</p>
+            <h2><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></h2>
+            <p>How screencheck v0.1.0 combines Playwright screenshot capture, zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs into a CI gate.</p>
+            <a href="./visual-qa-with-screencheck.html">Read the visual QA post</a>
+          </section>
+
+          <section class="post-card">
+            <p class="post-date">December 18, 2026 · pngtool</p>
+            <h2><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></h2>
+            <p>Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins (node:zlib, node:crypto, node:fs).</p>
+            <a href="./zero-dependency-png-diffing.html">Read the pngtool post</a>
+          </section>
+
           <section class="post-card">
             <p class="post-date">December 15, 2026 · screencap</p>
             <h2><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h2>
@@ -75,13 +89,17 @@
             <a href="./mobile-budgets.html">Read the budgets post</a>
           </section>
         </div>
+
+        <div class="callout">
+          <p><strong>Building an AI, web, or mobile product?</strong> Share your goals and timeline by email at <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">logismikolabs@gmail.com</a>.</p>
+        </div>
       </div>
     </article>
   </main>
 
   <footer>
     <div class="container container-wide footer-row">
-      <div><strong>Logismiko Labs</strong> · Measured tools for shipping software.</div>
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
       <div>
         <a href="https://github.com/logismikolabs">GitHub</a> ·
         <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·

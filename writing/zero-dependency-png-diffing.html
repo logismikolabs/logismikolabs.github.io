@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-dependency PNG diffing and tiling in Node.js with pngtool | Logismiko Labs</title>
+  <meta name="description" content="How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/zero-dependency-png-diffing.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Zero-dependency PNG diffing and tiling in Node.js with pngtool" />
+  <meta property="og:description" content="Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling with zero external dependencies." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/zero-dependency-png-diffing.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-18" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zero-dependency PNG diffing and tiling in Node.js with pngtool" />
+  <meta name="twitter:description" content="Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling with zero external dependencies." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Zero-dependency PNG diffing and tiling in Node.js with pngtool",
+    "datePublished": "2026-12-18",
+    "author": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "url": "https://logismikolabs.com/writing/zero-dependency-png-diffing.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./">Writing</a>
+        <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="eyebrow">pngtool · Image Primitives</p>
+        <h1>Zero-dependency PNG diffing and tiling in Node.js</h1>
+        <p class="meta"><time datetime="2026-12-18">December 18, 2026</time> · Based on pngtool v0.1.0</p>
+        <p class="lede">
+          Visual testing tools in Node.js often pull in native C++ image binaries or large WASM
+          bundles just to compare two screenshots. <a href="https://github.com/logismikolabs/pngtool">pngtool</a>
+          implements 8-bit PNG decoding and encoding, perceptual dHash, pixel diffing, and
+          vertical tiling using only Node.js built-ins.
+        </p>
+
+        <h2>Built on Node.js built-ins alone</h2>
+        <p>
+          Extracted from <a href="https://github.com/logismikolabs/screencheck">screencheck</a>,
+          pngtool relies solely on <code>node:zlib</code>, <code>node:crypto</code>, and
+          <code>node:fs</code>. PNG compression and decompression use <code>node:zlib</code>
+          inflate/deflate with support for all five PNG scanline filters (None, Sub, Up, Average,
+          and Paeth). There are no native compilers or external runtime packages to break across
+          CI runners.
+        </p>
+
+        <h2>Four core primitives</h2>
+        <ul>
+          <li><strong><code>inspectImage</code>:</strong> reads format, dimensions, byte length, SHA-256 hash, a sampled uniformity ratio (blank-page signal), and a 64-bit perceptual dHash (JPEG dimension parsing is also included).</li>
+          <li><strong><code>hammingDistance</code>:</strong> compares two dHash strings to detect near-duplicate pages such as soft 404s or auth redirects.</li>
+          <li><strong><code>comparePngImages</code>:</strong> diffs a baseline and current PNG pixel by pixel against a channel threshold (default 10), returning changed pixel counts, ratio, and an optional diff PNG with changed pixels highlighted in red.</li>
+          <li><strong><code>slicePngVertically</code>:</strong> slices tall full-page RGB or RGBA screenshots into overlapping tiles (default 150 px overlap) so human reviewers or Vision LLMs do not lose detail to downscaling.</li>
+        </ul>
+
+        <h2>Usage example</h2>
+        <pre><code>import { comparePngImages, inspectImage, slicePngVertically } from 'pngtool';
+
+const meta = await inspectImage('./page--desktop.png');
+const diff = await comparePngImages('./baseline.png', './current.png', './diff.png', 10);
+const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</code></pre>
+
+        <h2>Honest scope and limits</h2>
+        <p>
+          pngtool focuses on the screenshots produced by headless browser tools. Decoding supports
+          8-bit, non-interlaced PNGs (grayscale, RGB, indexed, grayscale+alpha, and RGBA).
+          Interlaced or 16-bit PNGs decode to <code>null</code> rather than returning partial pixel
+          data.
+        </p>
+        <p>
+          Full API documentation and installation instructions live in the
+          <a href="https://logismikolabs.com/pngtool/">pngtool documentation</a> and the
+          <a href="https://github.com/logismikolabs/pngtool">GitHub repository</a>.
+        </p>
+
+        <div class="callout">
+          <p><strong>Why this matters for your product:</strong> Lighter CI tooling with zero native dependencies means faster, more reliable automated checks on every release. Need help building or automating your web, mobile, or AI pipeline? <a href="mailto:logismikolabs@gmail.com?subject=Engineering%20automation%20enquiry">Start a conversation</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

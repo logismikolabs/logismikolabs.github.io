@@ -25,6 +25,8 @@
 
 ## Writing
 
+- https://logismikolabs.com/writing/visual-qa-with-screencheck.html (automated visual QA with screencheck: local heuristics, pixel diffs, Vision LLMs)
+- https://logismikolabs.com/writing/zero-dependency-png-diffing.html (zero-dependency PNG decode/encode, perceptual dHash, pixel diffing, and tiling with pngtool)
 - https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html (screencap benchmarks: 26 pages in 7.69 s at concurrency 4)
 - https://logismikolabs.com/writing/deterministic-market-data.html (deterministic synthetic market data benchmarks)
 - https://logismikolabs.com/writing/mobile-budgets.html (universal mobile budgets and the budget calculator)

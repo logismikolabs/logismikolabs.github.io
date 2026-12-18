@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catching layout bugs before launch with screencheck | Logismiko Labs</title>
+  <meta name="description" content="How screencheck v0.1.0 pairs Playwright screenshot capture with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs to automate visual QA." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/visual-qa-with-screencheck.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Catching layout bugs before launch with screencheck" />
+  <meta property="og:description" content="Zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/visual-qa-with-screencheck.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-18" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Catching layout bugs before launch with screencheck" />
+  <meta name="twitter:description" content="Zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Catching layout bugs before launch with screencheck",
+    "datePublished": "2026-12-18",
+    "author": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "url": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./">Writing</a>
+        <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="eyebrow">screencheck · Visual QA</p>
+        <h1>Catching layout bugs before launch with screencheck</h1>
+        <p class="meta"><time datetime="2026-12-18">December 18, 2026</time> · Based on screencheck v0.1.0</p>
+        <p class="lede">
+          Capturing screenshots across every route is only half of visual QA. Someone still has
+          to look at them. <a href="https://github.com/logismikolabs/screencheck">screencheck</a>
+          pairs <a href="https://github.com/logismikolabs/screencap">screencap</a> with local
+          deterministic heuristics and pluggable Vision LLMs so broken layouts, blank pages, and
+          mobile overflow get flagged automatically before release.
+        </p>
+
+        <h2>Why manual screenshot review breaks down</h2>
+        <p>
+          As a web application grows past a handful of routes, checking desktop, tablet, and
+          mobile layouts by hand before every release stops scaling. Teams either skip visual QA
+          on secondary pages or only notice broken responsive styles after users report them.
+        </p>
+        <p>
+          screencheck splits the problem into four stages: capture, local heuristics, optional
+          Vision LLM review, and a pass/fail CI gate.
+        </p>
+
+        <h2>Stage 1 and 2: Fast, zero-key local checks</h2>
+        <p>
+          Before sending a single image to an AI model, screencheck runs deterministic local
+          checks using <a href="https://github.com/logismikolabs/pngtool">pngtool</a>. You can
+          run this stage on its own with <code>--heuristics-only</code> and no API keys:
+        </p>
+        <ul>
+          <li><strong>Blank or solid-color screens:</strong> flags pages that failed to hydrate or rendered a white screen.</li>
+          <li><strong>Exact and near-duplicate pages:</strong> uses SHA-256 and 64-bit perceptual dHash comparisons to spot soft 404s, auth redirects, or placeholder routes.</li>
+          <li><strong>HTTP and capture failures:</strong> surfaces 4xx/5xx responses and dimension anomalies from the capture manifest.</li>
+          <li><strong>Baseline pixel diffs:</strong> compares current captures against a <code>baselineDir</code> and outputs highlighted diff PNGs.</li>
+        </ul>
+
+        <h2>Stage 3: Tiled Vision LLM review</h2>
+        <p>
+          When an AI reviewer is configured, screencheck connects via built-in <code>fetch</code>
+          adapters for OpenAI (<code>OPENAI_API_KEY</code>), Anthropic (<code>ANTHROPIC_API_KEY</code>),
+          or Gemini (<code>GEMINI_API_KEY</code> / <code>GOOGLE_API_KEY</code>), or a custom
+          <code>VisionReviewer</code> function.
+        </p>
+        <p>
+          Tall full-page screenshots are sliced vertically into overlapping tiles
+          (<code>tileHeight</code>) so Vision models do not miss small typography, alignment, or
+          overlap defects due to downscaling. Beyond single-page checks, screencheck also runs
+          batched <code>cross-page</code> and <code>cross-viewport</code> comparisons to catch
+          inconsistent headers, spacing drift, and mobile overflow.
+        </p>
+
+        <h2>Stage 4: Reports and CI gate</h2>
+        <p>
+          Issues are grouped by severity (<code>critical</code>, <code>major</code>,
+          <code>minor</code>, <code>info</code>) and written to JSON, Markdown, and standalone
+          HTML reports (<code>screencheck-report.{json,md,html}</code>). Setting
+          <code>failOn</code> turns visual QA into a repeatable CI check.
+        </p>
+        <pre><code># Zero-key local heuristic checks only
+screencheck --url https://example.com --heuristics-only
+
+# Full capture + Vision LLM review + HTML/Markdown/JSON reports
+screencheck --url https://example.com --viewports desktop,mobile --provider openai --format json,markdown,html</code></pre>
+        <p>
+          Full CLI options, programmatic API types, and report examples live in the
+          <a href="https://logismikolabs.com/screencheck/">screencheck documentation</a> and
+          the <a href="https://github.com/logismikolabs/screencheck">GitHub repository</a>.
+        </p>
+
+        <div class="callout">
+          <p><strong>Why this matters for your product:</strong> Automated visual QA catches broken layouts, blank screens, and mobile overflow on every pull request before customers see them. Want this wired into your web app? <a href="mailto:logismikolabs@gmail.com?subject=Web%20QA%20enquiry">Discuss a project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
