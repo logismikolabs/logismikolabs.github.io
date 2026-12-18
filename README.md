@@ -1,6 +1,6 @@
 # logismikolabs.github.io
 
-Website for [Logismiko Labs](https://logismikolabs.github.io/): project index, brand system, and engineering writing.
+Website for [Logismiko Labs](https://logismikolabs.com/): project index, brand system, and engineering writing.
 
 ## Structure
 
