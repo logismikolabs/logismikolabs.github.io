@@ -54,7 +54,7 @@
         <a href="../#services">Services</a>
         <a href="../#projects">Projects</a>
         <a href="./">Writing</a>
-        <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -62,7 +62,7 @@
   <main id="main-content">
     <article>
       <div class="container">
-        <p class="eyebrow">screencap · Benchmarks</p>
+        <p class="post-context">screencap · Benchmarks</p>
         <h1>26 pages in 7.69 seconds</h1>
         <p class="meta"><time datetime="2026-12-15">December 15, 2026</time> · Measured December 14, 2026 with screencap v0.1.0</p>
         <p class="lede">
@@ -125,8 +125,8 @@
 
         <h2>Deterministic captures, on purpose</h2>
         <p>
-          Speed only matters if the screenshots are comparable. screencap disables CSS
-          animations by default, and v0.2 added seeded per-page state, a frozen clock, and
+          Speed only matters if the screenshots are comparable. screencap v0.1.0 disables CSS
+          animations by default, while v0.2 later added seeded per-page state, a frozen clock, and
           stable-frame shooting that waits for two identical consecutive frames. Those
           options exist so baseline screenshots and later runs diff on real changes instead
           of clocks and hydration timing. The companion tool
