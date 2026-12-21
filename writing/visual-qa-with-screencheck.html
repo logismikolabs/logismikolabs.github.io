@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catching layout bugs before launch with screencheck | Logismiko Labs</title>
-  <meta name="description" content="How screencheck v0.1.0 pairs Playwright screenshot capture with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs to automate visual QA." />
+  <meta name="description" content="screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs visual QA CI gate." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#0b1220" />
   <link rel="canonical" href="https://logismikolabs.com/writing/visual-qa-with-screencheck.html" />
@@ -15,8 +15,16 @@
   <meta property="og:description" content="Zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate." />
   <meta property="og:url" content="https://logismikolabs.com/writing/visual-qa-with-screencheck.html" />
   <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
   <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
   <meta property="article:published_time" content="2026-12-18" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Visual QA" />
+  <meta property="article:tag" content="screencheck" />
+  <meta property="article:tag" content="visual QA" />
+  <meta property="article:tag" content="screenshot testing" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Catching layout bugs before launch with screencheck" />
   <meta name="twitter:description" content="Zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate." />
@@ -136,6 +144,73 @@ screencheck --url https://example.com --viewports desktop,mobile --provider open
 
         <a class="back-link" href="./">All writing</a>
       </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./26-pages-in-7-69-seconds.html">screencap benchmark: 26 pages in 7.69 s</a></li>
+        <li><a href="./zero-dependency-png-diffing.html">pngtool: zero-dependency PNG diffing</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "Catching layout bugs before launch with screencheck",
+      "description": "How screencheck v0.1.0 pairs Playwright screenshot capture with zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate.",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "author": {
+        "@type": "Organization",
+        "name": "Logismiko Labs",
+        "url": "https://logismikolabs.com/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Logismiko Labs",
+        "url": "https://logismikolabs.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://logismikolabs.com/favicon.svg"
+        }
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html"
+      },
+      "url": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html",
+      "image": "https://logismikolabs.com/assets/banner.jpg",
+      "inLanguage": "en-US"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Catching layout bugs before launch with screencheck",
+          "item": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
     </article>
   </main>
 
