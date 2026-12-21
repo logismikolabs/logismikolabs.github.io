@@ -1,0 +1,38 @@
+{
+  "name": "Logismiko Labs",
+  "short_name": "Logismiko Labs",
+  "description": "Engineering-led software studio for AI, web, and mobile products. Working with founders, startups, and businesses worldwide.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "orientation": "portrait",
+  "lang": "en-US",
+  "dir": "ltr",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "business", "developer"],
+  "shortcuts": [
+    {
+      "name": "Writing",
+      "short_name": "Writing",
+      "description": "Engineering notes and benchmarks",
+      "url": "/writing/",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "Contact",
+      "short_name": "Contact",
+      "description": "Discuss a project",
+      "url": "mailto:logismikolabs@gmail.com?subject=Project%20enquiry",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    }
+  ]
+}

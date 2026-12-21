@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Logismiko Labs · Writing</title>
+    <link>https://logismikolabs.com/writing/</link>
+    <description>Engineering notes and benchmarks from Logismiko Labs: mobile size budgets, visual QA, deterministic data, and PNG tooling.</description>
+    <lastBuildDate>Wed, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <language>en-US</language>
+    <managingEditor>logismikolabs@gmail.com (Logismiko Labs)</managingEditor>
+    <webMaster>logismikolabs@gmail.com (Logismiko Labs)</webMaster>
+    <atom:link href="https://logismikolabs.com/writing/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Catching layout bugs before launch with screencheck</title>
+      <link>https://logismikolabs.com/writing/visual-qa-with-screencheck.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/visual-qa-with-screencheck.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs visual QA CI gate.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Visual QA</category>
+      <category>screencheck</category>
+      <category>screenshot testing</category>
+    </item>
+    <item>
+      <title>Zero-dependency PNG diffing and tiling in Node.js with pngtool</title>
+      <link>https://logismikolabs.com/writing/zero-dependency-png-diffing.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/zero-dependency-png-diffing.html</guid>
+      <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling with zero external dependencies.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Node.js tooling</category>
+      <category>pngtool</category>
+      <category>PNG diffing</category>
+    </item>
+    <item>
+      <title>Budgets a store delivery size can actually meet</title>
+      <link>https://logismikolabs.com/writing/mobile-budgets.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/mobile-budgets.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Universal mobile budgets: under 15 MB simple and 25 MB medium delivery size, 2.5 s cold start, piloted vs draft stack tracks.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Mobile engineering</category>
+      <category>mobile budgets</category>
+      <category>app size</category>
+    </item>
+    <item>
+      <title>26 pages in 7.69 seconds: benchmarking screencap</title>
+      <link>https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>screencap v0.1.0 benchmarks: 26 pages auto-discovered in 6.39 s, concurrent capture in 7.69 s, 78 multi-viewport shots in 29.65 s.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Engineering benchmarks</category>
+      <category>screencap</category>
+      <category>benchmark</category>
+    </item>
+    <item>
+      <title>Same seed, same candles: deterministic synthetic market data</title>
+      <link>https://logismikolabs.com/writing/deterministic-market-data.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/deterministic-market-data.html</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Deterministic synthetic market data with TapeMachine: 525,600 one-minute bars in 285 ms, hash-verified seed reproducibility.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Data engineering</category>
+      <category>deterministic</category>
+      <category>market data</category>
+    </item>
+  </channel>
+</rss>

@@ -9,6 +9,7 @@
   <meta name="theme-color" content="#0b1220" />
   <link rel="canonical" href="https://logismikolabs.com/writing/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Logismiko Labs: Writing" />
@@ -23,6 +24,11 @@
   <meta name="twitter:description" content="Measured benchmarks, determinism notes, and mobile budgets from the Logismiko Labs bench." />
   <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta name="twitter:image:alt" content="Logismiko Labs: measured tools for shipping software" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
@@ -57,35 +63,35 @@
 
         <div class="post-list">
           <section class="post-card">
-            <p class="post-date">December 18, 2026 · screencheck</p>
+            <p class="post-date"><time datetime="2026-12-18">December 18, 2026</time> · screencheck</p>
             <h2><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></h2>
             <p>How screencheck v0.1.0 combines Playwright screenshot capture, zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs into a CI gate.</p>
             <a href="./visual-qa-with-screencheck.html">Read the visual QA post</a>
           </section>
 
           <section class="post-card">
-            <p class="post-date">December 18, 2026 · pngtool</p>
+            <p class="post-date"><time datetime="2026-12-18">December 18, 2026</time> · pngtool</p>
             <h2><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></h2>
             <p>Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins (node:zlib, node:crypto, node:fs).</p>
             <a href="./zero-dependency-png-diffing.html">Read the pngtool post</a>
           </section>
 
           <section class="post-card">
-            <p class="post-date">December 15, 2026 · screencap</p>
+            <p class="post-date"><time datetime="2026-12-15">December 15, 2026</time> · screencap</p>
             <h2><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h2>
             <p>How we benchmark full-app screenshot capture: discovery, sequential versus concurrent capture, and multi-viewport runs against a live 26-page site, with the commands to rerun it.</p>
             <a href="./26-pages-in-7-69-seconds.html">Read the benchmark post</a>
           </section>
 
           <section class="post-card">
-            <p class="post-date">December 15, 2026 · deterministic data</p>
+            <p class="post-date"><time datetime="2026-12-15">December 15, 2026</time> · deterministic data</p>
             <h2><a href="./deterministic-market-data.html">Same seed, same candles</a></h2>
             <p>Deterministic synthetic market data for testing trading software: 525,600 one-minute bars in 285 ms, hash-verified reproducibility, and why a seed belongs in a bug report.</p>
             <a href="./deterministic-market-data.html">Read the determinism post</a>
           </section>
 
           <section class="post-card">
-            <p class="post-date">December 15, 2026 · mobile standards</p>
+            <p class="post-date"><time datetime="2026-12-15">December 15, 2026</time> · mobile standards</p>
             <h2><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></h2>
             <p>Universal mobile budgets (15 MB simple, 25 MB medium, 2.5 s cold start), piloted versus draft stack tracks, and the calculator that turns them into a starter quality-gates.json.</p>
             <a href="./mobile-budgets.html">Read the budgets post</a>
