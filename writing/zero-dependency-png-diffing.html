@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Zero-dependency PNG diffing and tiling in Node.js with pngtool | Logismiko Labs</title>
+  <title>Zero-dependency PNG diffing in Node.js | Logismiko Labs</title>
   <meta name="description" content="How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#0b1220" />
@@ -12,8 +12,8 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
-  <meta property="og:title" content="Zero-dependency PNG diffing and tiling in Node.js with pngtool" />
-  <meta property="og:description" content="Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling with zero external dependencies." />
+  <meta property="og:title" content="Zero-dependency PNG diffing in Node.js" />
+  <meta property="og:description" content="How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins." />
   <meta property="og:url" content="https://logismikolabs.com/writing/zero-dependency-png-diffing.html" />
   <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta property="og:image:width" content="1600" />
@@ -30,22 +30,44 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:determiner" content="" />
   <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Zero-dependency PNG diffing and tiling in Node.js with pngtool" />
-  <meta name="twitter:description" content="Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling with zero external dependencies." />
+  <meta name="twitter:title" content="Zero-dependency PNG diffing in Node.js" />
+  <meta name="twitter:description" content="How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins." />
   <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "headline": "Zero-dependency PNG diffing and tiling in Node.js with pngtool",
+    "headline": "Zero-dependency PNG diffing and tiling in Node.js",
+    "description": "How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins.",
     "datePublished": "2026-12-18",
-    "author": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
-    "publisher": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "dateModified": "2026-12-18",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/zero-dependency-png-diffing.html"
+    },
     "url": "https://logismikolabs.com/writing/zero-dependency-png-diffing.html",
-    "image": "https://logismikolabs.com/assets/banner.jpg"
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Node.js tooling",
+    "keywords": "pngtool, PNG diffing, Node.js",
+    "inLanguage": "en-US"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +89,7 @@
       <nav class="nav-links">
         <a href="../#services">Services</a>
         <a href="../#projects">Projects</a>
-        <a href="./">Writing</a>
+        <a href="./" aria-current="page">Writing</a>
         <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
       </nav>
     </div>
@@ -125,7 +147,7 @@ const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</cod
         </p>
 
         <div class="callout">
-          <p><strong>Why this matters for your product:</strong> Lighter CI tooling with zero native dependencies means faster, more reliable automated checks on every release. Need help building or automating your web, mobile, or AI pipeline? <a href="mailto:logismikolabs@gmail.com?subject=Engineering%20automation%20enquiry">Start a conversation</a>.</p>
+          <p><strong>Why this matters for your product:</strong> Lighter CI tooling with zero native dependencies means faster, more reliable automated checks on every release. Need help building or automating your web, mobile, or AI pipeline? See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Engineering%20automation%20enquiry">Start a conversation</a>.</p>
         </div>
 
         <a class="back-link" href="./">All writing</a>
@@ -144,34 +166,6 @@ const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</cod
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "BlogPosting",
-      "headline": "Zero-dependency PNG diffing and tiling in Node.js with pngtool",
-      "description": "How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins.",
-      "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
-      "author": {
-        "@type": "Organization",
-        "name": "Logismiko Labs",
-        "url": "https://logismikolabs.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Logismiko Labs",
-        "url": "https://logismikolabs.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://logismikolabs.com/favicon.svg"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://logismikolabs.com/writing/zero-dependency-png-diffing.html"
-      },
-      "url": "https://logismikolabs.com/writing/zero-dependency-png-diffing.html",
-      "image": "https://logismikolabs.com/assets/banner.jpg",
-      "inLanguage": "en-US"
-    },
-    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -189,7 +183,7 @@ const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</cod
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "Zero-dependency PNG diffing and tiling in Node.js with pngtool",
+          "name": "Zero-dependency PNG diffing and tiling in Node.js",
           "item": "https://logismikolabs.com/writing/zero-dependency-png-diffing.html"
         }
       ]
@@ -211,5 +205,17 @@ const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</cod
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
 </body>
 </html>

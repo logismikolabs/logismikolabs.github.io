@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cold start budgets: 2.5 s on budget phones | Logismiko Labs</title>
+  <meta name="description" content="How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/cold-start-budgets.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Cold start budgets: 2.5 s on budget phones" />
+  <meta property="og:description" content="How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/cold-start-budgets.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="cold start" />
+  <meta property="article:tag" content="app performance" />
+  <meta property="article:tag" content="mobile budgets" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cold start budgets: 2.5 s on budget phones" />
+  <meta name="twitter:description" content="How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Cold start budgets: what 2.5 s looks like on a budget phone",
+    "description": "How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/cold-start-budgets.html"
+    },
+    "url": "https://logismikolabs.com/writing/cold-start-budgets.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "cold start, app performance, mobile budgets",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Cold start budgets: what 2.5 s looks like on a budget phone</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The splash screen is hiding a number. On a mid-range phone the app may look
+          instant; on the phone most users actually carry, the first screen takes seconds.
+          A startup budget only means something if you measure the thing the user feels,
+          on the device they feel it on.
+        </p>
+
+        <h2>The problem: fast on your phone, slow on theirs</h2>
+        <p>
+          Developers test on flagships. Users carry older, slower devices with less memory
+          and a colder disk cache. Startup is the first performance impression, and it is
+          the one teams measure last. The budget in the title, 2.5 s to first interactive
+          frame on a reference device, exists to make that gap visible.
+        </p>
+
+        <h2>What counts as cold start</h2>
+        <p>
+          Three launch types get conflated:
+        </p>
+        <ul>
+          <li><strong>Cold:</strong> no process exists. The system forks the app, loads the runtime, runs initialization, and draws the first frame.</li>
+          <li><strong>Warm:</strong> a process exists in the background and the activity is recreated.</li>
+          <li><strong>Hot:</strong> the activity is still in memory and comes to the foreground.</li>
+        </ul>
+        <p>
+          Report all three separately. A fast warm start hides a slow cold one, and cold
+          start is what a new user experiences after an update or a reboot.
+        </p>
+
+        <h2>The phases of startup</h2>
+        <p>
+          On Android, a cold launch walks through process creation (Zygote fork),
+          <code>Application.onCreate</code>, activity creation and view inflation, first
+          layout and draw, and finally the first frame committed to the display. Content
+          providers declared in the manifest also run before <code>Application.onCreate</code>,
+          which is why a "harmless" SDK can cost time at startup.
+        </p>
+        <p>
+          On iOS, startup has a pre-main phase (dyld loading the executable and frameworks,
+          static initializers) and a post-main phase (app delegate, scene setup, first
+          render). Pre-main work is invisible in your app code and very real in Instruments.
+        </p>
+        <p>
+          Cross-platform stacks add their own runtime: Flutter engine and Dart isolate
+          initialization, Hermes and JS bundle evaluation for React Native, webview creation
+          and JS boot for Capacitor. The
+          <a href="./flutter-vs-expo-vs-capacitor.html">stack comparison</a> covers the
+          architecture differences.
+        </p>
+
+        <h2>How to measure honestly</h2>
+        <p>
+          Always measure a <strong>release build</strong> on a <strong>freshly installed</strong>
+          app, with the device rebooted or the app force-stopped. Debug builds are a
+          different product.
+        </p>
+        <pre><code># Android: force-stop, then launch and print timings
+adb shell am start -S -W -n com.example.app/.MainActivity</code></pre>
+        <p>
+          The output reports <code>TotalTime</code> and <code>WaitTime</code> for the
+          activity. Repeat from a force-stopped state several times and keep the spread,
+          not just the best run. Play Console's Android vitals adds real-device startup data
+          once the app is published.
+        </p>
+        <p>
+          On iOS, use Instruments with the App Launch template against a release build on a
+          device, and read time to first frame rather than total session time. MetricKit's
+          app launch metrics give you aggregated field data from real users.
+        </p>
+        <p>
+          In Flutter, the profiler can trace startup itself:
+        </p>
+        <pre><code>flutter run --profile --trace-startup</code></pre>
+        <p>
+          The timeline shows engine initialization, framework startup, and the first frame,
+          which is exactly the span a startup budget covers.
+        </p>
+
+        <details class="aside">
+          <summary>Making the Android measurement repeatable with Macrobenchmark</summary>
+          <p>
+            The one-off <code>adb</code> run tells you where you are. A Macrobenchmark test
+            keeps it honest: a <code>BenchmarkRule</code> with
+            <code>StartupTimingMetric</code>, <code>StartupMode.COLD</code>, and a
+            <code>CompilationMode</code> that matches what users get (partial, with a baseline
+            profile installed, is the realistic case). Run it on a dedicated device or a
+            matching emulator profile, and record the results per release.
+          </p>
+        </details>
+
+        <h2>Where the time goes</h2>
+        <ul>
+          <li><strong>Runtime and bundle initialization:</strong> engine startup, JavaScript evaluation, or webview creation.</li>
+          <li><strong>Plugin and SDK init:</strong> analytics, ads, crash reporting, push, and database clients all want to run at launch.</li>
+          <li><strong>First network work:</strong> awaiting a session check or remote config before drawing anything.</li>
+          <li><strong>Fonts and assets:</strong> loading full font families and oversized images for the first screen.</li>
+          <li><strong>Hidden splash work:</strong> migrations, cache warmups, and feature-flag reads behind the splash screen.</li>
+        </ul>
+
+        <h2>Fixes that usually pay</h2>
+        <ol>
+          <li><strong>Draw first, initialize later.</strong> Render a usable first screen, then start non-critical SDKs after it.</li>
+          <li><strong>Lazy-load plugins.</strong> Register what the first screen needs, not everything the app can do.</li>
+          <li><strong>Reorder initializers.</strong> On Android, the App Startup library makes initialization order explicit and lets you remove eager content providers.</li>
+          <li><strong>Ship a baseline profile.</strong> Android compiles the hot startup path ahead of time instead of interpreting it.</li>
+          <li><strong>Read cache synchronously, network asynchronously.</strong> Show cached state immediately and refresh in place.</li>
+          <li><strong>Subset fonts and right-size the first image.</strong> The first screen should not pay for assets used deeper in the app.</li>
+          <li><strong>Keep disk and network off the main thread.</strong> StrictMode catches what you missed.</li>
+          <li><strong>Measure again after each change.</strong> Startup is a sum of many small costs and a few surprises.</li>
+        </ol>
+
+        <details class="aside">
+          <summary>Why pre-main time matters on iOS</summary>
+          <p>
+            Embedded frameworks, static initializers, and <code>+load</code> methods run
+            before your <code>main()</code>. Instruments attributes them to the launch
+            template's pre-main phase. Fewer dynamic frameworks and lazier globals usually
+            beat anything you can do after main. On Android, the equivalent invisible cost
+            is manifest content providers.
+          </p>
+        </details>
+
+        <h2>Guardrails in CI</h2>
+        <p>
+          Treat startup like a test: a recorded baseline per device class, a threshold for
+          regression, and a failing build when exceeded. A Macrobenchmark run on every
+          release candidate is enough to start. Without a gate, startup regressions arrive
+          one SDK at a time and nobody notices until the reviews do.
+        </p>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build AI, web, and mobile products and hold them to measurable budgets. Our
+          <a href="https://logismikolabs.com/mobile-engineering-standards/">Mobile Engineering Standards</a>
+          budget under 2.5 s cold start on reference devices (a Galaxy A15 class Android
+          phone and an iPhone 12), alongside 60 FPS and zero known critical crashes. The
+          same file declares size and startup limits that the <code>mes doctor</code> CLI
+          and a GitHub Action enforce. The budget rationale is in
+          <a href="./mobile-budgets.html">Universal mobile budgets</a>. We are based in
+          India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>First screen feels slow?</strong> Send the stack and the device you care about, and we will profile it with you. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./mobile-budgets.html">Universal mobile budgets</a></li>
+        <li><a href="./flutter-vs-expo-vs-capacitor.html">Choosing a cross-platform stack</a></li>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Cold start budgets",
+          "item": "https://logismikolabs.com/writing/cold-start-budgets.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

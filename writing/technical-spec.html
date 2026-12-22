@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What belongs in a technical spec | Logismiko Labs</title>
+  <meta name="description" content="The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/technical-spec.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="What belongs in a technical spec" />
+  <meta property="og:description" content="The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/technical-spec.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Consulting" />
+  <meta property="article:tag" content="technical spec" />
+  <meta property="article:tag" content="software design" />
+  <meta property="article:tag" content="documentation" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What belongs in a technical spec" />
+  <meta name="twitter:description" content="The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What belongs in a technical spec",
+    "description": "The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/technical-spec.html"
+    },
+    "url": "https://logismikolabs.com/writing/technical-spec.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Consulting",
+    "keywords": "technical spec, software design, documentation",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Consulting</p>
+        <h1>What belongs in a technical spec</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The spec was a paragraph and a link to a design file. Halfway through the build,
+          two people had different definitions of "done". A spec is the written record of
+          what will be built, for whom, with which trade-offs, so a team can build from it
+          and a reviewer can disagree with it before the code exists.
+        </p>
+
+        <h2>The problem: a spec that cannot be argued with</h2>
+        <p>
+          A vague spec feels fast to write and costs weeks later. A good one is short, specific,
+          and falsifiable. Every section below exists because its absence has caused a
+          misunderstanding on a real project.
+        </p>
+
+        <h2>The sections</h2>
+
+        <h3>1. Problem and context</h3>
+        <p>
+          What is broken today, who feels it, and what happens if nothing is built. Link the
+          ticket, the customer conversation, or the metric that motivated it. One paragraph is
+          enough if it is honest.
+        </p>
+
+        <h3>2. Users and use cases</h3>
+        <p>
+          The roles involved and the stories they need. Name the primary user of this version,
+          not every possible one.
+        </p>
+
+        <h3>3. Scope and non-goals</h3>
+        <p>
+          What ships in this change, and explicitly what does not. The non-goals are where most
+          scope disputes are settled, so write them with the same care as the goals.
+        </p>
+
+        <h3>4. Flows</h3>
+        <p>
+          The main user journey, step by step, including empty, loading, and error states. A
+          numbered list or a diagram both work; ambiguity does not.
+        </p>
+
+        <h3>5. Data model</h3>
+        <p>
+          Entities, fields, relationships, and migrations. Note what is nullable, what is
+          unique, and what happens to existing rows.
+        </p>
+        <pre><code>create table invoices (
+  id uuid primary key,
+  customer_id uuid not null references customers(id),
+  amount_cents integer not null check (amount_cents &gt; 0),
+  status text not null default 'draft',
+  created_at timestamptz not null default now()
+);
+create index invoices_customer_id_idx on invoices (customer_id);</code></pre>
+
+        <h3>6. API and interfaces</h3>
+        <p>
+          Endpoints, inputs, outputs, status codes, and versioning. A small contract table
+          beats prose:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>Path</th><th>Request</th><th>Response</th><th>Idempotency</th></tr></thead>
+            <tbody>
+              <tr><td>POST</td><td>/api/invoices</td><td>customerId, amountCents</td><td>201 invoice</td><td>Idempotency-Key header</td></tr>
+              <tr><td>GET</td><td>/api/invoices/:id</td><td>path id</td><td>200 invoice, 404</td><td>Safe</td></tr>
+              <tr><td>POST</td><td>/api/invoices/:id/send</td><td>path id</td><td>202, 409 if sent</td><td>Idempotent by state</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          For AI features, include the prompt contract, model configuration, context limits,
+          and fallback behavior. "Call the LLM" is not an interface.
+        </p>
+
+        <h3>7. Failure states</h3>
+        <p>
+          What the system does when a dependency is down, a request is retried, or the input is
+          hostile. Timeouts, idempotency, and the user-visible message belong here, not in a
+          postmortem.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Code</th><th>When</th><th>User sees</th><th>System does</th></tr></thead>
+            <tbody>
+              <tr><td>PAYMENT_DECLINED</td><td>Provider declines</td><td>"Payment was declined. Try another method."</td><td>No order; event logged</td></tr>
+              <tr><td>PROVIDER_TIMEOUT</td><td>No response in time</td><td>"We are checking your payment."</td><td>Retry with the same idempotency key</td></tr>
+              <tr><td>RATE_LIMITED</td><td>Too many requests</td><td>Retry hint</td><td>Backoff, no duplicate write</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8. Non-functional requirements</h3>
+        <p>
+          Performance, size, accessibility, security, privacy, and cost targets, each with how
+          it will be verified:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Area</th><th>Target</th><th>Verified by</th></tr></thead>
+            <tbody>
+              <tr><td>Latency</td><td>p95 budget for the main action</td><td>Load test in CI</td></tr>
+              <tr><td>Mobile size</td><td>Store delivery budget</td><td>Size gate on release build</td></tr>
+              <tr><td>Cold start</td><td>Budget on the reference device</td><td>Macrobenchmark</td></tr>
+              <tr><td>Accessibility</td><td>Keyboard paths, contrast, labels</td><td>Automated audit plus manual pass</td></tr>
+              <tr><td>Cost</td><td>Per-request budget for AI calls</td><td>Token accounting in logs</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>9. Testing</h3>
+        <p>
+          What is verified automatically, what is checked manually, and what fixture or seed
+          data the tests need. Name the CI gates.
+        </p>
+
+        <h3>10. Rollout</h3>
+        <p>
+          Feature flags, migration order, monitoring, and rollback. A spec that ends at
+          "deploy" is missing the part where it can fail.
+        </p>
+
+        <h3>11. Open questions</h3>
+        <p>
+          Unknowns with an owner and a deadline. An empty list usually means the spec has not
+          been reviewed yet.
+        </p>
+
+        <h2>A skeleton to copy</h2>
+        <pre><code># Feature: name
+
+## Problem and context
+## Users and use cases
+## Scope
+### In scope
+### Non-goals
+## Flows
+## Data model
+## API and interfaces
+## Failure states
+## Non-functional requirements
+## Testing
+## Rollout and rollback
+## Open questions</code></pre>
+
+        <details class="aside">
+          <summary>Spec, ADR, and RFC: which document is which</summary>
+          <p>
+            A spec describes what will be built for one change, in enough detail to build and
+            test it. An architecture decision record (ADR) captures one decision and its
+            consequences, permanently. An RFC is a spec circulated for comment before it is
+            accepted. Small teams can merge all three into one document, as long as the
+            decisions stay linked from the code they affect.
+          </p>
+        </details>
+
+        <h2>What to leave out</h2>
+        <ul>
+          <li>Visual minutiae that a design file already settles.</li>
+          <li>Speculative features for later that nobody has committed to. They belong in a backlog.</li>
+          <li>Long market analysis. Link it if it matters.</li>
+          <li>Certainty you do not have. Label estimates as estimates.</li>
+        </ul>
+
+        <h2>Keeping it alive</h2>
+        <p>
+          Version the spec with the code, update it when scope changes, and record the
+          decisions that were argued about as small architecture decision records. When the
+          project ends, the spec is the explanation the next team inherits.
+        </p>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We are an engineering-led software studio, and a written spec is part of how we
+          work: scope, milestones, architecture, and pricing are agreed before development.
+          We build AI, web, and mobile products for founders, startups, and businesses, and
+          we also take on consulting engagements that are just the spec and the architecture
+          review, with no build attached. If you have a feature that keeps growing every time
+          it is discussed, writing it down is usually the cheapest fix.
+        </p>
+        <p>
+          We are based in India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Need a second pair of eyes on a spec?</strong> We write and review specs for products of every size. See our <a href="../#services">product engineering and consulting services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Technical%20consulting%20enquiry">Start a conversation</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./scope-an-mvp.html">How to scope an MVP</a></li>
+        <li><a href="./architecture-review-checklist.html">Architecture review checklist</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What belongs in a technical spec",
+          "item": "https://logismikolabs.com/writing/technical-spec.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

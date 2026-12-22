@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Catching layout bugs before launch with screencheck | Logismiko Labs</title>
-  <meta name="description" content="screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs visual QA CI gate." />
+  <title>Catching layout bugs with screencheck | Logismiko Labs</title>
+  <meta name="description" content="screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs as one visual QA CI gate." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#0b1220" />
   <link rel="canonical" href="https://logismikolabs.com/writing/visual-qa-with-screencheck.html" />
@@ -12,8 +12,8 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
-  <meta property="og:title" content="Catching layout bugs before launch with screencheck" />
-  <meta property="og:description" content="Zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate." />
+  <meta property="og:title" content="Catching layout bugs with screencheck" />
+  <meta property="og:description" content="screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs as one visual QA CI gate." />
   <meta property="og:url" content="https://logismikolabs.com/writing/visual-qa-with-screencheck.html" />
   <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta property="og:image:width" content="1600" />
@@ -30,10 +30,11 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:determiner" content="" />
   <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Catching layout bugs before launch with screencheck" />
-  <meta name="twitter:description" content="Zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate." />
+  <meta name="twitter:title" content="Catching layout bugs with screencheck" />
+  <meta name="twitter:description" content="screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs as one visual QA CI gate." />
   <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
   <script type="application/ld+json">
@@ -41,11 +42,32 @@
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": "Catching layout bugs before launch with screencheck",
+    "description": "screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs as one visual QA CI gate.",
     "datePublished": "2026-12-18",
-    "author": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
-    "publisher": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "dateModified": "2026-12-18",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html"
+    },
     "url": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html",
-    "image": "https://logismikolabs.com/assets/banner.jpg"
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Visual QA",
+    "keywords": "screencheck, visual QA, screenshot testing",
+    "inLanguage": "en-US"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +89,7 @@
       <nav class="nav-links">
         <a href="../#services">Services</a>
         <a href="../#projects">Projects</a>
-        <a href="./">Writing</a>
+        <a href="./" aria-current="page">Writing</a>
         <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
       </nav>
     </div>
@@ -145,7 +167,7 @@ screencheck --url https://example.com --viewports desktop,mobile --provider open
         </p>
 
         <div class="callout">
-          <p><strong>Why this matters for your product:</strong> Automated visual QA catches broken layouts, blank screens, and mobile overflow on every pull request before customers see them. Want this wired into your web app? <a href="mailto:logismikolabs@gmail.com?subject=Web%20QA%20enquiry">Discuss a project</a>.</p>
+          <p><strong>Why this matters for your product:</strong> Automated visual QA catches broken layouts, blank screens, and mobile overflow on every pull request before customers see them. Want this wired into your web app? See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20QA%20enquiry">Discuss a project</a>.</p>
         </div>
 
         <a class="back-link" href="./">All writing</a>
@@ -163,34 +185,6 @@ screencheck --url https://example.com --viewports desktop,mobile --provider open
 {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "BlogPosting",
-      "headline": "Catching layout bugs before launch with screencheck",
-      "description": "How screencheck v0.1.0 pairs Playwright screenshot capture with zero-key local heuristics, baseline pixel diffs, tall-page tiling, and pluggable Vision LLMs in one CI gate.",
-      "datePublished": "2026-12-18",
-      "dateModified": "2026-12-18",
-      "author": {
-        "@type": "Organization",
-        "name": "Logismiko Labs",
-        "url": "https://logismikolabs.com/"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "Logismiko Labs",
-        "url": "https://logismikolabs.com/",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://logismikolabs.com/favicon.svg"
-        }
-      },
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html"
-      },
-      "url": "https://logismikolabs.com/writing/visual-qa-with-screencheck.html",
-      "image": "https://logismikolabs.com/assets/banner.jpg",
-      "inLanguage": "en-US"
-    },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -231,5 +225,17 @@ screencheck --url https://example.com --viewports desktop,mobile --provider open
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
 </body>
 </html>

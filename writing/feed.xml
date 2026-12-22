@@ -3,12 +3,132 @@
   <channel>
     <title>Logismiko Labs · Writing</title>
     <link>https://logismikolabs.com/writing/</link>
-    <description>Engineering notes and benchmarks from Logismiko Labs: mobile size budgets, visual QA, deterministic data, and PNG tooling.</description>
-    <lastBuildDate>Wed, 18 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <description>Engineering notes from Logismiko Labs on mobile budgets, store review, visual QA, AI engineering, and product consulting.</description>
+    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
     <language>en-US</language>
     <managingEditor>logismikolabs@gmail.com (Logismiko Labs)</managingEditor>
     <webMaster>logismikolabs@gmail.com (Logismiko Labs)</webMaster>
     <atom:link href="https://logismikolabs.com/writing/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</title>
+      <link>https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Choosing between Flutter, Expo/React Native, and Capacitor on store delivery size, cold start, native access, and team fit, with the budgets to hold each stack to.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Mobile engineering</category>
+      <category>cross-platform</category>
+    </item>
+    <item>
+      <title>Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</title>
+      <link>https://logismikolabs.com/writing/why-is-my-app-40mb.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/why-is-my-app-40mb.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Where app size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB store delivery budget.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Mobile engineering</category>
+      <category>app size</category>
+    </item>
+    <item>
+      <title>Google Play and App Store rejection reasons, and the fix for each</title>
+      <link>https://logismikolabs.com/writing/app-store-rejection-reasons.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/app-store-rejection-reasons.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The recurring Google Play and App Store rejection categories, from launch crashes and privacy declarations to payments and metadata, with the fix for each.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Mobile engineering</category>
+      <category>store review</category>
+    </item>
+    <item>
+      <title>Cold start budgets: what 2.5 s looks like on a budget phone</title>
+      <link>https://logismikolabs.com/writing/cold-start-budgets.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/cold-start-budgets.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Measuring cold start against a 2.5 s budget on a reference device, and the initialization work that usually pays to defer.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Mobile engineering</category>
+      <category>cold start</category>
+    </item>
+    <item>
+      <title>Visual regression testing with Playwright and GitHub Actions</title>
+      <link>https://logismikolabs.com/writing/playwright-visual-regression.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/playwright-visual-regression.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A full Playwright visual regression setup: config, screenshot tests, baselines, and a GitHub Actions workflow that uploads diffs on failure.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Visual QA</category>
+      <category>playwright</category>
+    </item>
+    <item>
+      <title>Tuning pixel diff thresholds so CI stays green</title>
+      <link>https://logismikolabs.com/writing/pixel-diff-thresholds.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/pixel-diff-thresholds.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Stabilizing, masking, and thresholding a screenshot suite so it fails only when something actually changed.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Visual QA</category>
+      <category>pixel diff</category>
+    </item>
+    <item>
+      <title>RAG in production: chunking, retrieval, and cost per answer</title>
+      <link>https://logismikolabs.com/writing/rag-in-production.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/rag-in-production.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Structure-aware chunking, hybrid retrieval, citations, evaluation, and the cost model behind each RAG answer.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>AI engineering</category>
+      <category>RAG</category>
+    </item>
+    <item>
+      <title>How to evaluate an AI feature before shipping it</title>
+      <link>https://logismikolabs.com/writing/evaluating-ai-features.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/evaluating-ai-features.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Golden sets, rubrics, regression prompts in CI, and cost and latency budgets for AI features.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>AI engineering</category>
+      <category>LLM evaluation</category>
+    </item>
+    <item>
+      <title>AI agent architecture: tools, guardrails, and the human in the loop</title>
+      <link>https://logismikolabs.com/writing/ai-agent-architecture.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/ai-agent-architecture.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Typed tools, least privilege, idempotent retries, approval gates, and observability for production AI agents.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>AI engineering</category>
+      <category>AI agents</category>
+    </item>
+    <item>
+      <title>An architecture review checklist for a growing codebase</title>
+      <link>https://logismikolabs.com/writing/architecture-review-checklist.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/architecture-review-checklist.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A review across boundaries, data, failure modes, observability, security, testing, delivery, and cost, ending in a ranked fix plan.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Consulting</category>
+      <category>architecture review</category>
+    </item>
+    <item>
+      <title>How to scope an MVP before hiring a development studio</title>
+      <link>https://logismikolabs.com/writing/scope-an-mvp.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/scope-an-mvp.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Defining the core loop, writing the scope down, setting quality targets, and the questions to ask a studio.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Consulting</category>
+      <category>MVP</category>
+    </item>
+    <item>
+      <title>What belongs in a technical spec</title>
+      <link>https://logismikolabs.com/writing/technical-spec.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/technical-spec.html</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The sections that make a technical spec buildable, from non-goals and failure states to testing and rollout.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Consulting</category>
+      <category>technical spec</category>
+    </item>
     <item>
       <title>Catching layout bugs before launch with screencheck</title>
       <link>https://logismikolabs.com/writing/visual-qa-with-screencheck.html</link>

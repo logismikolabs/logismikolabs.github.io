@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Logismiko Labs: Writing</title>
-  <meta name="description" content="Engineering notes from Logismiko Labs: measured benchmarks for screencap, deterministic synthetic market data, and mobile size budgets that fit store limits." />
+  <title>Engineering Notes on Mobile and AI | Logismiko Labs</title>
+  <meta name="description" content="Engineering notes from Logismiko Labs on mobile budgets, store review, visual QA with Playwright, RAG, AI agents, and product consulting." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#0b1220" />
   <link rel="canonical" href="https://logismikolabs.com/writing/" />
@@ -12,24 +12,25 @@
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Logismiko Labs" />
-  <meta property="og:title" content="Logismiko Labs: Writing" />
-  <meta property="og:description" content="Measured benchmarks, determinism notes, and mobile budgets from the Logismiko Labs bench." />
+  <meta property="og:title" content="Engineering Notes on Mobile and AI" />
+  <meta property="og:description" content="Engineering notes from Logismiko Labs on mobile budgets, store review, visual QA with Playwright, RAG, AI agents, and product consulting." />
   <meta property="og:url" content="https://logismikolabs.com/writing/" />
   <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta property="og:image:width" content="1600" />
   <meta property="og:image:height" content="900" />
   <meta property="og:image:alt" content="Logismiko Labs: measured tools for shipping software" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Logismiko Labs: Writing" />
-  <meta name="twitter:description" content="Measured benchmarks, determinism notes, and mobile budgets from the Logismiko Labs bench." />
+  <meta name="twitter:title" content="Engineering Notes on Mobile and AI" />
+  <meta name="twitter:description" content="Engineering notes from Logismiko Labs on mobile budgets, store review, visual QA with Playwright, RAG, AI agents, and product consulting." />
   <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta name="twitter:image:alt" content="Logismiko Labs: measured tools for shipping software" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:determiner" content="" />
   <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
   <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -56,56 +57,287 @@
 
   <main id="main-content">
     <article>
-      <div class="container">
-        <p class="post-context">Logismiko Labs · Writing</p>
-        <h1>Engineering notes &amp; benchmarks</h1>
-        <p class="lede">How we keep mobile apps lightweight, test web layouts across devices, and verify software behavior. Every number below comes from our own studio tools and links to the method behind it.</p>
+      <div class="container container-wide">
+        <svg class="glyph-defs" aria-hidden="true" focusable="false">
+          <defs>
+            <symbol id="glyph-mobile" viewBox="0 0 320 180">
+              <rect x="122" y="20" width="76" height="140" rx="14" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <rect x="142" y="40" width="36" height="5" rx="2.5" fill="currentColor" opacity=".9"/>
+              <rect x="142" y="53" width="26" height="5" rx="2.5" fill="currentColor" opacity=".6"/>
+              <rect x="142" y="66" width="30" height="5" rx="2.5" fill="currentColor" opacity=".4"/>
+              <rect x="142" y="92" width="36" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/>
+              <path d="M80 56h24M80 80h24M80 104h24M80 128h24" stroke="currentColor" stroke-width="1.4" opacity=".3"/>
+              <path d="M216 56h24M216 80h24M216 104h24M216 128h24" stroke="currentColor" stroke-width="1.4" opacity=".3"/>
+              <circle cx="160" cy="140" r="3" fill="currentColor"/>
+            </symbol>
+            <symbol id="glyph-visual" viewBox="0 0 320 180">
+              <rect x="96" y="26" width="128" height="120" rx="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M96 48h128" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+              <circle cx="110" cy="37" r="2.5" fill="currentColor"/><circle cx="120" cy="37" r="2.5" fill="currentColor" opacity=".5"/>
+              <rect x="112" y="64" width="44" height="8" rx="3" fill="currentColor" opacity=".8"/>
+              <rect x="112" y="82" width="70" height="5" rx="2.5" fill="currentColor" opacity=".4"/>
+              <rect x="112" y="95" width="54" height="5" rx="2.5" fill="currentColor" opacity=".4"/>
+              <rect x="112" y="112" width="38" height="12" rx="3" fill="none" stroke="#fb7185" stroke-dasharray="3 3"/>
+              <line x1="96" y1="90" x2="224" y2="90" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" opacity=".5"/>
+            </symbol>
+            <symbol id="glyph-ai" viewBox="0 0 320 180">
+              <g stroke="currentColor" stroke-width="1.4" opacity=".55">
+                <path d="M160 90 112 56M160 90 112 124M160 90 208 56M160 90 208 124M112 56v68M208 56v68"/>
+              </g>
+              <g fill="currentColor">
+                <circle cx="160" cy="90" r="9"/>
+                <circle cx="112" cy="56" r="5"/><circle cx="112" cy="124" r="5"/>
+                <circle cx="208" cy="56" r="5"/><circle cx="208" cy="124" r="5"/>
+              </g>
+              <circle cx="160" cy="90" r="22" fill="none" stroke="currentColor" opacity=".3"/>
+              <path d="M244 44l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="currentColor" opacity=".5"/>
+            </symbol>
+            <symbol id="glyph-consulting" viewBox="0 0 320 180">
+              <rect x="112" y="24" width="96" height="132" rx="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M130 48h48M130 64h60M130 80h52" stroke="currentColor" stroke-width="1.4" opacity=".4"/>
+              <g stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m130 104 5 5 10-12"/>
+                <path d="m130 124 5 5 10-12"/>
+              </g>
+              <path d="M154 110h30M154 130h22" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
+              <path d="M232 28v124" stroke="currentColor" stroke-width="1" opacity=".2"/>
+            </symbol>
+            <symbol id="glyph-data" viewBox="0 0 320 180">
+              <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+                <path d="M106 56v84M132 42v96M158 66v72M184 36v104M210 60v84M236 46v98"/>
+              </g>
+              <g fill="currentColor">
+                <rect x="100" y="74" width="12" height="40" rx="2"/>
+                <rect x="126" y="62" width="12" height="48" rx="2" opacity=".7"/>
+                <rect x="152" y="84" width="12" height="30" rx="2"/>
+                <rect x="178" y="52" width="12" height="54" rx="2" opacity=".7"/>
+                <rect x="204" y="78" width="12" height="36" rx="2"/>
+                <rect x="230" y="64" width="12" height="44" rx="2" opacity=".7"/>
+              </g>
+              <line x1="88" y1="130" x2="254" y2="130" stroke="currentColor" stroke-width="1" opacity=".25" stroke-dasharray="3 5"/>
+            </symbol>
+          </defs>
+        </svg>
 
-        <div class="post-list">
-          <section class="post-card">
-            <p class="post-date"><time datetime="2026-12-18">December 18, 2026</time> · screencheck</p>
-            <h2><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></h2>
-            <p>How screencheck v0.1.0 combines Playwright screenshot capture, zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs into a CI gate.</p>
-            <a href="./visual-qa-with-screencheck.html">Read the visual QA post</a>
-          </section>
+        <header class="archive-hero">
+          <p class="post-context">Logismiko Labs · Writing</p>
+          <h1>Engineering notes <em>&amp; benchmarks</em></h1>
+          <p class="lede">How we keep mobile apps lightweight, test web layouts across devices, and verify software behavior. Where a post cites a number, it comes from our own studio tools and links to the method behind it.</p>
+          <p class="archive-meta"><span>17 notes</span><span>Last updated <time datetime="2026-12-22">December 22, 2026</time></span></p>
+          <nav class="archive-index" aria-label="Topics on this page">
+            <a href="#mobile" class="idx-mobile"><span class="tick"></span>Mobile<span class="count">5</span></a>
+            <a href="#visual-qa" class="idx-visual"><span class="tick"></span>Visual QA<span class="count">5</span></a>
+            <a href="#ai" class="idx-ai"><span class="tick"></span>AI<span class="count">3</span></a>
+            <a href="#consulting" class="idx-consulting"><span class="tick"></span>Consulting<span class="count">3</span></a>
+            <a href="#data" class="idx-data"><span class="tick"></span>Data<span class="count">1</span></a>
+          </nav>
+        </header>
 
-          <section class="post-card">
-            <p class="post-date"><time datetime="2026-12-18">December 18, 2026</time> · pngtool</p>
-            <h2><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></h2>
-            <p>Pure-Node 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins (node:zlib, node:crypto, node:fs).</p>
-            <a href="./zero-dependency-png-diffing.html">Read the pngtool post</a>
-          </section>
+        <section class="post-group group-mobile" id="mobile" aria-labelledby="mobile-title">
+          <div class="group-head">
+            <h2 id="mobile-title">Mobile engineering</h2>
+            <span class="group-count">5 notes</span>
+          </div>
+          <div class="post-grid">
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">cross-platform</span></div>
+              <h3><a href="./flutter-vs-expo-vs-capacitor.html">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</a></h3>
+              <p class="post-summary">Store delivery size, cold start, native access, team fit, and store rules compared as decision criteria.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">app size</span></div>
+              <h3><a href="./why-is-my-app-40mb.html">Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a></h3>
+              <p class="post-summary">The four sizes teams confuse, what users actually download, and the usual suspects to cut first.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">store review</span></div>
+              <h3><a href="./app-store-rejection-reasons.html">Google Play and App Store rejection reasons, and the fix for each</a></h3>
+              <p class="post-summary">The rejection categories that catch most submissions, from launch crashes and privacy declarations to payments.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">cold start</span></div>
+              <h3><a href="./cold-start-budgets.html">Cold start budgets: what 2.5 s looks like on a budget phone</a></h3>
+              <p class="post-summary">What counts as cold start, how to measure it honestly per stack, and where startup time actually goes.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">mobile standards</span></div>
+              <h3><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></h3>
+              <p class="post-summary">Universal mobile budgets, piloted versus draft stack tracks, and the calculator that turns them into quality gates.</p>
+              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
+            </article>
+          </div>
+        </section>
 
-          <section class="post-card">
-            <p class="post-date"><time datetime="2026-12-15">December 15, 2026</time> · screencap</p>
-            <h2><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h2>
-            <p>How we benchmark full-app screenshot capture: discovery, sequential versus concurrent capture, and multi-viewport runs against a live 26-page site, with the commands to rerun it.</p>
-            <a href="./26-pages-in-7-69-seconds.html">Read the benchmark post</a>
-          </section>
+        <section class="post-group group-visual" id="visual-qa" aria-labelledby="visual-title">
+          <div class="group-head">
+            <h2 id="visual-title">Visual QA</h2>
+            <span class="group-count">5 notes</span>
+          </div>
+          <div class="post-grid">
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">playwright</span></div>
+              <h3><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></h3>
+              <p class="post-summary">Config, screenshot tests, baseline strategy, and a CI workflow that uploads diffs when a test fails.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">pixel diff</span></div>
+              <h3><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a></h3>
+              <p class="post-summary">Stabilize first, mask second, threshold last: keeping a screenshot suite honest without making it blind.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">screencheck</span></div>
+              <h3><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></h3>
+              <p class="post-summary">Playwright capture, local heuristics, baseline pixel diffing, and pluggable Vision LLMs as one CI gate.</p>
+              <p class="post-card-date"><time datetime="2026-12-18">Dec 18, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">pngtool</span></div>
+              <h3><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></h3>
+              <p class="post-summary">Pure-Node PNG decode and encode, perceptual dHash, pixel diffing, and vertical tiling with built-ins only.</p>
+              <p class="post-card-date"><time datetime="2026-12-18">Dec 18, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">benchmark</span></div>
+              <h3><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h3>
+              <p class="post-summary">Full-app capture benchmarked: discovery, sequential versus concurrent capture, and multi-viewport runs on a live site.</p>
+              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
+            </article>
+          </div>
+        </section>
 
-          <section class="post-card">
-            <p class="post-date"><time datetime="2026-12-15">December 15, 2026</time> · deterministic data</p>
-            <h2><a href="./deterministic-market-data.html">Same seed, same candles</a></h2>
-            <p>Deterministic synthetic market data for testing trading software: 525,600 one-minute bars in 285 ms, hash-verified reproducibility, and why a seed belongs in a bug report.</p>
-            <a href="./deterministic-market-data.html">Read the determinism post</a>
-          </section>
+        <section class="post-group group-ai" id="ai" aria-labelledby="ai-title">
+          <div class="group-head">
+            <h2 id="ai-title">AI engineering</h2>
+            <span class="group-count">3 notes</span>
+          </div>
+          <div class="post-grid">
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">RAG</span></div>
+              <h3><a href="./rag-in-production.html">RAG in production: chunking, retrieval, and cost per answer</a></h3>
+              <p class="post-summary">Structure-aware chunking, hybrid retrieval, citations, evaluation, and the cost model behind each answer.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">evaluation</span></div>
+              <h3><a href="./evaluating-ai-features.html">How to evaluate an AI feature before shipping it</a></h3>
+              <p class="post-summary">Golden sets, rubrics, regression prompts in CI, and the cost and latency budgets an AI feature should ship with.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">agents</span></div>
+              <h3><a href="./ai-agent-architecture.html">AI agent architecture: tools, guardrails, and the human in the loop</a></h3>
+              <p class="post-summary">Typed tools, least privilege, idempotent retries, approval gates, and the observability that makes an agent debuggable.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+          </div>
+        </section>
 
-          <section class="post-card">
-            <p class="post-date"><time datetime="2026-12-15">December 15, 2026</time> · mobile standards</p>
-            <h2><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></h2>
-            <p>Universal mobile budgets (15 MB simple, 25 MB medium, 2.5 s cold start), piloted versus draft stack tracks, and the calculator that turns them into a starter quality-gates.json.</p>
-            <a href="./mobile-budgets.html">Read the budgets post</a>
-          </section>
-        </div>
+        <section class="post-group group-consulting" id="consulting" aria-labelledby="consulting-title">
+          <div class="group-head">
+            <h2 id="consulting-title">Product &amp; consulting</h2>
+            <span class="group-count">3 notes</span>
+          </div>
+          <div class="post-grid">
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">architecture</span></div>
+              <h3><a href="./architecture-review-checklist.html">An architecture review checklist for a growing codebase</a></h3>
+              <p class="post-summary">Boundaries, data, failure modes, observability, security, testing, delivery, and the ranked fix plan that follows.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">mvp</span></div>
+              <h3><a href="./scope-an-mvp.html">How to scope an MVP before hiring a development studio</a></h3>
+              <p class="post-summary">One core loop, a written scope, quality targets up front, and the questions that reveal how a studio actually works.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">spec</span></div>
+              <h3><a href="./technical-spec.html">What belongs in a technical spec</a></h3>
+              <p class="post-summary">The sections that make a spec buildable: scope and non-goals, flows, data, API, failure states, testing, and rollout.</p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="post-group group-data" id="data" aria-labelledby="data-title">
+          <div class="group-head">
+            <h2 id="data-title">Data</h2>
+            <span class="group-count">1 note</span>
+          </div>
+          <div class="post-grid">
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-data"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">data</span><span class="post-tag">deterministic data</span></div>
+              <h3><a href="./deterministic-market-data.html">Same seed, same candles</a></h3>
+              <p class="post-summary">Deterministic synthetic market data: 525,600 one-minute bars in 285 ms, hash-verified, and why a seed belongs in a bug report.</p>
+              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
+            </article>
+          </div>
+        </section>
 
         <div class="callout">
           <p><strong>Building an AI, web, or mobile product?</strong> Share your goals and timeline by email at <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">logismikolabs@gmail.com</a>.</p>
         </div>
       </div>
+
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "Blog",
+      "@id": "https://logismikolabs.com/writing/#blog",
+      "url": "https://logismikolabs.com/writing/",
+      "name": "Logismiko Labs · Writing",
+      "description": "Engineering notes on mobile budgets, store review, visual QA, AI engineering, and product consulting.",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Logismiko Labs",
+        "url": "https://logismikolabs.com/"
+      },
+      "blogPost": [
+        {"@type":"BlogPosting","headline":"26 pages in 7.69 seconds","url":"https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html","datePublished":"2026-12-15","dateModified":"2026-12-18","description":"screencap v0.1.0 benchmarks: 26 pages auto-discovered in 6.39 s, concurrent capture in 7.69 s, 78 multi-viewport shots in 29.65 s.","articleSection":"Engineering benchmarks","keywords":"screencap, benchmark, screenshot"},
+        {"@type":"BlogPosting","headline":"AI agent architecture: tools, guardrails, and the human in the loop","url":"https://logismikolabs.com/writing/ai-agent-architecture.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Designing a production AI agent: typed tools, permission boundaries, idempotent retries, guardrails, approval gates, and observability.","articleSection":"AI engineering","keywords":"ai agents, guardrails, tool use"},
+        {"@type":"BlogPosting","headline":"Google Play and App Store rejection reasons, and the fix for each","url":"https://logismikolabs.com/writing/app-store-rejection-reasons.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each.","articleSection":"Mobile engineering","keywords":"app store review, google play, ios"},
+        {"@type":"BlogPosting","headline":"An architecture review checklist for a growing codebase","url":"https://logismikolabs.com/writing/architecture-review-checklist.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost.","articleSection":"Consulting","keywords":"architecture review, technical due diligence, scalability"},
+        {"@type":"BlogPosting","headline":"Cold start budgets: what 2.5 s looks like on a budget phone","url":"https://logismikolabs.com/writing/cold-start-budgets.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes.","articleSection":"Mobile engineering","keywords":"cold start, app performance, mobile budgets"},
+        {"@type":"BlogPosting","headline":"Same seed, same candles","url":"https://logismikolabs.com/writing/deterministic-market-data.html","datePublished":"2026-12-15","dateModified":"2026-12-18","description":"Deterministic synthetic market data with TapeMachine: 525,600 one-minute bars in 285 ms, hash-verified seed reproducibility.","articleSection":"Data engineering","keywords":"deterministic, market data, TapeMachine"},
+        {"@type":"BlogPosting","headline":"How to evaluate an AI feature before shipping it","url":"https://logismikolabs.com/writing/evaluating-ai-features.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Build a golden set, write a rubric, run regression prompts in CI, and gate on the failures that matter before an AI feature ships.","articleSection":"AI engineering","keywords":"llm evaluation, ai testing, golden set"},
+        {"@type":"BlogPosting","headline":"Flutter vs Expo vs Capacitor: how we choose a cross-platform stack","url":"https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Flutter, Expo/React Native, or Capacitor: compare store delivery size, cold start, native access, team skills, and store rules.","articleSection":"Mobile engineering","keywords":"cross-platform, flutter, react native, capacitor"},
+        {"@type":"BlogPosting","headline":"Budgets a store delivery size can actually meet","url":"https://logismikolabs.com/writing/mobile-budgets.html","datePublished":"2026-12-15","dateModified":"2026-12-18","description":"Universal mobile budgets: under 15 MB simple and 25 MB medium delivery size, 2.5 s cold start, piloted vs draft stack tracks.","articleSection":"Mobile engineering","keywords":"mobile budgets, app size, store delivery"},
+        {"@type":"BlogPosting","headline":"Tuning pixel diff thresholds so CI stays green","url":"https://logismikolabs.com/writing/pixel-diff-thresholds.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite.","articleSection":"Visual QA","keywords":"pixel diff, visual regression, dhash"},
+        {"@type":"BlogPosting","headline":"Visual regression testing with Playwright and GitHub Actions","url":"https://logismikolabs.com/writing/playwright-visual-regression.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"A full Playwright visual regression setup: config, screenshot tests, baseline strategy, and a GitHub Actions workflow that uploads diffs when a test fails.","articleSection":"Visual QA","keywords":"playwright, visual regression, github actions"},
+        {"@type":"BlogPosting","headline":"RAG in production: chunking, retrieval, and cost per answer","url":"https://logismikolabs.com/writing/rag-in-production.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"RAG in production: structure-aware chunking, hybrid retrieval and reranking, grounded answers with citations, evaluation, and cost per answer.","articleSection":"AI engineering","keywords":"rag, retrieval, llm cost"},
+        {"@type":"BlogPosting","headline":"How to scope an MVP before hiring a development studio","url":"https://logismikolabs.com/writing/scope-an-mvp.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"A founder's guide to MVP scope: define the core loop, cut everything else, write the scope down, and ask a studio the questions that reveal how it works.","articleSection":"Consulting","keywords":"mvp, product scope, startups"},
+        {"@type":"BlogPosting","headline":"What belongs in a technical spec","url":"https://logismikolabs.com/writing/technical-spec.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions.","articleSection":"Consulting","keywords":"technical spec, software design, documentation"},
+        {"@type":"BlogPosting","headline":"Catching layout bugs before launch with screencheck","url":"https://logismikolabs.com/writing/visual-qa-with-screencheck.html","datePublished":"2026-12-18","dateModified":"2026-12-18","description":"screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs as one visual QA CI gate.","articleSection":"Visual QA","keywords":"screencheck, visual QA, screenshot testing"},
+        {"@type":"BlogPosting","headline":"Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA","url":"https://logismikolabs.com/writing/why-is-my-app-40mb.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Where download size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB budget.","articleSection":"Mobile engineering","keywords":"app size, android app bundle, ios ipa"},
+        {"@type":"BlogPosting","headline":"Zero-dependency PNG diffing and tiling in Node.js","url":"https://logismikolabs.com/writing/zero-dependency-png-diffing.html","datePublished":"2026-12-18","dateModified":"2026-12-18","description":"How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins.","articleSection":"Node.js tooling","keywords":"pngtool, PNG diffing, Node.js"}
+      ]
+    },
     {
       "@type": "BreadcrumbList",
       "itemListElement": [
@@ -140,5 +372,17 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
 </body>
 </html>

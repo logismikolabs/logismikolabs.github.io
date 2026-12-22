@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Play and App Store rejection fixes | Logismiko Labs</title>
+  <meta name="description" content="The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/app-store-rejection-reasons.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Google Play and App Store rejection fixes" />
+  <meta property="og:description" content="The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/app-store-rejection-reasons.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="app store review" />
+  <meta property="article:tag" content="google play" />
+  <meta property="article:tag" content="ios" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Google Play and App Store rejection fixes" />
+  <meta name="twitter:description" content="The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Google Play and App Store rejection reasons, and the fix for each",
+    "description": "The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/app-store-rejection-reasons.html"
+    },
+    "url": "https://logismikolabs.com/writing/app-store-rejection-reasons.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "app store review, google play, ios",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Google Play and App Store rejection reasons, and the fix for each</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The rejection email quotes a guideline number and one paragraph. The actual cause
+          is usually smaller: a permission without a purpose string, a form that no longer
+          matches the SDKs, or a crash on a device you never opened. This is the map from
+          message to cause to fix.
+        </p>
+
+        <h2>The problem: a rejection is rarely about your idea</h2>
+        <p>
+          Reviewers see a binary, a listing, and a set of declarations. Most rejections
+          come from a mismatch between those three, or from a first-run experience that
+          fails on their device. Fix the mismatch and the idea is not the issue.
+        </p>
+
+        <h2>The recurring categories</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Reason</th><th>Where it appears</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Crash or blank screen on launch</td><td>Both stores</td><td>Fresh install of the release build on a low-end device, offline and online, with a new account</td></tr>
+              <tr><td>Privacy declaration mismatch</td><td>Both stores</td><td>Make the Data safety form and privacy details match what the SDKs actually collect</td></tr>
+              <tr><td>Permission without a clear purpose</td><td>Both stores</td><td>Request at point of use, with a purpose string that names the feature, and remove unused permissions</td></tr>
+              <tr><td>Missing privacy policy</td><td>Both stores</td><td>Host a public policy and link it in the listing and in the app where required</td></tr>
+              <tr><td>No account deletion path</td><td>Both stores</td><td>In-app deletion plus a web request path when accounts can be created</td></tr>
+              <tr><td>Digital goods sold outside store billing</td><td>Both stores</td><td>Use the store billing system for in-app digital content, or remove the purchase flow</td></tr>
+              <tr><td>Misleading metadata or screenshots</td><td>Both stores</td><td>Screenshots of the real app, a description of what ships, no competitor branding</td></tr>
+              <tr><td>Target API level too old</td><td>Google Play</td><td>Track the current requirement, which Play raises yearly, and keep a recent target SDK</td></tr>
+              <tr><td>Missing 64-bit support</td><td>Google Play</td><td>Ship 64-bit native libraries for every ABI you declare</td></tr>
+              <tr><td>Minimum functionality, webview-only shell</td><td>App Store, often Play</td><td>Add native value: offline states, notifications, device features, real navigation</td></tr>
+              <tr><td>Login wall without a demo account</td><td>App Store</td><td>Provide reviewer credentials and a seeded account in the review notes</td></tr>
+              <tr><td>Ads that interfere with the core flow</td><td>Both stores</td><td>No full-screen ads on launch, no ads blocking navigation, family-safe placement</td></tr>
+              <tr><td>Unmoderated user-generated content</td><td>App Store</td><td>Reporting, blocking, moderation, and a published policy</td></tr>
+              <tr><td>Encryption export questions unanswered</td><td>App Store</td><td>Declare what you use, including HTTPS-only exemptions where they apply</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Privacy is the most common technical mismatch</h2>
+        <p>
+          On iOS, an app and its third-party SDKs must declare collected data in the privacy
+          details, provide a privacy manifest (<code>PrivacyInfo.xcprivacy</code>) where
+          required, and justify use of certain APIs. Tracking across apps requires the App
+          Tracking Transparency prompt and an <code>NSUserTrackingUsageDescription</code>.
+          On Android, the Data safety form in Play Console must match actual SDK behavior:
+          what is collected, shared, encrypted in transit, and deletable.
+        </p>
+        <p>
+          The failure mode is always the same. A dependency was added, its SDK started
+          collecting something, and the form was never updated. Regenerate the declarations
+          at release time, not at project setup.
+        </p>
+        <p>
+          Purpose strings should say what the feature does, not what the permission is:
+        </p>
+        <pre><code>&lt;key&gt;NSCameraUsageDescription&lt;/key&gt;
+&lt;string&gt;Scan invoices to attach them to an order.&lt;/string&gt;</code></pre>
+
+        <details class="aside">
+          <summary>What the iOS privacy manifest actually declares</summary>
+          <p>
+            <code>PrivacyInfo.xcprivacy</code> lists collected data types and whether they
+            are linked to identity or used for tracking. It also declares reasons for using
+            certain "required reason" APIs (file timestamps, user defaults, disk space, and
+            others) and tracking domains. Apple rejects binaries that use those APIs without
+            a declared reason, including through third-party SDKs that ship their own
+            manifests.
+          </p>
+        </details>
+
+        <h2>Common Apple guideline triggers</h2>
+        <ul>
+          <li><strong>2.1 App completeness:</strong> crashes, placeholder content, broken links, or a backend that is down during review.</li>
+          <li><strong>4.2 Minimum functionality:</strong> a thin wrapper or a site in a webview with no native value.</li>
+          <li><strong>5.1.1 Privacy:</strong> permission requests without purpose, excessive data collection, missing account deletion.</li>
+          <li><strong>3.1.1 Payments:</strong> unlocking digital content outside in-app purchase.</li>
+          <li><strong>2.3 Metadata:</strong> screenshots or descriptions that do not match the binary.</li>
+          <li><strong>1.2 User-generated content:</strong> no filtering, reporting, or blocking.</li>
+          <li><strong>4.8 Login services:</strong> offering third-party sign-in without an equivalent privacy-respecting option.</li>
+        </ul>
+
+        <h2>Common Google Play policy triggers</h2>
+        <ul>
+          <li><strong>Broken functionality:</strong> crash, frozen screen, or a non-working core feature on a reference device.</li>
+          <li><strong>User data policy:</strong> missing privacy policy, undisclosed collection, or a Data safety form that does not match.</li>
+          <li><strong>Payments policy:</strong> digital goods without Play billing.</li>
+          <li><strong>Deceptive behavior:</strong> misleading claims, fake functionality, or an app that does not do what the listing says.</li>
+          <li><strong>Target API level:</strong> the yearly platform requirement is a hard gate, not a suggestion.</li>
+          <li><strong>Families policy:</strong> ads and data collection in apps aimed at children.</li>
+        </ul>
+
+        <h2>Before you submit</h2>
+        <ol>
+          <li><strong>Install the release build like a stranger.</strong> New device profile, no saved credentials, no dev server, slow network.</li>
+          <li><strong>Walk the first-run flow offline.</strong> Reviewers test in airplane mode more often than teams expect.</li>
+          <li><strong>Seed a reviewer account.</strong> Credentials and a short tour in the review notes.</li>
+          <li><strong>Read your own listing.</strong> Every screenshot and claim should match the app as submitted.</li>
+          <li><strong>Recheck the declarations.</strong> Permissions, data collection, tracking domains, and SDKs change between releases.</li>
+          <li><strong>Use the store's own pre-checks.</strong> Play's pre-launch report and TestFlight catch crashes and warnings before review.</li>
+        </ol>
+
+        <details class="aside">
+          <summary>What a good review note contains</summary>
+          <ul>
+            <li>Demo credentials and the exact path to the paid or gated features.</li>
+            <li>A one-line explanation of any background service, permission, or hardware requirement.</li>
+            <li>What changed since the last version, if this is a resubmission.</li>
+            <li>Anything the reviewer should not do, such as using a production account.</li>
+          </ul>
+        </details>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build and ship mobile apps for founders and businesses worldwide. Our
+          <a href="https://logismikolabs.com/mobile-engineering-standards/">Mobile Engineering Standards</a>
+          encode the mechanical parts of store readiness: permission review, committed-secret
+          scans, asset validation, and size gates, all run by the <code>mes doctor</code> CLI
+          and a GitHub Action on every pull request. That turns a submission problem into a
+          failing check weeks before review. We are based in India (IST) and work remotely
+          with teams everywhere.
+        </p>
+
+        <div class="callout">
+          <p><strong>Nervous about a launch review?</strong> We can audit your build and listing before submission. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./mobile-budgets.html">Universal mobile budgets</a></li>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
+        <li><a href="./cold-start-budgets.html">Cold start budgets</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Store rejection reasons",
+          "item": "https://logismikolabs.com/writing/app-store-rejection-reasons.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

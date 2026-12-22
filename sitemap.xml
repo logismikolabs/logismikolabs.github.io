@@ -2,11 +2,59 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://logismikolabs.com/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://logismikolabs.com/writing/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/why-is-my-app-40mb.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/app-store-rejection-reasons.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/cold-start-budgets.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/playwright-visual-regression.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/pixel-diff-thresholds.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/rag-in-production.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/evaluating-ai-features.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/ai-agent-architecture.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/architecture-review-checklist.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/scope-an-mvp.html</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/technical-spec.html</loc>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html</loc>
@@ -18,7 +66,7 @@
   </url>
   <url>
     <loc>https://logismikolabs.com/writing/mobile-budgets.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://logismikolabs.com/writing/visual-qa-with-screencheck.html</loc>

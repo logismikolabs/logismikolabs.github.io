@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture review checklist for a growing codebase</title>
+  <meta name="description" content="A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/architecture-review-checklist.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Architecture review checklist for a growing codebase" />
+  <meta property="og:description" content="A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/architecture-review-checklist.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Consulting" />
+  <meta property="article:tag" content="architecture review" />
+  <meta property="article:tag" content="technical due diligence" />
+  <meta property="article:tag" content="scalability" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Architecture review checklist for a growing codebase" />
+  <meta name="twitter:description" content="A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "An architecture review checklist for a growing codebase",
+    "description": "A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/architecture-review-checklist.html"
+    },
+    "url": "https://logismikolabs.com/writing/architecture-review-checklist.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Consulting",
+    "keywords": "architecture review, technical due diligence, scalability",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Consulting</p>
+        <h1>An architecture review checklist for a growing codebase</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Every change touches everything, deploys are scary, and nobody can explain why
+          the system is shaped this way. That is the signal for a review. The output is not
+          a document of complaints. It is a ranked fix plan with owners.
+        </p>
+
+        <h2>The problem: architecture debt is invisible until it is urgent</h2>
+        <p>
+          Code smells are local. Architecture problems are systemic: boundaries that leak,
+          data with three owners, a deploy nobody dares to run on Friday. They accumulate
+          quietly and surface as velocity loss or an incident. A review makes them visible
+          while they are still cheap.
+        </p>
+
+        <h2>When to review</h2>
+        <ul>
+          <li>Before committing to a rewrite or a major migration.</li>
+          <li>When the team grows past the point where everyone knows every module.</li>
+          <li>Before a fundraise, an acquisition, or technical due diligence.</li>
+          <li>When incidents repeat faster than the team can fix their causes.</li>
+          <li>On a schedule, because a review nobody needs yet is cheaper than one everybody needs now.</li>
+        </ul>
+
+        <h2>Gather evidence before opinions</h2>
+        <p>
+          A review backed by commands and graphs argues better than one backed by memory.
+        </p>
+        <pre><code># Circular dependencies (JS/TS)
+npx madge --circular src
+
+# Duplicate dependencies
+cargo tree --duplicates
+pipdeptree --warn silence
+
+# Slow query evidence
+EXPLAIN ANALYZE SELECT ...;
+
+# Churn: where the team actually spends time
+git log --since="1 year ago" --name-only --pretty=format: | sort | uniq -c | sort -rn | head
+
+# Known vulnerabilities
+npm audit --omit=dev
+osv-scanner --lockfile=package-lock.json</code></pre>
+
+        <h2>The checklist</h2>
+
+        <h3>Boundaries</h3>
+        <ul>
+          <li>Does each module have one owner and one reason to change?</li>
+          <li>Do dependencies point in one direction, or does everything import everything?</li>
+          <li>Is coupling measured? Afferent (Ca), efferent (Ce), instability <code>I = Ce / (Ca + Ce)</code>. Unstable modules should depend on stable ones, not the reverse.</li>
+          <li>Is shared mutable state explicit, or hidden in globals and singletons?</li>
+        </ul>
+
+        <h3>Data</h3>
+        <ul>
+          <li>What is the source of truth for each entity, and who else writes to it?</li>
+          <li>Are migrations reversible, tested, and deployed with the code?</li>
+          <li>Are backups real: restored in a drill, not just scheduled?</li>
+          <li>Are the hot queries indexed, and is anyone watching their plans?</li>
+          <li>Is retention defined for user data, logs, and deleted accounts?</li>
+        </ul>
+
+        <h3>Failure modes</h3>
+        <ul>
+          <li>What happens when each external dependency times out, rate limits, or returns garbage?</li>
+          <li>Are retries bounded and idempotent?</li>
+          <li>Does the product degrade gracefully, or does one service take the whole app down?</li>
+        </ul>
+
+        <h3>Observability</h3>
+        <ul>
+          <li>Can you tell from logs and metrics that a user is affected, before they email you?</li>
+          <li>Are alerts tied to user impact instead of CPU?</li>
+          <li>Is there an SLO with an error budget, or only a dashboard nobody reads?</li>
+          <li>Can a request be traced end to end across services?</li>
+        </ul>
+
+        <h3>Security</h3>
+        <ul>
+          <li>Are secrets out of the repository and out of client bundles?</li>
+          <li>Is authorization enforced at the data layer, not only in the UI?</li>
+          <li>Are dependencies pinned, scanned, and updated on a cadence?</li>
+          <li>Is user input validated at every boundary?</li>
+          <li>Has anyone run a threat model (STRIDE is a fine start) against the main data flows?</li>
+        </ul>
+
+        <h3>Testing</h3>
+        <ul>
+          <li>Is the pyramid real: fast unit tests, focused integration tests, few end-to-end tests?</li>
+          <li>Are consumer-provider contracts tested, or does integration break silently?</li>
+          <li>Can a new contributor run the suite locally in one command?</li>
+          <li>Do CI gates block regressions, and are they trusted enough that people do not bypass them?</li>
+        </ul>
+
+        <h3>Delivery</h3>
+        <ul>
+          <li>How long does a build take, and how often is a commit deployed?</li>
+          <li>Can you roll back in one step?</li>
+          <li>Are environment differences intentional and documented?</li>
+        </ul>
+
+        <h3>Cost</h3>
+        <ul>
+          <li>Which costs grow with users, and which are fixed?</li>
+          <li>What is the most expensive query or job, and does it need to run as often as it does?</li>
+        </ul>
+
+        <h3>Documentation</h3>
+        <ul>
+          <li>Are architecture decisions recorded with their reasons?</li>
+          <li>Is there a runbook for the on-call pathway?</li>
+        </ul>
+
+        <h2>Output: a ranked fix plan</h2>
+        <p>
+          Group findings by severity, not by area: what is a risk now, what will hurt in
+          six months, and what is merely untidy. For each finding, write the impact, the
+          smallest fix, the owner, and the effort.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Finding</th><th>Impact</th><th>Smallest fix</th><th>Effort</th></tr></thead>
+            <tbody>
+              <tr><td>No retry idempotency on payment webhook</td><td>Double charges on retry</td><td>Idempotency key on the write</td><td>1 day</td></tr>
+              <tr><td>Single shared DB role</td><td>Any bug is a data breach</td><td>Per-service roles, read/write split</td><td>1 week</td></tr>
+              <tr><td>No SLO</td><td>Cannot tell if users are affected</td><td>One availability SLI and budget</td><td>2 days</td></tr>
+              <tr><td>Circular module graph</td><td>Every change touches everything</td><td>Extract shared types module</td><td>2 weeks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Quick wins get scheduled first. Structural work gets a written proposal. A review
+          that produces a hundred-item backlog and no priorities has made the situation worse.
+        </p>
+
+        <details class="aside">
+          <summary>Coupling metrics, briefly</summary>
+          <p>
+            Afferent coupling (Ca) counts modules that depend on this one. Efferent coupling
+            (Ce) counts what it depends on. Instability is <code>I = Ce / (Ca + Ce)</code>:
+            zero means maximally stable (many dependents, few dependencies), one means
+            maximally unstable. The principle is simple: depend in the direction of
+            stability. A highly stable module that depends on an unstable one is the shape
+            that makes every change risky.
+          </p>
+        </details>
+
+        <details class="aside">
+          <summary>How an acquisition review differs</summary>
+          <p>
+            Technical due diligence asks the same questions with different stakes: is the
+            code ownable, are there license or security surprises, can the team ship
+            without its founders, and what does the fix plan cost? The checklist is the
+            evidence; the report is the risk.
+          </p>
+        </details>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We offer product engineering and consulting for teams scaling an existing product:
+          architecture and technical strategy before you commit budget, system design and
+          engineering reviews with a clear fix plan, modernization work, and CI/CD quality
+          improvements. A typical review ends with a written report with the evidence behind
+          each finding, a walkthrough with the team, and a fix plan sized to the next quarter.
+          We are based in India (IST) and work remotely with companies worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Planning a review?</strong> Send the stack, team size, and what prompted it, and we will scope it. See our <a href="../#services">product engineering and consulting services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Technical%20consulting%20enquiry">Start a conversation</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./technical-spec.html">What belongs in a technical spec</a></li>
+        <li><a href="./scope-an-mvp.html">How to scope an MVP</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Architecture review checklist",
+          "item": "https://logismikolabs.com/writing/architecture-review-checklist.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

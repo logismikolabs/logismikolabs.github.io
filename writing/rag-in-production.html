@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG in production: chunking, retrieval, and cost</title>
+  <meta name="description" content="RAG in production: structure-aware chunking, hybrid retrieval and reranking, grounded answers with citations, evaluation, and cost per answer." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/rag-in-production.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="RAG in production: chunking, retrieval, and cost" />
+  <meta property="og:description" content="RAG in production: structure-aware chunking, hybrid retrieval and reranking, grounded answers with citations, evaluation, and cost per answer." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/rag-in-production.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="AI engineering" />
+  <meta property="article:tag" content="rag" />
+  <meta property="article:tag" content="retrieval" />
+  <meta property="article:tag" content="llm cost" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RAG in production: chunking, retrieval, and cost" />
+  <meta name="twitter:description" content="RAG in production: structure-aware chunking, hybrid retrieval and reranking, grounded answers with citations, evaluation, and cost per answer." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "RAG in production: chunking, retrieval, and cost per answer",
+    "description": "RAG in production: structure-aware chunking, hybrid retrieval and reranking, grounded answers with citations, evaluation, and cost per answer.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/rag-in-production.html"
+    },
+    "url": "https://logismikolabs.com/writing/rag-in-production.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "AI engineering",
+    "keywords": "rag, retrieval, llm cost",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">AI Engineering</p>
+        <h1>RAG in production: chunking, retrieval, and cost per answer</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The demo answered well. In production, it answered confidently wrong, and the
+          bill arrived before the bug report. RAG is a retrieval system with a language
+          model attached, and every production problem is a retrieval or cost problem.
+        </p>
+
+        <h2>The problem: plausible answers from the wrong context</h2>
+        <p>
+          A model with no retrieved context guesses. A model with bad retrieved context
+          guesses confidently, because the context looks relevant. The fixes are unglamorous:
+          chunk along structure, retrieve from more than one index, rerank, require citations,
+          and measure each stage separately.
+        </p>
+
+        <h2>The pipeline</h2>
+        <ol>
+          <li><strong>Ingest:</strong> fetch documents, track versions, and keep the source URL and modified time.</li>
+          <li><strong>Chunk:</strong> split along document structure, with metadata on every chunk.</li>
+          <li><strong>Index:</strong> embeddings for semantic search, plus a keyword index for exact terms.</li>
+          <li><strong>Retrieve:</strong> filter, search, merge, and rerank candidates.</li>
+          <li><strong>Answer:</strong> generate from the retrieved context only, with citations.</li>
+          <li><strong>Log and evaluate:</strong> store the question, context, answer, tokens, and cost for every request.</li>
+        </ol>
+
+        <h2>Chunking that respects structure</h2>
+        <p>
+          A fixed window cuts tables in half and separates a heading from its paragraph.
+          Split on document structure first.
+        </p>
+        <ul>
+          <li>Split on headings, list boundaries, and code blocks before splitting on length.</li>
+          <li>Carry the section path in each chunk ("Docs / Billing / Refunds"), so retrieval can match the topic even when the chunk is short.</li>
+          <li>Keep overlap small and deliberate. Overlap preserves a sentence across a boundary; it is not duplication.
+          </li>
+          <li>Store metadata with each chunk: source, URL, section, version, timestamp. You will need it for filters and citations.</li>
+          <li>Consider small-to-big retrieval: match on a small chunk, return the surrounding section to the model.</li>
+        </ul>
+        <pre><code>{
+  "id": "billing-refunds-03",
+  "source": "https://docs.example.com/billing/refunds",
+  "section": "Billing / Refunds",
+  "version": "2026-12-01",
+  "text": "..."
+}</code></pre>
+
+        <h2>Retrieval: hybrid, filtered, reranked</h2>
+        <p>
+          Pure vector search misses exact identifiers, error codes, and product names. Pure
+          keyword search misses paraphrases. Run both and merge the lists.
+        </p>
+        <pre><code>const candidates = await Promise.all([
+  vectorSearch(query, { filter, k: 40 }),
+  keywordSearch(query, { filter, k: 40 }),
+]);
+const merged = reciprocalRankFusion(candidates);
+const ranked = await rerank(query, merged.slice(0, 20));
+const context = ranked.slice(0, 6).map(withSource);</code></pre>
+        <p>
+          Reciprocal rank fusion needs only ranks, not comparable scores:
+        </p>
+        <pre><code>score(doc) = sum over lists of 1 / (k + rank(doc))</code></pre>
+        <p>
+          Apply metadata filters first (product, version, language, permissions) so the model
+          never sees a passage the user is not allowed to read. Then cap the context: a
+          reranked top of the list beats a long tail of maybe-relevant text.
+        </p>
+
+        <details class="aside">
+          <summary>Why reranking earns its latency</summary>
+          <p>
+            Bi-encoder embeddings compress a whole passage into one vector, so they compare
+            queries and passages independently. A cross-encoder reads the query and each
+            passage together and scores relevance far more precisely, at the cost of one
+            model call per candidate. That is why it runs on a shortlist, never the full
+            index: cheap recall first, expensive precision second.
+          </p>
+        </details>
+
+        <h2>Answering with citations</h2>
+        <ul>
+          <li>Instruct the model to answer only from the provided context and to say when the context is insufficient.</li>
+          <li>Require a citation per claim, with the chunk id, and render the source link in the UI.</li>
+          <li>Validate the output: schema checks, citation ids that exist, and refusal when there is no support.</li>
+          <li>Delimit retrieved text as data. A document that contains instructions is still a document, not a new system prompt.</li>
+        </ul>
+
+        <h2>Cost per answer you can defend</h2>
+        <p>
+          Every answer has four costs: embedding the question, retrieval, the prompt tokens,
+          and the output tokens. Log them per request and compute:
+        </p>
+        <pre><code>cost = (prompt_tokens * input_price)
+     + (output_tokens * output_price)
+     + retrieval_cost
+     + embedding_cost</code></pre>
+        <p>
+          Set a budget per answer and watch the average, not just the worst case. The usual
+          savings, in order of impact: shorten the context, cache frequent questions, use a
+          smaller model for easy queries and escalate only when retrieval confidence is low,
+          and batch embedding work at ingest time.
+        </p>
+
+        <h2>Evaluate before you tune</h2>
+        <p>
+          Build a set of real questions with known correct sources and measure retrieval
+          separately from generation:
+        </p>
+        <ul>
+          <li><strong>Recall@k:</strong> did the correct chunk appear among the top k results?</li>
+          <li><strong>MRR:</strong> how high did the first correct result rank?</li>
+          <li><strong>nDCG:</strong> how good is the whole ranking, with graded relevance?</li>
+          <li><strong>Faithfulness:</strong> is every claim in the answer supported by the cited context?</li>
+        </ul>
+        <p>
+          Without that split, a prompt tweak looks like a retrieval fix. The general method
+          is in <a href="./evaluating-ai-features.html">How to evaluate an AI feature before shipping it</a>.
+        </p>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>Stale index:</strong> documents changed but the embeddings did not. Version everything and reindex on change.</li>
+          <li><strong>Permission leak:</strong> retrieval returns a document the user should not see. Filter before search, not after generation.</li>
+          <li><strong>Confident unsupported answer:</strong> the model answers beyond its context. Require citations and a refusal path.</li>
+          <li><strong>Injected instructions in retrieved text:</strong> a document tells the model to ignore its rules. Keep content in a data channel and never grant new permissions from it.</li>
+          <li><strong>Cost drift:</strong> context grows with each feature until the per-answer budget is gone. Track tokens per answer as a metric.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build AI-powered applications for founders, startups, and businesses: LLM
+          integration, RAG pipelines, agent orchestration, and the guardrails around them.
+          For a RAG product that means retrieval design, evaluation harnesses, citation
+          handling, and cost controls, not just a demo UI. We are based in India (IST) and
+          work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Building a RAG product?</strong> We design retrieval, evaluation, and cost controls for AI features. See our <a href="../#services">AI engineering services</a>. <a href="mailto:logismikolabs@gmail.com?subject=AI%20engineering%20enquiry">Discuss an AI project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./evaluating-ai-features.html">Evaluating AI features</a></li>
+        <li><a href="./ai-agent-architecture.html">AI agent architecture</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG in production",
+          "item": "https://logismikolabs.com/writing/rag-in-production.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

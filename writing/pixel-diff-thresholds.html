@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tuning pixel diff thresholds for CI | Logismiko Labs</title>
+  <meta name="description" content="Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/pixel-diff-thresholds.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Tuning pixel diff thresholds for CI" />
+  <meta property="og:description" content="Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/pixel-diff-thresholds.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Visual QA" />
+  <meta property="article:tag" content="pixel diff" />
+  <meta property="article:tag" content="visual regression" />
+  <meta property="article:tag" content="dhash" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tuning pixel diff thresholds for CI" />
+  <meta name="twitter:description" content="Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Tuning pixel diff thresholds so CI stays green",
+    "description": "Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/pixel-diff-thresholds.html"
+    },
+    "url": "https://logismikolabs.com/writing/pixel-diff-thresholds.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Visual QA",
+    "keywords": "pixel diff, visual regression, dhash",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Visual QA</p>
+        <h1>Tuning pixel diff thresholds so CI stays green</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The diff is red and nothing changed. So the threshold gets raised, then the test
+          gets skipped, then it gets deleted. The fix is to remove the noise before it
+          reaches the comparison.
+        </p>
+
+        <h2>The problem: the boy who cried diff</h2>
+        <p>
+          A screenshot test that fails on every run gets disabled, and a disabled test
+          catches nothing. The goal is not a low threshold or a high one. It is a diff that
+          fails only when a human would agree something changed. That is mostly
+          stabilization, a little masking, and only last a number.
+        </p>
+
+        <h2>Sources of noise</h2>
+        <ul>
+          <li><strong>Font rasterization:</strong> the same text renders differently across operating systems and sometimes across GPUs.</li>
+          <li><strong>Late web fonts:</strong> a capture taken before <code>document.fonts.ready</code> compares fallback text to the real thing.</li>
+          <li><strong>Animations and carousels:</strong> spinners, marquees, and auto-advancing slides land at different frames.</li>
+          <li><strong>Dynamic content:</strong> timestamps, counters, avatars, ads, and randomized recommendations.</li>
+          <li><strong>Lazy media:</strong> images that load after the capture, or video at a random frame.</li>
+          <li><strong>Scrollbars and viewport drift:</strong> a one-pixel scroll offset shifts the whole page.</li>
+          <li><strong>Subpixel layout:</strong> fractional widths and device pixel ratios produce anti-aliasing differences that are not bugs.</li>
+        </ul>
+
+        <h2>Stabilize before you threshold</h2>
+        <ol>
+          <li>Wait for fonts and images, then for network idle or a known selector.</li>
+          <li>Disable animations and transitions at capture time.</li>
+          <li>Fix the viewport, device scale factor, and color scheme.</li>
+          <li>Freeze the clock and any seeded random content in the test build.</li>
+          <li>Compare in one environment: same OS, browser version, and container image.</li>
+        </ol>
+        <pre><code>// Freeze time-dependent UI and motion before the screenshot
+await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
+await page.addStyleTag({
+  content: '*, *::before, *::after { animation: none !important; transition: none !important; }',
+});</code></pre>
+        <p>
+          Playwright's clock API controls <code>Date</code>, timers, and
+          <code>requestAnimationFrame</code>, which removes the "sometimes it is 12:04 and
+          sometimes 12:05" class of flake. The injected stylesheet handles what the clock
+          does not.
+        </p>
+
+        <h2>dHash first, pixels second</h2>
+        <p>
+          Two comparisons answer different questions. A perceptual hash such as dHash
+          reduces the image to a fingerprint. The distance between two fingerprints (Hamming
+          distance) tells you <em>whether</em> the screens differ at all, robust to minor
+          rendering shifts. A pixel diff tells you <em>where</em> they differ, which is what
+          you need to judge a change.
+        </p>
+        <p>
+          Run the hash to decide whether the expensive diff is worth doing, and the pixel
+          diff to show a human what moved. The zero-dependency implementation is described
+          in <a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing</a>.
+        </p>
+
+        <details class="aside">
+          <summary>How dHash works, step by step</summary>
+          <ol>
+            <li>Convert the image to grayscale.</li>
+            <li>Resize it to a tiny grid, for example nine columns by eight rows.</li>
+            <li>For each row, compare each pixel with its right neighbor: 1 if brighter, 0 if not.</li>
+            <li>Concatenate the bits. The result is a short fingerprint.</li>
+            <li>Compare fingerprints by counting differing bits (Hamming distance).</li>
+          </ol>
+          <p>
+            The hash is stable against small shifts in color and scale, and blind to
+            small local text changes. That is exactly why it is a filter, not a verdict.
+          </p>
+        </details>
+
+        <h2>The three knobs</h2>
+        <ul>
+          <li><strong>Per-pixel color tolerance</strong> (<code>threshold</code>): how different two colors must be before a pixel counts as changed, measured as perceived difference rather than raw RGB distance. Raising it forgives anti-aliasing and also hides subtle color regressions.</li>
+          <li><strong>Changed pixel count</strong> (<code>maxDiffPixels</code>): how many pixels may change before the test fails. Raising it forgives small dynamic regions and also hides small real bugs.</li>
+          <li><strong>Changed pixel ratio</strong> (<code>maxDiffPixelRatio</code>): the same idea relative to image area, useful when full-page heights vary between routes.</li>
+        </ul>
+        <p>
+          Start from a clean baseline with the tightest settings, then loosen one knob at a
+          time only for a diff you have inspected and explained. Record the reason next to
+          the override. A threshold raised because CI was red is a deleted test with extra
+          steps.
+        </p>
+
+        <h2>Mask what moves, style what distracts</h2>
+        <pre><code>await expect(page).toHaveScreenshot({
+  mask: [page.locator('.timestamp'), page.locator('.avatar')],
+  stylePath: './tests/screenshot.css',
+});</code></pre>
+        <p>
+          Masking draws over a region before comparison, so dynamic content cannot fail the
+          test. It is more honest than a global threshold: everything else stays strict.
+          <code>stylePath</code> injects a stylesheet only for the capture, which is handy for
+          hiding a cookie banner or pinning a sticky header. Keep both small and per-route.
+        </p>
+
+        <h2>Keep baselines honest</h2>
+        <ul>
+          <li>Review every accepted baseline like a code change, because it is one.</li>
+          <li>Regenerate baselines only for an intended design change, in the same commit.</li>
+          <li>Never auto-update baselines in CI.</li>
+          <li>Delete tests for pages that no longer exist instead of letting them rot.</li>
+        </ul>
+        <p>
+          The setup that feeds these thresholds is in
+          <a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a>.
+        </p>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build web products and the quality tooling around them. Our
+          <a href="https://github.com/logismikolabs/pngtool">pngtool</a> library does PNG
+          decode and encode, perceptual dHash, pixel diffing, and vertical tiling with zero
+          dependencies, using only Node.js built-ins (<code>node:zlib</code>,
+          <code>node:crypto</code>, <code>node:fs</code>). Our
+          <a href="https://github.com/logismikolabs/screencheck">screencheck</a> tool pairs
+          those diffs with local heuristics and Vision LLM review, and
+          <a href="https://github.com/logismikolabs/screencap">screencap</a> discovers routes
+          and captures the screenshots in the first place. We are based in India (IST) and
+          work with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Fighting a noisy screenshot suite?</strong> We can tune it with you: stabilization, masks, per-route thresholds, and a baseline policy. See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20application%20enquiry">Discuss a web build</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./playwright-visual-regression.html">Visual regression with Playwright</a></li>
+        <li><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing</a></li>
+        <li><a href="./visual-qa-with-screencheck.html">Catching layout bugs with screencheck</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tuning pixel diff thresholds",
+          "item": "https://logismikolabs.com/writing/pixel-diff-thresholds.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visual regression testing with Playwright and GitHub Actions</title>
+  <meta name="description" content="A full Playwright visual regression setup: config, screenshot tests, baseline strategy, and a GitHub Actions workflow that uploads diffs when a test fails." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/playwright-visual-regression.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Visual regression testing with Playwright and GitHub Actions" />
+  <meta property="og:description" content="A full Playwright visual regression setup: config, screenshot tests, baseline strategy, and a GitHub Actions workflow that uploads diffs when a test fails." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/playwright-visual-regression.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Visual QA" />
+  <meta property="article:tag" content="playwright" />
+  <meta property="article:tag" content="visual regression" />
+  <meta property="article:tag" content="github actions" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Visual regression testing with Playwright and GitHub Actions" />
+  <meta name="twitter:description" content="A full Playwright visual regression setup: config, screenshot tests, baseline strategy, and a GitHub Actions workflow that uploads diffs when a test fails." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Visual regression testing with Playwright and GitHub Actions",
+    "description": "A full Playwright visual regression setup: config, screenshot tests, baseline strategy, and a GitHub Actions workflow that uploads diffs when a test fails.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/playwright-visual-regression.html"
+    },
+    "url": "https://logismikolabs.com/writing/playwright-visual-regression.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Visual QA",
+    "keywords": "playwright, visual regression, github actions",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Visual QA</p>
+        <h1>Visual regression testing with Playwright and GitHub Actions</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The layout looked fine locally. It shipped with a button under the fold on a
+          small phone. No assertion failed, because no assertion knew what the page was
+          supposed to look like. A screenshot test knows.
+        </p>
+
+        <h2>The problem: functional tests cannot see</h2>
+        <p>
+          Functional tests check that a button exists and responds. They do not notice that
+          it slid under the fold at 375 px, that a font failed to load, or that a card
+          overflowed because of one long word. Screenshot tests compare rendered pixels, so
+          they catch exactly the regressions unit tests cannot see.
+        </p>
+        <p>
+          The cost is noise. The setup below stabilizes the page before it compares anything,
+          and <a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds</a> covers
+          what to do when a diff is not a bug.
+        </p>
+
+        <h2>Install</h2>
+        <pre><code>npm i -D @playwright/test
+npx playwright install chromium</code></pre>
+
+        <h2>Config</h2>
+        <pre><code>// playwright.config.ts
+import { defineConfig, devices } from '@playwright/test';
+
+export default defineConfig({
+  testDir: './tests',
+  fullyParallel: true,
+  forbidOnly: !!process.env.CI,
+  retries: process.env.CI ? 2 : 0,
+  reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
+  expect: {
+    toHaveScreenshot: { maxDiffPixels: 100, threshold: 0.2 },
+  },
+  use: {
+    baseURL: 'http://localhost:4173',
+    trace: 'on-first-retry',
+  },
+  projects: [
+    { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
+    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+  ],
+  webServer: {
+    command: 'npm run preview',
+    url: 'http://localhost:4173',
+    reuseExistingServer: !process.env.CI,
+  },
+});</code></pre>
+        <p>
+          Two projects render the same route at a desktop and a mobile viewport, each with
+          its own snapshot names. The <code>webServer</code> block builds and serves the site
+          for the tests, so CI and a laptop run the same thing. The GitHub reporter annotates
+          failures on the pull request, and the HTML report is uploaded as an artifact.
+        </p>
+
+        <h2>The tests</h2>
+        <pre><code>// tests/visual.spec.ts
+import { test, expect } from '@playwright/test';
+
+const routes = ['/', '/writing/', '/404.html'];
+
+for (const route of routes) {
+  test(`visual: ${route}`, async ({ page }) => {
+    await page.goto(route);
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot({
+      fullPage: true,
+      animations: 'disabled',
+      mask: [page.locator('time')],
+    });
+  });
+}</code></pre>
+        <p>
+          Waiting for <code>document.fonts.ready</code> removes the most common false diff:
+          the same layout rendered with a fallback font. <code>animations: 'disabled'</code>
+          freezes spinners, carousels, and transitions at their end state. The
+          <code>mask</code> option paints over dynamic regions such as dates.
+        </p>
+
+        <h2>Baselines</h2>
+        <p>
+          The first run creates the baseline images. Review them like code, then commit them:
+        </p>
+        <pre><code>npx playwright test --update-snapshots</code></pre>
+        <p>
+          Baselines are platform-sensitive: font rasterization differs between operating
+          systems. Generate and compare them in the same environment, ideally the official
+          Playwright container image in CI, and regenerate deliberately when a design change
+          is intended. The config option <code>updateSnapshots: 'missing'</code> creates new
+          baselines without overwriting existing ones, which is safer for day-to-day work.
+          Never let CI update baselines automatically, or the test will always pass.
+        </p>
+        <p>
+          Screenshots are binary and change often. A repository that tracks them grows
+          quickly. Git LFS or a dedicated artifact store is worth considering once the suite
+          covers many routes.
+        </p>
+
+        <details class="aside">
+          <summary>What the three generated images mean</summary>
+          <p>
+            On failure, Playwright writes the expected baseline, the actual capture, and a
+            diff image highlighting changed pixels. The diff answers "where", the actual
+            answers "what now", and the expected answers "what did we agree on". Keep all
+            three in the uploaded artifact; a bare "test failed" is not debuggable.
+          </p>
+        </details>
+
+        <h2>The GitHub Actions workflow</h2>
+        <pre><code>name: visual
+
+on:
+  pull_request:
+
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: visual-report
+          path: |
+            test-results/
+            playwright-report/</code></pre>
+        <p>
+          When the job fails, the artifact contains the images and the HTML report.
+          Downloading it is the whole debugging session: either the layout moved on
+          purpose and the baseline should be updated, or it moved by accident and the
+          code should be fixed.
+        </p>
+
+        <details class="aside">
+          <summary>Sharding a large suite</summary>
+          <p>
+            Run <code>npx playwright test --shard=1/3</code> in a matrix job, upload each
+            shard's blob report, then merge them with
+            <code>npx playwright merge-reports --reporter html ./blob-reports</code>. This
+            keeps the wall-clock time flat as routes multiply.
+          </p>
+        </details>
+
+        <h2>Debugging a failed run</h2>
+        <ul>
+          <li>Open the HTML report: it shows expected, actual, and diff side by side.</li>
+          <li>Open the trace when <code>trace: 'on-first-retry'</code> captured one. The trace viewer replays the DOM, network, and console frame by frame.</li>
+          <li>Rerun locally in the same container image if fonts or rendering differ from CI.</li>
+          <li>Fix the cause, not the threshold. A raised threshold is a deleted test with extra steps.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build web, AI, and mobile products and the quality tooling around them. We
+          maintain <a href="https://github.com/logismikolabs/screencap">screencap</a> for
+          route discovery and screenshot capture,
+          <a href="https://github.com/logismikolabs/screencheck">screencheck</a> for heuristics,
+          pixel diffs, and Vision LLM review, and
+          <a href="https://github.com/logismikolabs/pngtool">pngtool</a> for zero-dependency PNG
+          handling. Our published benchmark captures 26 pages in 7.69 s at concurrency 4,
+          with 78 multi-viewport shots in 29.65 s
+          (<a href="./26-pages-in-7-69-seconds.html">method and results</a>). We are based in
+          India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Want visual checks in your pipeline?</strong> We set up screenshot testing, triage, and baseline policy for web products. See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20application%20enquiry">Discuss a web build</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds</a></li>
+        <li><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></li>
+        <li><a href="./visual-qa-with-screencheck.html">Catching layout bugs with screencheck</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Visual regression with Playwright",
+          "item": "https://logismikolabs.com/writing/playwright-visual-regression.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

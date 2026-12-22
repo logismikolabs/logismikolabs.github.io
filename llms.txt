@@ -25,6 +25,18 @@
 
 ## Writing
 
+- https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html (choosing between Flutter, Expo/React Native, and Capacitor on size, cold start, native access, and team fit)
+- https://logismikolabs.com/writing/why-is-my-app-40mb.html (what ships in an Android AAB and an iOS IPA, the four sizes teams confuse, and what to cut first)
+- https://logismikolabs.com/writing/app-store-rejection-reasons.html (Google Play and App Store rejection categories and the fix for each)
+- https://logismikolabs.com/writing/cold-start-budgets.html (measuring cold start against a 2.5 s budget and deferring initialization work)
+- https://logismikolabs.com/writing/playwright-visual-regression.html (Playwright screenshot tests, baselines, and a GitHub Actions workflow)
+- https://logismikolabs.com/writing/pixel-diff-thresholds.html (stabilizing, masking, and thresholding a visual regression suite)
+- https://logismikolabs.com/writing/rag-in-production.html (RAG chunking, hybrid retrieval, citations, evaluation, and cost per answer)
+- https://logismikolabs.com/writing/evaluating-ai-features.html (golden sets, rubrics, regression prompts in CI, and cost and latency budgets)
+- https://logismikolabs.com/writing/ai-agent-architecture.html (tool design, permission boundaries, guardrails, approval gates, and observability for AI agents)
+- https://logismikolabs.com/writing/architecture-review-checklist.html (an architecture review checklist ending in a ranked fix plan)
+- https://logismikolabs.com/writing/scope-an-mvp.html (defining an MVP core loop, writing the scope, and questions to ask a studio)
+- https://logismikolabs.com/writing/technical-spec.html (the sections that make a technical spec buildable)
 - https://logismikolabs.com/writing/visual-qa-with-screencheck.html (automated visual QA with screencheck: local heuristics, pixel diffs, Vision LLMs)
 - https://logismikolabs.com/writing/zero-dependency-png-diffing.html (zero-dependency PNG decode/encode, perceptual dHash, pixel diffing, and tiling with pngtool)
 - https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html (screencap benchmarks: 26 pages in 7.69 s at concurrency 4)

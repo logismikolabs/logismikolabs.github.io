@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Why is my app 40 MB? What ships in an AAB or IPA</title>
+  <meta name="description" content="Where download size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB budget." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/why-is-my-app-40mb.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Why is my app 40 MB? What ships in an AAB or IPA" />
+  <meta property="og:description" content="Where download size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB budget." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/why-is-my-app-40mb.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="app size" />
+  <meta property="article:tag" content="android app bundle" />
+  <meta property="article:tag" content="ios ipa" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Why is my app 40 MB? What ships in an AAB or IPA" />
+  <meta name="twitter:description" content="Where download size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB budget." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA",
+    "description": "Where download size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB budget.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/why-is-my-app-40mb.html"
+    },
+    "url": "https://logismikolabs.com/writing/why-is-my-app-40mb.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "app size, android app bundle, ios ipa",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Someone reports a 40 MB app. The CI artifact says something else. The phone
+          settings screen says a third number. They are all true, and only one of them is
+          what users download.
+        </p>
+
+        <h2>The problem: four sizes, one number users feel</h2>
+        <p>
+          Size work fails when teams report one number as another. Name the size you mean,
+          every time:
+        </p>
+        <ul>
+          <li><strong>Raw artifact:</strong> the file CI produces, before store processing. Useful for comparing commits.</li>
+          <li><strong>Universal artifact:</strong> one binary carrying every ABI, density, and language. What a sideloaded build looks like.</li>
+          <li><strong>Store delivery:</strong> what a specific device downloads after Play splits the AAB or Apple thins the IPA. The budgeted number.</li>
+          <li><strong>Installed:</strong> what sits on disk after first launch. Largest, and the least actionable.</li>
+        </ul>
+        <p>
+          The full budget method, including the store delivery tiers, is in
+          <a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a>.
+        </p>
+
+        <h2>What an AAB contains</h2>
+        <p>
+          An Android App Bundle is a zip of modules. The base module holds the manifest,
+          DEX bytecode, resources, native libraries under <code>lib/&lt;abi&gt;/</code>, and
+          assets. Feature modules add more of the same, on demand if configured. Play reads
+          the bundle and generates per-device APKs, splitting by ABI, screen density, and
+          language, then signs and serves them.
+        </p>
+        <p>
+          Two consequences matter. One universal artifact can look enormous while each
+          phone downloads a fraction. And anything that defeats splitting (assets that are
+          not density-aware, native libraries bundled for all ABIs, uncompressed media in
+          assets) ships to everyone.
+        </p>
+
+        <details class="aside">
+          <summary>What is inside an AAB, entry by entry</summary>
+          <p>
+            Unzipping an AAB shows the shape: <code>BundleConfig.pb</code> at the root,
+            <code>base/manifest/AndroidManifest.xml</code>,
+            <code>base/dex/classes.dex</code>, <code>base/lib/&lt;abi&gt;/*.so</code>,
+            <code>base/res/</code>, and <code>base/assets/</code>. Feature modules repeat the
+            layout under their own directories. Inspecting the largest entries first usually
+            finds the problem before any profiler does.
+          </p>
+        </details>
+
+        <h2>What an IPA contains</h2>
+        <p>
+          The iOS app bundle holds the executable, embedded frameworks, asset catalogs
+          compiled to <code>Assets.car</code>, and loose resources. App thinning removes
+          unused architecture slices and delivers per-device variants based on device
+          family, screen scale, and language, as long as assets live in catalogs. Images
+          and videos outside a catalog ship in full to every device.
+        </p>
+        <p>
+          Check which architectures the executable carries before blaming images:
+        </p>
+        <pre><code>lipo -info Payload/MyApp.app/MyApp</code></pre>
+
+        <h2>The usual suspects, in order</h2>
+        <ol>
+          <li><strong>Unoptimized images.</strong> Screenshots stored as PNG, photos at several times their displayed size, icons shipped per density instead of through a catalog or vector.</li>
+          <li><strong>Fonts.</strong> Every weight and script of every family, unless you subset or select.</li>
+          <li><strong>Debug leftovers.</strong> Source maps, symbols, fixtures, and sample assets in a release build.</li>
+          <li><strong>Duplicate native libraries.</strong> Multiple ABIs in a universal build, or two copies of the same library from different plugins.</li>
+          <li><strong>Bundled media.</strong> Video and audio that should stream or download on demand.</li>
+          <li><strong>Dependencies pulled in for one function.</strong> A large SDK for a single analytics or ads call.</li>
+        </ol>
+
+        <h2>Measure before you cut</h2>
+        <p>
+          For Flutter projects, the toolchain has a built-in analysis:
+        </p>
+        <pre><code>flutter build apk --analyze-size
+flutter build ipa --analyze-size</code></pre>
+        <p>
+          For any AAB, list the zip contents first. The largest entries are usually obvious
+          before you open a profiler:
+        </p>
+        <pre><code>unzip -l app-release.aab</code></pre>
+        <p>
+          To see what a device actually downloads, generate the APK set and ask bundletool
+          for the total:
+        </p>
+        <pre><code>bundletool build-apks --bundle=app-release.aab --output=app.apks
+bundletool get-size total --apks=app.apks</code></pre>
+        <p>
+          Android Studio's APK Analyzer opens an APK or AAB and breaks size down by file and
+          category. On iOS, export the archive from Xcode Organizer and keep the
+          <strong>App Thinning Size Report</strong>: it prints delivery size per device family.
+          For asset-level detail:
+        </p>
+        <pre><code>unzip -l MyApp.ipa
+xcrun assetutil --info Payload/MyApp.app/Assets.car</code></pre>
+
+        <details class="aside">
+          <summary>Why debug builds lie about size</summary>
+          <p>
+            Debug builds skip shrinking, keep symbols, and often include development
+            servers and hot reload support. Comparing a debug artifact to a store listing
+            measures two different products. Always compare release builds, and keep the
+            baseline per artifact, not per commit message.
+          </p>
+        </details>
+
+        <h2>Cuts that usually hold</h2>
+        <ul>
+          <li>Enable R8 shrinking and resource shrinking for release builds:</li>
+        </ul>
+        <pre><code>android {
+  buildTypes {
+    release {
+      minifyEnabled true
+      shrinkResources true
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+  }
+}</code></pre>
+        <ul>
+          <li>Move images into catalogs (iOS) and density-aware resources (Android), prefer WebP or AVIF, and delete originals from the bundle.</li>
+          <li>Subset fonts to the weights and scripts you actually use.</li>
+          <li>Strip debug symbols and source maps from the shipped artifact, and keep them uploaded separately for crash reports.</li>
+          <li>Audit dependencies for duplicate native libraries and single-use SDKs.</li>
+        </ul>
+
+        <h2>Set a gate, not a vibe</h2>
+        <p>
+          Record the store delivery size per release and fail the build when it grows
+          beyond an agreed percentage without explanation. A size budget that is not
+          checked in CI becomes a wish by the second sprint.
+        </p>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build AI, web, and mobile products and keep them within measurable budgets.
+          Our <a href="https://logismikolabs.com/mobile-engineering-standards/">Mobile Engineering Standards</a>
+          set universal budgets: under 15 MB for a simple app and under 25 MB for a medium
+          app at store delivery size, with a 10% growth gate between releases enforced by
+          the <code>mes doctor</code> CLI and a GitHub Action. The
+          <a href="https://logismikolabs.com/mobile-engineering-standards/calculator/">budget calculator</a>
+          generates a starter <code>quality-gates.json</code>. We are based in India (IST)
+          and work with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Is your app too big for its stores?</strong> Bring the artifact and your target devices, and we will find where the megabytes went. See our <a href="../#services">mobile development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./mobile-budgets.html">Universal mobile budgets</a></li>
+        <li><a href="./app-store-rejection-reasons.html">Store rejection reasons</a></li>
+        <li><a href="./cold-start-budgets.html">Cold start budgets</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Why is my app 40 MB?",
+          "item": "https://logismikolabs.com/writing/why-is-my-app-40mb.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

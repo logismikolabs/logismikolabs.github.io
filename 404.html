@@ -7,17 +7,17 @@
   <meta name="description" content="The page you're looking for isn't here. Explore our engineering notes and services instead." />
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://logismikolabs.com/" />
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <header>
     <div class="container container-wide nav">
-      <a class="brand" href="./">
-        <img src="./favicon.svg" alt="Logismiko Labs" width="26" height="26" />
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="Logismiko Labs" width="26" height="26" />
         <span>Logismiko Labs</span>
       </a>
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
@@ -26,9 +26,9 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="./#services">Services</a>
-        <a href="./#projects">Projects</a>
-        <a href="./writing/">Writing</a>
+        <a href="/#services">Services</a>
+        <a href="/#projects">Projects</a>
+        <a href="/writing/">Writing</a>
         <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
       </nav>
     </div>
@@ -39,9 +39,9 @@
       <h1>Page not found</h1>
       <p>The page you're looking for doesn't exist or has moved. Here are a few places to go instead:</p>
       <ul>
-        <li><a href="./">Homepage</a> &mdash; services, projects, and studio overview</li>
-        <li><a href="./writing/">Engineering notes &amp; benchmarks</a> &mdash; measured posts on mobile, visual QA, and tooling</li>
-        <li><a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a> &mdash; get in touch directly</li>
+        <li><a href="/">Homepage</a>: services, projects, and studio overview</li>
+        <li><a href="/writing/">Engineering notes &amp; benchmarks</a>: measured posts on mobile, visual QA, and tooling</li>
+        <li><a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>: get in touch directly</li>
       </ul>
     </div>
   </main>
@@ -57,5 +57,17 @@
       </div>
     </div>
   </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
 </body>
 </html>

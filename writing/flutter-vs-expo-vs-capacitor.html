@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flutter vs Expo vs Capacitor: which stack to pick</title>
+  <meta name="description" content="Flutter, Expo/React Native, or Capacitor: compare store delivery size, cold start, native access, team skills, and store rules." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Flutter vs Expo vs Capacitor: which stack to pick" />
+  <meta property="og:description" content="Flutter, Expo/React Native, or Capacitor: compare store delivery size, cold start, native access, team skills, and store rules." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-22" />
+  <meta property="article:modified_time" content="2026-12-22" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="cross-platform" />
+  <meta property="article:tag" content="flutter" />
+  <meta property="article:tag" content="react native" />
+  <meta property="article:tag" content="capacitor" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flutter vs Expo vs Capacitor: which stack to pick" />
+  <meta name="twitter:description" content="Flutter, Expo/React Native, or Capacitor: compare store delivery size, cold start, native access, team skills, and store rules." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Flutter vs Expo vs Capacitor: how we choose a cross-platform stack",
+    "description": "Flutter, Expo/React Native, or Capacitor: compare store delivery size, cold start, native access, team skills, and store rules.",
+    "datePublished": "2026-12-22",
+    "dateModified": "2026-12-22",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html"
+    },
+    "url": "https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "cross-platform, flutter, react native, capacitor",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</h1>
+        <p class="meta"><time datetime="2026-12-22">December 22, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          You have one product, two stores, and a small team. Every framework comparison
+          says it can build your app. The useful question is different: which one keeps
+          the app small, fast, and debuggable after the first year? This is the
+          comparison worth running before committing.
+        </p>
+
+        <h2>The problem: choosing by popularity</h2>
+        <p>
+          Stack decisions are usually made from a demo and a benchmark table. Both are
+          misleading. The demo never shows the download size on a low-end Android phone.
+          The benchmark never shows the upgrade that breaks your native project.
+        </p>
+        <p>
+          Choose on the things users and stores measure: rendering behavior, native
+          access, store delivery size, cold start, upgrade risk, and the debugging your
+          team can actually do.
+        </p>
+
+        <h2>Three architectures, not three brands</h2>
+        <p>
+          The names matter less than the model each stack uses to put pixels on screen.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Stack</th><th>UI model</th><th>Language</th><th>Native access</th></tr></thead>
+            <tbody>
+              <tr><td>Flutter</td><td>Own renderer (Impeller/Skia), custom widget tree</td><td>Dart</td><td>Platform channels to native code</td></tr>
+              <tr><td>Expo / React Native</td><td>Native views driven by a JS renderer (Fabric)</td><td>TypeScript / JS</td><td>Native modules, TurboModules, config plugins</td></tr>
+              <tr><td>Capacitor</td><td>Platform webview rendering a web app</td><td>HTML / CSS / JS (any framework)</td><td>Native plugins behind a JS bridge</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <details class="aside">
+          <summary>What each architecture means for rendering and accessibility</summary>
+          <p>
+            Flutter paints every pixel itself. The same screen renders identically on
+            both platforms. That helps a branded UI and costs you platform-native text
+            behavior. Flutter exposes semantics to the accessibility tree, and widget
+            authors are responsible for labels.
+          </p>
+          <p>
+            React Native maps components to real native views. Navigation, gestures, and
+            text inherit platform behavior. The JS renderer sits between your components
+            and the native tree, so profiling spans two worlds.
+          </p>
+          <p>
+            Capacitor renders in WKWebView on iOS and the system WebView on Android. The
+            web platform is the renderer: great for products already built for the
+            browser, and sensitive to webview startup and memory on low-end Android
+            devices.
+          </p>
+        </details>
+
+        <h2>Native access</h2>
+        <p>
+          Every stack reaches the device somehow. The differences appear when the plugin
+          does not exist.
+        </p>
+        <ul>
+          <li><strong>Flutter:</strong> platform channels plus federated plugins. Anything is reachable, at the cost of writing both sides yourself when needed.</li>
+          <li><strong>Expo / React Native:</strong> the richest plugin ecosystem for device APIs, with config plugins that modify native projects at build time. Deep native work means leaving the managed workflow.</li>
+          <li><strong>Capacitor:</strong> a plugin model over the webview bridge. Simple hardware access is easy. High-throughput work (camera pipelines, audio processing, Bluetooth streams) crosses the bridge and needs a native plugin.</li>
+        </ul>
+        <p>
+          List the device APIs you need this quarter, not someday, and check plugin
+          maturity for each before the comparison goes further.
+        </p>
+
+        <h2>Size and startup: what the framework adds</h2>
+        <p>
+          Each stack has its own fixed costs. Knowing the drivers tells you what to measure
+          in a spike.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Stack</th><th>Size drivers</th><th>Startup drivers</th></tr></thead>
+            <tbody>
+              <tr><td>Flutter</td><td>Engine libraries per ABI, assets, bundled fonts</td><td>Engine init, Dart isolate, first frame</td></tr>
+              <tr><td>Expo / React Native</td><td>Hermes bytecode, native module libraries, assets</td><td>Runtime init, JS bundle evaluation, native module registration</td></tr>
+              <tr><td>Capacitor</td><td>Web assets, JS framework bundle, plugins</td><td>Webview creation, JS boot, plugin init</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Compare them the same way you compare any build: a release build, one low-end
+          reference phone, store delivery size rather than the raw artifact, and time to
+          first interactive frame rather than time to splash screen. Debug builds are a
+          different product and produce different numbers.
+        </p>
+        <pre><code># Android: measure launch from a force-stopped state
+adb shell am start -W -n com.example.app/.MainActivity
+
+# Size: the store delivery number, not the CI artifact
+bundletool get-size total --apks=app.apks</code></pre>
+        <p>
+          The measurement methods live in their own posts:
+          <a href="./why-is-my-app-40mb.html">what ships in an AAB and an IPA</a> and
+          <a href="./cold-start-budgets.html">measuring cold start</a>.
+        </p>
+
+        <details class="aside">
+          <summary>OTA updates and the store rules around them</summary>
+          <p>
+            Update services (for example Expo EAS Update) can push JavaScript and assets
+            without a store review. Both stores allow this only within limits: the update
+            may not change the app's primary purpose, and it must remain reviewable.
+            Native code still needs a store release. Treat OTA as a fast fix channel, not
+            as a way to bypass review.
+          </p>
+        </details>
+
+        <h2>Upgrade risk and toolchain</h2>
+        <p>
+          Every stack upgrades, but the blast radius differs.
+        </p>
+        <ul>
+          <li><strong>Flutter:</strong> engine and widgets upgrade together. Predictable, but old plugins can strand.</li>
+          <li><strong>React Native:</strong> major upgrades have historically required native project migration. Expo's SDK bundles React Native, tooling, and plugins on a fixed cadence, which narrows the range of versions you can mix.</li>
+          <li><strong>Capacitor:</strong> usually small upgrades, but the web layer keeps its own dependency treadmill.</li>
+        </ul>
+        <p>
+          Ask who owns the native projects when something breaks, and whether CI can
+          build both platforms on day one.
+        </p>
+
+        <h2>A spike you can defend</h2>
+        <ol>
+          <li><strong>Start from the team.</strong> What can they ship and debug confidently today?</li>
+          <li><strong>Count native needs.</strong> Heavy camera, Bluetooth, background location, or custom hardware favors deeper native access.</li>
+          <li><strong>Check for an existing web product.</strong> If it already works in a browser, Capacitor is the cheapest route to both stores.</li>
+          <li><strong>Build three screens, one list, one form, one native API.</strong> Run it on the cheapest phone your users carry.</li>
+          <li><strong>Measure against written budgets.</strong> If the spike already exceeds them, the choice is decided before the product exists.</li>
+          <li><strong>Write an ADR.</strong> Stack, version, measured numbers, and what remains unverified.</li>
+        </ol>
+
+        <h2>Where each stack usually wins</h2>
+        <ul>
+          <li><strong>Capacitor:</strong> an existing web app, content-heavy products, teams with no native experience.</li>
+          <li><strong>Expo / React Native:</strong> TypeScript teams that want native navigation and device APIs without owning two codebases.</li>
+          <li><strong>Flutter:</strong> custom, brand-heavy UI that must look identical everywhere, and teams willing to learn Dart.</li>
+          <li><strong>Native:</strong> platform-critical experiences (widgets, watch, background work, media) where the framework tax outweighs the sharing.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build AI, web, and mobile products for founders, startups, and businesses, and
+          we publish the budgets we hold them to. Our
+          <a href="https://logismikolabs.com/mobile-engineering-standards/">Mobile Engineering Standards</a>
+          define universal budgets across five stack tracks. We label each track as piloted
+          or draft, so you know whether a number was verified on real projects or is still a
+          goal. The full budget method is in
+          <a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a>.
+        </p>
+        <p>
+          We are based in India (IST) and work remotely with teams worldwide. If you are
+          choosing a stack or fixing one that outgrew its size and startup budgets,
+          <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">send us the details</a>.
+        </p>
+
+        <div class="callout">
+          <p><strong>Choosing a stack for your app?</strong> Send what you are building and the devices your users carry, and we will reply with the stack options and their trade-offs. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./mobile-budgets.html">Universal mobile budgets</a></li>
+        <li><a href="./cold-start-budgets.html">Cold start budgets</a></li>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flutter vs Expo vs Capacitor",
+          "item": "https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>
