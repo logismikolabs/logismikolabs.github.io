@@ -251,7 +251,7 @@
       <category>screenshot testing</category>
     </item>
     <item>
-      <title>Zero-dependency PNG diffing and tiling in Node.js with pngtool</title>
+      <title>Zero-dependency PNG diffing and tiling in Node.js</title>
       <link>https://logismikolabs.com/writing/zero-dependency-png-diffing.html</link>
       <guid isPermaLink="false">https://logismikolabs.com/writing/zero-dependency-png-diffing.html</guid>
       <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
@@ -273,7 +273,7 @@
       <category>app size</category>
     </item>
     <item>
-      <title>26 pages in 7.69 seconds: benchmarking screencap</title>
+      <title>26 pages in 7.69 seconds</title>
       <link>https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html</link>
       <guid isPermaLink="false">https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
@@ -284,7 +284,7 @@
       <category>benchmark</category>
     </item>
     <item>
-      <title>Same seed, same candles: deterministic synthetic market data</title>
+      <title>Same seed, same candles</title>
       <link>https://logismikolabs.com/writing/deterministic-market-data.html</link>
       <guid isPermaLink="false">https://logismikolabs.com/writing/deterministic-market-data.html</guid>
       <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>

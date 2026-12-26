@@ -6,10 +6,11 @@
   <title>Mobile app size and cold start budgets | Logismiko Labs</title>
   <meta name="description" content="Universal mobile budgets: under 15 MB simple and 25 MB medium delivery size, 2.5 s cold start, piloted vs draft stack tracks." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/mobile-budgets.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Mobile app size and cold start budgets" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -177,15 +180,19 @@
           <p><strong>Why this matters for your product:</strong> Keeping download sizes and cold startup under strict budgets prevents App Store and Google Play surprises late in a launch. Shipping an iOS or Android app? See our <a href="../#services">mobile development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./26-pages-in-7-69-seconds.html">screencap benchmark: 26 pages in 7.69 s</a></li>
-        <li><a href="./zero-dependency-png-diffing.html">pngtool: zero-dependency PNG diffing</a></li>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a></li>
+        <li><a href="./cold-start-budgets.html">Cold start budgets: what 2.5 s looks like on a budget phone</a></li>
+        <li><a href="./ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-next" href="./26-pages-in-7-69-seconds.html" aria-label="Next note: 26 pages in 7.69 seconds">26 pages in 7.69 seconds <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -244,5 +251,6 @@
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

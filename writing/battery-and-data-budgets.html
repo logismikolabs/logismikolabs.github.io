@@ -6,10 +6,11 @@
   <title>Battery and data budgets: the mobile costs after cold start</title>
   <meta name="description" content="Wake time, background work, and data per session: budgets for the mobile costs users feel after cold start, and how to measure each one." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/battery-and-data-budgets.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Battery and data budgets: the mobile costs after cold start" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -184,16 +187,20 @@
           <p><strong>Measuring what the app spends?</strong> We set battery and data budgets that fit your product and wire them into CI. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20engineering%20enquiry">Discuss a mobile project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./cold-start-budgets.html">Cold start budgets</a></li>
-        <li><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></li>
-        <li><a href="./architecture-review-checklist.html">An architecture review checklist</a></li>
+        <li><a href="./cold-start-budgets.html">Cold start budgets: what 2.5 s looks like on a budget phone</a></li>
+        <li><a href="./deep-links-that-survive-production.html">Deep links that survive production</a></li>
+        <li><a href="./ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./deep-links-that-survive-production.html" aria-label="Previous note: Deep links that survive production"><span class="dir" aria-hidden="true">←</span> Deep links that survive production</a>
+        <a class="post-nav-next" href="./what-a-store-re-review-costs.html" aria-label="Next note: What a store re-review costs your launch">What a store re-review costs your launch <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -252,5 +259,6 @@
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

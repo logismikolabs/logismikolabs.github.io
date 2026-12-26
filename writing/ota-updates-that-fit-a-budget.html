@@ -6,10 +6,11 @@
   <title>Over-the-air updates that fit a size budget</title>
   <meta name="description" content="What ships over the air in Flutter, Expo, and Capacitor, what store rules allow, and how to keep an OTA update inside the store delivery budget." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Over-the-air updates that fit a size budget" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -207,16 +210,20 @@ eas channel:edit production --branch staging   # promote, behind a % rollout</co
           <p><strong>Setting up an OTA channel?</strong> We design the rollout and revert process alongside the feature work. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20engineering%20enquiry">Discuss a mobile project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
-        <li><a href="./app-store-rejection-reasons.html">Store rejection reasons and the fix for each</a></li>
         <li><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></li>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a></li>
+        <li><a href="./flutter-vs-expo-vs-capacitor.html">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./technical-spec.html" aria-label="Previous note: What belongs in a technical spec"><span class="dir" aria-hidden="true">←</span> What belongs in a technical spec</a>
+        <a class="post-nav-next" href="./deep-links-that-survive-production.html" aria-label="Next note: Deep links that survive production">Deep links that survive production <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -275,5 +282,6 @@ eas channel:edit production --branch staging   # promote, behind a % rollout</co
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

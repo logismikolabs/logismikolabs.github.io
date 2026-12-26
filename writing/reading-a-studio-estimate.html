@@ -6,10 +6,11 @@
   <title>How to read a studio's estimate</title>
   <meta name="description" content="Fixed bid or hourly, what an estimate's breakdown reveals, the assumptions that matter, and the questions that turn a quote into a plan." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/reading-a-studio-estimate.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="How to read a studio's estimate" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -212,16 +215,19 @@ Milestones: M1 auth+accounts demo · M2 transfers demo · M3 store submission</c
           <p><strong>Collecting estimates?</strong> Send us the brief — we will tell you what we would exclude, too. See our <a href="../#services">product engineering and consulting services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./scope-an-mvp.html">How to scope an MVP before hiring a studio</a></li>
+        <li><a href="./scope-an-mvp.html">How to scope an MVP before hiring a development studio</a></li>
         <li><a href="./technical-spec.html">What belongs in a technical spec</a></li>
         <li><a href="./post-launch-checklist.html">A launch checklist for the month after an MVP ships</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./post-launch-checklist.html" aria-label="Previous note: A launch checklist for the month after an MVP ships"><span class="dir" aria-hidden="true">←</span> A launch checklist for the month after an MVP ships</a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -280,5 +286,6 @@ Milestones: M1 auth+accounts demo · M2 transfers demo · M3 store submission</c
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

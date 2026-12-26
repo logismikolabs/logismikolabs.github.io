@@ -6,7 +6,7 @@
   <title>Engineering Notes on Mobile and AI | Logismiko Labs</title>
   <meta name="description" content="Engineering notes from Logismiko Labs on mobile budgets, store review, visual QA with Playwright, RAG, AI agents, and product consulting." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -30,8 +30,8 @@
   <meta name="twitter:creator" content="@logismikolabs" />
   <meta name="twitter:site" content="@logismikolabs" />
   <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/writing/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -47,10 +47,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
         <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -133,7 +135,7 @@
           <p class="post-context">Logismiko Labs · Writing</p>
           <h1>Engineering notes <em>&amp; benchmarks</em></h1>
           <p class="lede">How we keep mobile apps lightweight, test web layouts across devices, and verify software behavior. Where a post cites a number, it comes from our own studio tools and links to the method behind it.</p>
-          <p class="archive-meta"><span>28 notes</span><span>Last updated <time datetime="2026-12-23">December 23, 2026</time></span></p>
+          <p class="archive-meta"><span>28 notes</span><span>Last updated <time datetime="2026-12-23">December 23, 2026</time></span><a class="rss-link" href="/writing/feed.xml">Subscribe via RSS</a></p>
           <nav class="archive-index" aria-label="Topics on this page">
             <a href="#mobile" class="idx-mobile"><span class="tick"></span>Mobile<span class="count">9</span></a>
             <a href="#visual-qa" class="idx-visual"><span class="tick"></span>Visual QA<span class="count">7</span></a>
@@ -144,7 +146,44 @@
           </nav>
         </header>
 
-        <section class="post-group group-mobile" id="mobile" aria-labelledby="mobile-title">
+        <section class="featured-strip" aria-labelledby="featured-title">
+          <h2 class="post-context" id="featured-title">Featured</h2>
+          <div class="featured-grid">
+            <article class="featured-card">
+              <p class="post-tags"><span class="post-tag">screencap · benchmarks · Dec 15, 2026</span></p>
+              <h3><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h3>
+              <p>Full-app capture benchmarked: discovery, sequential versus concurrent capture, and multi-viewport runs on a live site.</p>
+            </article>
+            <article class="featured-card">
+              <p class="post-tags"><span class="post-tag">mobile standards · Dec 15, 2026</span></p>
+              <h3><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></h3>
+              <p>Universal mobile budgets, piloted versus draft stack tracks, and the calculator that turns them into quality gates.</p>
+            </article>
+            <article class="featured-card">
+              <p class="post-tags"><span class="post-tag">data engineering · Dec 15, 2026</span></p>
+              <h3><a href="./deterministic-market-data.html">Same seed, same candles</a></h3>
+              <p>Deterministic synthetic market data: 525,600 one-minute bars in 285 ms, hash-verified, and why a seed belongs in a bug report.</p>
+            </article>
+          </div>
+        </section>
+
+        <div class="notes-search">
+          <label class="visually-hidden" for="notes-search">Search the notes</label>
+          <input id="notes-search" type="search" placeholder="Search the notes…" autocomplete="off" enterkeyhint="search" />
+          <button type="button" class="notes-search-clear" id="notes-search-clear" hidden>Clear</button>
+        </div>
+
+        <div class="filter-bar" id="topic-filter" role="group" aria-label="Filter notes by topic">
+          <button type="button" class="filter-chip" data-topic="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-chip" data-topic="mobile" aria-pressed="false">Mobile</button>
+          <button type="button" class="filter-chip" data-topic="ai" aria-pressed="false">AI</button>
+          <button type="button" class="filter-chip" data-topic="web" aria-pressed="false">Web</button>
+          <button type="button" class="filter-chip" data-topic="qa" aria-pressed="false">QA &amp; tooling</button>
+          <button type="button" class="filter-chip" data-topic="consulting" aria-pressed="false">Consulting</button>
+          <p class="filter-count" id="filter-count" aria-live="polite">Showing all 28 notes</p>
+        </div>
+
+        <section class="post-group group-mobile" id="mobile" data-topic="mobile" aria-labelledby="mobile-title">
           <div class="group-head">
             <h2 id="mobile-title">Mobile engineering</h2>
             <span class="group-count">9 notes</span>
@@ -155,68 +194,68 @@
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">cross-platform</span></div>
               <h3><a href="./flutter-vs-expo-vs-capacitor.html">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</a></h3>
               <p class="post-summary">Store delivery size, cold start, native access, team fit, and store rules compared as decision criteria.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">app size</span></div>
               <h3><a href="./why-is-my-app-40mb.html">Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a></h3>
               <p class="post-summary">The four sizes teams confuse, what users actually download, and the usual suspects to cut first.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">store review</span></div>
               <h3><a href="./app-store-rejection-reasons.html">Google Play and App Store rejection reasons, and the fix for each</a></h3>
               <p class="post-summary">The rejection categories that catch most submissions, from launch crashes and privacy declarations to payments.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">cold start</span></div>
               <h3><a href="./cold-start-budgets.html">Cold start budgets: what 2.5 s looks like on a budget phone</a></h3>
               <p class="post-summary">What counts as cold start, how to measure it honestly per stack, and where startup time actually goes.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">mobile standards</span></div>
               <h3><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></h3>
               <p class="post-summary">Universal mobile budgets, piloted versus draft stack tracks, and the calculator that turns them into quality gates.</p>
-              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time><span class="post-read">· 2 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">ota updates</span></div>
               <h3><a href="./ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></h3>
               <p class="post-summary">What ships over the air per stack, what store rules allow, and the rollout and revert process the update channel needs.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 6 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">deep links</span></div>
               <h3><a href="./deep-links-that-survive-production.html">Deep links that survive production</a></h3>
               <p class="post-summary">App Links and Universal Links verification, the silent fallback failures, and the test matrix that keeps links working.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">battery</span></div>
               <h3><a href="./battery-and-data-budgets.html">Battery and data budgets: the mobile costs after cold start</a></h3>
               <p class="post-summary">Wake time, background work, and data per session: budgets for what users feel in week two, and how to measure each.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
               <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">launch</span></div>
               <h3><a href="./what-a-store-re-review-costs.html">What a store re-review costs your launch</a></h3>
               <p class="post-summary">Review timelines, the re-review loop, and how one rejected submission compounds into weeks on the critical path.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
           </div>
         </section>
 
-        <section class="post-group group-visual" id="visual-qa" aria-labelledby="visual-title">
+        <section class="post-group group-visual" id="visual-qa" data-topic="qa" aria-labelledby="visual-title">
           <div class="group-head">
             <h2 id="visual-title">Visual QA</h2>
             <span class="group-count">7 notes</span>
@@ -227,54 +266,54 @@
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">playwright</span></div>
               <h3><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></h3>
               <p class="post-summary">Config, screenshot tests, baseline strategy, and a CI workflow that uploads diffs when a test fails.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">pixel diff</span></div>
               <h3><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a></h3>
               <p class="post-summary">Stabilize first, mask second, threshold last: keeping a screenshot suite honest without making it blind.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">screencheck</span></div>
               <h3><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></h3>
               <p class="post-summary">Playwright capture, local heuristics, baseline pixel diffing, and pluggable Vision LLMs as one CI gate.</p>
-              <p class="post-card-date"><time datetime="2026-12-18">Dec 18, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-18">Dec 18, 2026</time><span class="post-read">· 2 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">pngtool</span></div>
               <h3><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></h3>
               <p class="post-summary">Pure-Node PNG decode and encode, perceptual dHash, pixel diffing, and vertical tiling with built-ins only.</p>
-              <p class="post-card-date"><time datetime="2026-12-18">Dec 18, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-18">Dec 18, 2026</time><span class="post-read">· 2 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">benchmark</span></div>
               <h3><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></h3>
               <p class="post-summary">Full-app capture benchmarked: discovery, sequential versus concurrent capture, and multi-viewport runs on a live site.</p>
-              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time><span class="post-read">· 3 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">flakiness</span></div>
               <h3><a href="./flaky-screenshots.html">Flaky screenshots: fonts, animations, and viewport drift</a></h3>
               <p class="post-summary">What moves between runs after thresholds are tuned, and the stabilization order that fixes it without blinding the suite.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
               <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">dark mode</span></div>
               <h3><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></h3>
               <p class="post-summary">Two baselines per page, contrast as an automated check, and the themed-suite traps: crossfades and theme sources of truth.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
           </div>
         </section>
 
-        <section class="post-group group-ai" id="ai" aria-labelledby="ai-title">
+        <section class="post-group group-ai" id="ai" data-topic="ai" aria-labelledby="ai-title">
           <div class="group-head">
             <h2 id="ai-title">AI engineering</h2>
             <span class="group-count">5 notes</span>
@@ -285,40 +324,40 @@
               <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">RAG</span></div>
               <h3><a href="./rag-in-production.html">RAG in production: chunking, retrieval, and cost per answer</a></h3>
               <p class="post-summary">Structure-aware chunking, hybrid retrieval, citations, evaluation, and the cost model behind each answer.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
               <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">evaluation</span></div>
               <h3><a href="./evaluating-ai-features.html">How to evaluate an AI feature before shipping it</a></h3>
               <p class="post-summary">Golden sets, rubrics, regression prompts in CI, and the cost and latency budgets an AI feature should ship with.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
               <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">agents</span></div>
               <h3><a href="./ai-agent-architecture.html">AI agent architecture: tools, guardrails, and the human in the loop</a></h3>
               <p class="post-summary">Typed tools, least privilege, idempotent retries, approval gates, and the observability that makes an agent debuggable.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
               <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">llm cost</span></div>
               <h3><a href="./guarding-llm-cost.html">Guarding the cost of an LLM feature over time</a></h3>
               <p class="post-summary">Caching, context trimming, model routing, and the dashboards and hard limits that keep an AI feature inside its budget.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
               <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">prompts</span></div>
               <h3><a href="./prompt-pipeline.html">From prototype to prompt pipeline</a></h3>
               <p class="post-summary">Versioned templates, golden-set regressions in CI, staged rollouts, and the review loop a production prompt needs.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
           </div>
         </section>
 
-        <section class="post-group group-consulting" id="consulting" aria-labelledby="consulting-title">
+        <section class="post-group group-consulting" id="consulting" data-topic="consulting" aria-labelledby="consulting-title">
           <div class="group-head">
             <h2 id="consulting-title">Product &amp; consulting</h2>
             <span class="group-count">5 notes</span>
@@ -329,40 +368,40 @@
               <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">architecture</span></div>
               <h3><a href="./architecture-review-checklist.html">An architecture review checklist for a growing codebase</a></h3>
               <p class="post-summary">Boundaries, data, failure modes, observability, security, testing, delivery, and the ranked fix plan that follows.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
               <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">mvp</span></div>
               <h3><a href="./scope-an-mvp.html">How to scope an MVP before hiring a development studio</a></h3>
               <p class="post-summary">One core loop, a written scope, quality targets up front, and the questions that reveal how a studio actually works.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
               <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">spec</span></div>
               <h3><a href="./technical-spec.html">What belongs in a technical spec</a></h3>
               <p class="post-summary">The sections that make a spec buildable: scope and non-goals, flows, data, API, failure states, testing, and rollout.</p>
-              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
               <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">launch</span></div>
               <h3><a href="./post-launch-checklist.html">A launch checklist for the month after an MVP ships</a></h3>
               <p class="post-summary">Week one is visibility, week two is listening, and the month closes with a data-backed decision on what gets built next.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 4 min read</span></p>
             </article>
             <article class="post-card">
               <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
               <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">estimating</span></div>
               <h3><a href="./reading-a-studio-estimate.html">How to read a studio's estimate</a></h3>
               <p class="post-summary">Fixed bid or hourly, what the breakdown reveals, the assumptions that matter, and the questions that turn a quote into a plan.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
           </div>
         </section>
 
-        <section class="post-group group-web" id="web" aria-labelledby="web-title">
+        <section class="post-group group-web" id="web" data-topic="web" aria-labelledby="web-title">
           <div class="group-head">
             <h2 id="web-title">Web engineering</h2>
             <span class="group-count">1 note</span>
@@ -373,12 +412,12 @@
               <div class="post-tags"><span class="post-tag group">web</span><span class="post-tag">design system</span></div>
               <h3><a href="./web-design-system-zero-dependencies.html">180 components, zero dependencies: a framework-free design system</a></h3>
               <p class="post-summary">Framework-free Custom Elements on brand tokens, the size budget per component, and why zero dependencies held up.</p>
-              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time><span class="post-read">· 5 min read</span></p>
             </article>
           </div>
         </section>
 
-        <section class="post-group group-data" id="data" aria-labelledby="data-title">
+        <section class="post-group group-data" id="data" data-topic="qa" aria-labelledby="data-title">
           <div class="group-head">
             <h2 id="data-title">Data</h2>
             <span class="group-count">1 note</span>
@@ -389,10 +428,12 @@
               <div class="post-tags"><span class="post-tag group">data</span><span class="post-tag">deterministic data</span></div>
               <h3><a href="./deterministic-market-data.html">Same seed, same candles</a></h3>
               <p class="post-summary">Deterministic synthetic market data: 525,600 one-minute bars in 285 ms, hash-verified, and why a seed belongs in a bug report.</p>
-              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
+              <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time><span class="post-read">· 2 min read</span></p>
             </article>
           </div>
         </section>
+
+        <p class="notes-empty" id="notes-empty" hidden></p>
 
         <div class="callout">
           <p><strong>Building an AI, web, or mobile product?</strong> Share your goals and timeline by email at <a href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">logismikolabs@gmail.com</a>.</p>
@@ -490,6 +531,88 @@
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var bar = document.getElementById('topic-filter');
+      if (!bar) return;
+      var chips = Array.prototype.slice.call(bar.querySelectorAll('.filter-chip'));
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.post-group[data-topic]'));
+      var count = document.getElementById('filter-count');
+      var search = document.getElementById('notes-search');
+      var clearBtn = document.getElementById('notes-search-clear');
+      var empty = document.getElementById('notes-empty');
+      var total = groups.reduce(function (sum, group) { return sum + group.querySelectorAll('.post-card').length; }, 0);
+      var labels = { mobile: 'Mobile', ai: 'AI', web: 'Web', qa: 'QA & tooling', consulting: 'Consulting' };
+      var topic = 'all';
+      var query = '';
+
+      function cardMatches(card, q) {
+        if (!q) return true;
+        var summary = card.querySelector('.post-summary');
+        var text = card.querySelector('h3').textContent + ' ' + (summary ? summary.textContent : '');
+        return text.toLowerCase().indexOf(q) !== -1;
+      }
+      function apply(push) {
+        var shown = 0;
+        groups.forEach(function (group) {
+          var topicMatch = topic === 'all' || group.getAttribute('data-topic') === topic;
+          var visibleInGroup = 0;
+          Array.prototype.forEach.call(group.querySelectorAll('.post-card'), function (card) {
+            var match = topicMatch && cardMatches(card, query);
+            card.hidden = !match;
+            if (match) visibleInGroup++;
+          });
+          group.hidden = visibleInGroup === 0;
+          shown += visibleInGroup;
+        });
+        chips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', chip.getAttribute('data-topic') === topic ? 'true' : 'false');
+        });
+        if (count) {
+          count.textContent = 'Showing ' + shown + ' of ' + total + ' notes' +
+            (topic !== 'all' ? ' · ' + labels[topic] : '') +
+            (query ? ' · “' + query + '”' : '');
+        }
+        if (empty) {
+          if (shown === 0 && (query || topic !== 'all')) {
+            empty.hidden = false;
+            empty.textContent = 'No notes match' + (query ? ' “' + query + '”' : '') +
+              (topic !== 'all' ? ' in ' + labels[topic] : '') + '. Try different words, or choose the All topic.';
+          } else {
+            empty.hidden = true;
+          }
+        }
+        if (clearBtn) clearBtn.hidden = !query;
+        if (push !== false && history.replaceState) {
+          var params = [];
+          if (topic !== 'all') params.push('topic=' + topic);
+          if (query) params.push('q=' + encodeURIComponent(query));
+          history.replaceState(null, '', location.pathname + (params.length ? '?' + params.join('&') : '') + location.hash);
+        }
+      }
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () { topic = chip.getAttribute('data-topic'); apply(); });
+      });
+      if (search) {
+        search.addEventListener('input', function () { query = search.value.trim().toLowerCase(); apply(); });
+        search.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && search.value) { search.value = ''; query = ''; apply(); }
+        });
+      }
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () { search.value = ''; query = ''; apply(); search.focus(); });
+      }
+      var initialTopic = null;
+      var initialQuery = null;
+      try {
+        initialTopic = new URLSearchParams(window.location.search).get('topic');
+        initialQuery = new URLSearchParams(window.location.search).get('q');
+      } catch (err) { initialTopic = null; initialQuery = null; }
+      if (initialTopic && labels[initialTopic]) topic = initialTopic;
+      if (initialQuery) { query = initialQuery.toLowerCase(); if (search) search.value = initialQuery; }
+      if (topic !== 'all' || query) apply(false);
     })();
   </script>
 </body>

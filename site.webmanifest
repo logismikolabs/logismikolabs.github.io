@@ -4,8 +4,8 @@
   "description": "Engineering-led software studio for AI, web, and mobile products. Working with founders, startups, and businesses worldwide.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#080d17",
+  "theme_color": "#080d17",
   "orientation": "portrait",
   "lang": "en-US",
   "dir": "ltr",
@@ -28,10 +28,24 @@
       "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
     },
     {
+      "name": "Services",
+      "short_name": "Services",
+      "description": "AI, web, mobile, and consulting",
+      "url": "/services/",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
+      "name": "FAQ",
+      "short_name": "FAQ",
+      "description": "How we work with clients",
+      "url": "/faq/",
+      "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+    },
+    {
       "name": "Contact",
       "short_name": "Contact",
       "description": "Discuss a project",
-      "url": "mailto:logismikolabs@gmail.com?subject=Project%20enquiry",
+      "url": "/#contact",
       "icons": [{ "src": "./favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
     }
   ]

@@ -6,10 +6,11 @@
   <title>180 components, zero dependencies: a framework-free design system</title>
   <meta name="description" content="Building the Logismiko Labs web design system: framework-free Custom Elements on brand tokens, why zero dependencies held up, and the budget each component carries." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/web-design-system-zero-dependencies.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="180 components, zero dependencies: a framework-free design system" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -223,16 +226,19 @@
           <p><strong>Building a web product?</strong> We ship interfaces on the design system with visual QA built in. See our <a href="../#services">web application development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20engineering%20enquiry">Discuss a web project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./flaky-screenshots.html">Flaky screenshots: fonts, animations, and viewport drift</a></li>
-        <li><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></li>
-        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
+        <li><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></li>
+        <li><a href="./deterministic-market-data.html">Same seed, same candles</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./visual-testing-dark-mode.html" aria-label="Previous note: Testing dark mode and theming visually"><span class="dir" aria-hidden="true">←</span> Testing dark mode and theming visually</a>
+        <a class="post-nav-next" href="./guarding-llm-cost.html" aria-label="Next note: Guarding the cost of an LLM feature over time">Guarding the cost of an LLM feature over time <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -291,5 +297,6 @@
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

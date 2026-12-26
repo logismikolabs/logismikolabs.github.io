@@ -6,10 +6,11 @@
   <title>Tuning pixel diff thresholds for CI | Logismiko Labs</title>
   <meta name="description" content="Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/pixel-diff-thresholds.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Tuning pixel diff thresholds for CI" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -230,16 +233,20 @@ await page.addStyleTag({
           <p><strong>Fighting a noisy screenshot suite?</strong> We can tune it with you: stabilization, masks, per-route thresholds, and a baseline policy. See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20application%20enquiry">Discuss a web build</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./playwright-visual-regression.html">Visual regression with Playwright</a></li>
-        <li><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing</a></li>
-        <li><a href="./visual-qa-with-screencheck.html">Catching layout bugs with screencheck</a></li>
+        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
+        <li><a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling in Node.js</a></li>
+        <li><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./playwright-visual-regression.html" aria-label="Previous note: Visual regression testing with Playwright and GitHub Actions"><span class="dir" aria-hidden="true">←</span> Visual regression testing with Playwright and GitHub Actions</a>
+        <a class="post-nav-next" href="./rag-in-production.html" aria-label="Next note: RAG in production: chunking, retrieval, and cost per answer">RAG in production: chunking, retrieval, and cost per answer <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -298,5 +305,6 @@ await page.addStyleTag({
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

@@ -6,10 +6,11 @@
   <title>What belongs in a technical spec | Logismiko Labs</title>
   <meta name="description" content="The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/technical-spec.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="What belongs in a technical spec" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -289,15 +292,20 @@ create index invoices_customer_id_idx on invoices (customer_id);</code></pre>
           <p><strong>Need a second pair of eyes on a spec?</strong> We write and review specs for products of every size. See our <a href="../#services">product engineering and consulting services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Technical%20consulting%20enquiry">Start a conversation</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./scope-an-mvp.html">How to scope an MVP</a></li>
-        <li><a href="./architecture-review-checklist.html">Architecture review checklist</a></li>
+        <li><a href="./scope-an-mvp.html">How to scope an MVP before hiring a development studio</a></li>
+        <li><a href="./architecture-review-checklist.html">An architecture review checklist for a growing codebase</a></li>
+        <li><a href="./post-launch-checklist.html">A launch checklist for the month after an MVP ships</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./scope-an-mvp.html" aria-label="Previous note: How to scope an MVP before hiring a development studio"><span class="dir" aria-hidden="true">←</span> How to scope an MVP before hiring a development studio</a>
+        <a class="post-nav-next" href="./ota-updates-that-fit-a-budget.html" aria-label="Next note: Over-the-air updates that fit a size budget">Over-the-air updates that fit a size budget <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -356,5 +364,6 @@ create index invoices_customer_id_idx on invoices (customer_id);</code></pre>
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

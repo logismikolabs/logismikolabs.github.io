@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pngtool | Logismiko Labs</title>
+  <meta name="description" content="Pure-Node PNG decode and encode, perceptual dHash, pixel diffing, and vertical tiling for CI screenshot pipelines, with zero external dependencies." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/pngtool/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "pngtool", "item": "https://logismikolabs.com/projects/pngtool/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">Image Tooling · Zero Dependencies</p>
+          <h1>pngtool</h1>
+          <p class="project-lede">Pure-Node PNG decode and encode, perceptual dHash, pixel diffing, and vertical tiling for CI screenshot pipelines.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://logismikolabs.com/pngtool/">Live docs <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/pngtool">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <text x="40" y="16" text-anchor="middle" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">baseline</text>
+            <rect x="8" y="22" width="64" height="78" rx="6" fill="#0c1627" stroke="#243044"/>
+            <rect x="16" y="32" width="32" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+            <rect x="16" y="44" width="48" height="16" rx="3" fill="#1c2d45"/>
+            <rect x="16" y="66" width="22" height="22" rx="3" fill="#1c2d45"/><rect x="42" y="66" width="22" height="22" rx="3" fill="#1c2d45"/>
+            <text x="88" y="66" text-anchor="middle" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">vs</text>
+            <text x="136" y="16" text-anchor="middle" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">current</text>
+            <rect x="104" y="22" width="64" height="78" rx="6" fill="#0c1627" stroke="#243044"/>
+            <rect x="112" y="32" width="32" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+            <rect x="112" y="44" width="48" height="16" rx="3" fill="#1c2d45"/>
+            <rect x="112" y="66" width="22" height="22" rx="3" fill="#1c2d45"/><rect x="138" y="70" width="22" height="18" rx="3" fill="#a78bfa" opacity=".7"/>
+            <path d="M176 61h14m-4-4 4 4-4 4" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="262" y="16" text-anchor="middle" fill="#fb7185" font-size="9" font-family="DM Mono, monospace">diff</text>
+            <rect x="200" y="22" width="112" height="78" rx="6" fill="#09101d" stroke="#fb7185" stroke-opacity=".55"/>
+            <rect x="210" y="32" width="40" height="6" rx="3" fill="#172336"/>
+            <rect x="210" y="44" width="88" height="16" rx="3" fill="#172336"/>
+            <rect x="210" y="66" width="34" height="22" rx="3" fill="#172336"/>
+            <rect x="252" y="68" width="42" height="22" rx="3" fill="#f43f5e" opacity=".85"/>
+            <rect x="256" y="72" width="12" height="7" fill="#fda4af" opacity=".9"/>
+            <text x="8" y="122" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">dHash 8f3a1c09</text>
+            <text x="8" y="138" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">4.8% pixels changed</text>
+            <text x="312" y="138" text-anchor="end" fill="#7f90a8" font-size="9" font-family="DM Mono, monospace">node:zlib · node:crypto</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>0</b><span>External dependencies</span></li>
+        <li><b>4</b><span>Core primitives</span></li>
+        <li><b>3</b><span>Node.js built-in modules</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Visual regression tooling in Node.js often pulls in heavy native binary dependencies that slow down CI environments.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>TypeScript library built solely on Node.js built-ins (node:zlib, node:crypto, node:fs) with zero external dependencies.</p>
+        <ul>
+          <li>8-bit PNG decode and encode</li>
+          <li>Perceptual dHash</li>
+          <li>Pixel diffing</li>
+          <li>Vertical tiling for CI screenshot pipelines</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/zero-dependency-png-diffing.html">Zero-dependency PNG diffing in Node.js</a> for the implementation and its limits.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://logismikolabs.com/pngtool/">Live docs <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="https://github.com/logismikolabs/pngtool">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/zero-dependency-png-diffing.html">Zero-dependency PNG diffing in Node.js</a></li>
+            <li><a href="../../writing/">All engineering notes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

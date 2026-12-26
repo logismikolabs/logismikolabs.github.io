@@ -6,10 +6,11 @@
   <title>Google Play and App Store rejection fixes | Logismiko Labs</title>
   <meta name="description" content="The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/app-store-rejection-reasons.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Google Play and App Store rejection fixes" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -226,16 +229,20 @@
           <p><strong>Nervous about a launch review?</strong> We can audit your build and listing before submission. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./mobile-budgets.html">Universal mobile budgets</a></li>
-        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
-        <li><a href="./cold-start-budgets.html">Cold start budgets</a></li>
+        <li><a href="./what-a-store-re-review-costs.html">What a store re-review costs your launch</a></li>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a></li>
+        <li><a href="./deep-links-that-survive-production.html">Deep links that survive production</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./why-is-my-app-40mb.html" aria-label="Previous note: Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA"><span class="dir" aria-hidden="true">←</span> Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a>
+        <a class="post-nav-next" href="./cold-start-budgets.html" aria-label="Next note: Cold start budgets: what 2.5 s looks like on a budget phone">Cold start budgets: what 2.5 s looks like on a budget phone <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -294,5 +301,6 @@
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

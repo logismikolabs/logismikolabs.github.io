@@ -6,10 +6,11 @@
   <title>Architecture review checklist for a growing codebase</title>
   <meta name="description" content="A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/architecture-review-checklist.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Architecture review checklist for a growing codebase" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -273,15 +276,20 @@ osv-scanner --lockfile=package-lock.json</code></pre>
           <p><strong>Planning a review?</strong> Send the stack, team size, and what prompted it, and we will scope it. See our <a href="../#services">product engineering and consulting services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Technical%20consulting%20enquiry">Start a conversation</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
         <li><a href="./technical-spec.html">What belongs in a technical spec</a></li>
-        <li><a href="./scope-an-mvp.html">How to scope an MVP</a></li>
+        <li><a href="./scope-an-mvp.html">How to scope an MVP before hiring a development studio</a></li>
+        <li><a href="./reading-a-studio-estimate.html">How to read a studio's estimate</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./ai-agent-architecture.html" aria-label="Previous note: AI agent architecture: tools, guardrails, and the human in the loop"><span class="dir" aria-hidden="true">←</span> AI agent architecture: tools, guardrails, and the human in the loop</a>
+        <a class="post-nav-next" href="./scope-an-mvp.html" aria-label="Next note: How to scope an MVP before hiring a development studio">How to scope an MVP before hiring a development studio <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -340,5 +348,6 @@ osv-scanner --lockfile=package-lock.json</code></pre>
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

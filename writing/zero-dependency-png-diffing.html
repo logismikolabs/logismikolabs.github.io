@@ -6,10 +6,11 @@
   <title>Zero-dependency PNG diffing in Node.js | Logismiko Labs</title>
   <meta name="description" content="How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/zero-dependency-png-diffing.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Zero-dependency PNG diffing in Node.js" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -150,15 +153,20 @@ const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</cod
           <p><strong>Why this matters for your product:</strong> Lighter CI tooling with zero native dependencies means faster, more reliable automated checks on every release. Need help building or automating your web, mobile, or AI pipeline? See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Engineering%20automation%20enquiry">Start a conversation</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./26-pages-in-7-69-seconds.html">screencap benchmark: 26 pages in 7.69 s</a></li>
-        <li><a href="./mobile-budgets.html">Universal mobile budgets: 15 MB / 25 MB tiers</a></li>
+        <li><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a></li>
+        <li><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></li>
+        <li><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./visual-qa-with-screencheck.html" aria-label="Previous note: Catching layout bugs before launch with screencheck"><span class="dir" aria-hidden="true">←</span> Catching layout bugs before launch with screencheck</a>
+        <a class="post-nav-next" href="./flutter-vs-expo-vs-capacitor.html" aria-label="Next note: Flutter vs Expo vs Capacitor: how we choose a cross-platform stack">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -217,5 +225,6 @@ const tiles = await slicePngVertically('./full-page.png', './tiles', 2000);</cod
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

@@ -6,10 +6,11 @@
   <title>Cold start budgets: 2.5 s on budget phones | Logismiko Labs</title>
   <meta name="description" content="How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/cold-start-budgets.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Cold start budgets: 2.5 s on budget phones" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -247,16 +250,20 @@ adb shell am start -S -W -n com.example.app/.MainActivity</code></pre>
           <p><strong>First screen feels slow?</strong> Send the stack and the device you care about, and we will profile it with you. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Discuss a mobile app</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./mobile-budgets.html">Universal mobile budgets</a></li>
-        <li><a href="./flutter-vs-expo-vs-capacitor.html">Choosing a cross-platform stack</a></li>
-        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
+        <li><a href="./battery-and-data-budgets.html">Battery and data budgets: the mobile costs after cold start</a></li>
+        <li><a href="./flutter-vs-expo-vs-capacitor.html">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</a></li>
+        <li><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./app-store-rejection-reasons.html" aria-label="Previous note: Google Play and App Store rejection reasons, and the fix for each"><span class="dir" aria-hidden="true">←</span> Google Play and App Store rejection reasons, and the fix for each</a>
+        <a class="post-nav-next" href="./playwright-visual-regression.html" aria-label="Next note: Visual regression testing with Playwright and GitHub Actions">Visual regression testing with Playwright and GitHub Actions <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -315,5 +322,6 @@ adb shell am start -S -W -n com.example.app/.MainActivity</code></pre>
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

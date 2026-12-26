@@ -6,10 +6,11 @@
   <title>From prototype to prompt pipeline</title>
   <meta name="description" content="What changes when prompts stop being strings in code: versioning, typed templates, regression suites in CI, rollouts, and the review loop a prompt needs in production." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/prompt-pipeline.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="From prototype to prompt pipeline" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -191,16 +194,20 @@
           <p><strong>Prompts becoming unmanageable?</strong> We set up the pipeline that makes them versioned and testable. See our <a href="../#services">AI engineering services</a>. <a href="mailto:logismikolabs@gmail.com?subject=AI%20engineering%20enquiry">Discuss an AI project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./evaluating-ai-features.html">Evaluating AI features before shipping them</a></li>
-        <li><a href="./guarding-llm-cost.html">Guarding the cost of an LLM feature</a></li>
-        <li><a href="./technical-spec.html">What belongs in a technical spec</a></li>
+        <li><a href="./evaluating-ai-features.html">How to evaluate an AI feature before shipping it</a></li>
+        <li><a href="./guarding-llm-cost.html">Guarding the cost of an LLM feature over time</a></li>
+        <li><a href="./rag-in-production.html">RAG in production: chunking, retrieval, and cost per answer</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./guarding-llm-cost.html" aria-label="Previous note: Guarding the cost of an LLM feature over time"><span class="dir" aria-hidden="true">←</span> Guarding the cost of an LLM feature over time</a>
+        <a class="post-nav-next" href="./post-launch-checklist.html" aria-label="Next note: A launch checklist for the month after an MVP ships">A launch checklist for the month after an MVP ships <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -259,5 +266,6 @@
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

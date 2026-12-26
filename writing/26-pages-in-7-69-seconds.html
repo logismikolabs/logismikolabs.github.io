@@ -6,10 +6,11 @@
   <title>26 pages in 7.69 seconds | Logismiko Labs</title>
   <meta name="description" content="screencap v0.1.0 benchmarks: 26 pages auto-discovered in 6.39 s, concurrent capture in 7.69 s, 78 multi-viewport shots in 29.65 s." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/26-pages-in-7-69-seconds.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="26 pages in 7.69 seconds" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -118,6 +121,18 @@
         </p>
 
         <h2>The numbers</h2>
+        <svg class="bench-static" data-table="0" viewBox="0 0 640 150" role="img" aria-label="Bar chart of total seconds by run: auto-discovery 6.39 s, sequential capture 23.35 s, concurrent capture 7.69 s, multi-viewport sweep 29.65 s">
+          <g font-family="DM Mono, monospace" font-size="11" fill="#abb9ce">
+            <text x="0" y="22">Auto-discovery</text>
+            <rect x="170" y="10" width="98" height="14" rx="4" fill="#2dd4bf"/><text x="276" y="22" fill="#f8fafc">6.39 s</text>
+            <text x="0" y="52">Sequential capture</text>
+            <rect x="170" y="40" width="358" height="14" rx="4" fill="#546883"/><text x="536" y="52" fill="#f8fafc">23.35 s</text>
+            <text x="0" y="82">Concurrent capture</text>
+            <rect x="170" y="70" width="118" height="14" rx="4" fill="#2dd4bf"/><text x="296" y="82" fill="#f8fafc">7.69 s</text>
+            <text x="0" y="112">Multi-viewport sweep</text>
+            <rect x="170" y="100" width="454" height="14" rx="4" fill="#8b5cf6"/><text x="632" y="112" text-anchor="end" fill="#fff">29.65 s</text>
+          </g>
+        </svg>
         <div class="table-wrap">
           <table>
             <thead>
@@ -185,15 +200,20 @@ npx screencap --url https://awesome-apps.amplify.app/ --viewports desktop,mobile
           <p><strong>Why this matters for your product:</strong> Automated visual checks catch broken layouts across desktop and mobile before users see them. Want this wired into your web app's release pipeline? See our <a href="../#services">web development services</a> and <a href="../#projects">studio projects</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20QA%20enquiry">Discuss a project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
-        <li><a href="./mobile-budgets.html">Universal mobile budgets: 15 MB / 25 MB tiers</a></li>
-        <li><a href="./zero-dependency-png-diffing.html">pngtool: zero-dependency PNG diffing</a></li>
+        <li><a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a></li>
+        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
+        <li><a href="./flaky-screenshots.html">Flaky screenshots: fonts, animations, and viewport drift</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./mobile-budgets.html" aria-label="Previous note: Budgets a store delivery size can actually meet"><span class="dir" aria-hidden="true">←</span> Budgets a store delivery size can actually meet</a>
+        <a class="post-nav-next" href="./deterministic-market-data.html" aria-label="Next note: Same seed, same candles">Same seed, same candles <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -252,5 +272,6 @@ npx screencap --url https://awesome-apps.amplify.app/ --viewports desktop,mobile
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>

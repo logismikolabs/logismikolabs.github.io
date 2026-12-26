@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile Engineering Standards | Logismiko Labs</title>
+  <meta name="description" content="Measurable production standards for Android and iOS apps: delivery size and startup budgets, store compliance, and five stack tracks with a doctor CLI and GitHub Action." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/mobile-engineering-standards/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "Mobile Engineering Standards", "item": "https://logismikolabs.com/projects/mobile-engineering-standards/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">Mobile · Standards &amp; CI</p>
+          <h1>Mobile Engineering Standards</h1>
+          <p class="project-lede">Measurable production standards for Android and iOS apps covering universal budgets, store compliance, and five stack tracks.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://logismikolabs.com/mobile-engineering-standards/">Live docs <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/mobile-engineering-standards">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="14" y="12" width="128" height="126" rx="14" fill="#0c1627" stroke="#243044"/>
+            <rect x="54" y="24" width="48" height="6" rx="3" fill="#2dd4bf" opacity=".85"/>
+            <g fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m28 54 4 4 8-9"/><path d="m28 78 4 4 8-9"/><path d="m28 102 4 4 8-9"/>
+            </g>
+            <rect x="46" y="51" width="58" height="5" rx="2.5" fill="#334155"/>
+            <rect x="46" y="75" width="72" height="5" rx="2.5" fill="#334155"/>
+            <rect x="46" y="99" width="48" height="5" rx="2.5" fill="#334155"/>
+            <rect x="46" y="118" width="80" height="5" rx="2.5" fill="#1b2536"/>
+            <text x="168" y="30" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">DELIVERY SIZE</text>
+            <rect x="168" y="40" width="136" height="16" rx="8" fill="#132038"/>
+            <rect x="168" y="40" width="82" height="16" rx="8" fill="#2dd4bf"/>
+            <text x="304" y="54" text-anchor="end" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">&lt; 15 MB</text>
+            <text x="168" y="82" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">COLD START</text>
+            <rect x="168" y="92" width="136" height="16" rx="8" fill="#132038"/>
+            <rect x="168" y="92" width="106" height="16" rx="8" fill="#8b5cf6"/>
+            <text x="304" y="106" text-anchor="end" fill="#c4b5fd" font-size="10" font-family="DM Mono, monospace">2.5 s</text>
+            <text x="168" y="136" fill="#7f90a8" font-size="10" font-family="DM Mono, monospace">doctor CLI + GitHub Action</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>15 MB / 25 MB</b><span>Simple / medium delivery tiers</span></li>
+        <li><b>2.5 s</b><span>Cold start on reference device</span></li>
+        <li><b>5</b><span>Stack tracks covered by one Action</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Oversized app downloads, slow cold starts, and late Google Play or App Store rejections are usually caught too late in development, when they are most expensive to fix.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>The standards set a small number of universal budgets measured where users actually pay for them: store delivery size and startup time on low-end reference devices. They cover five stack tracks and ship a doctor CLI plus a GitHub Action so the budgets are enforced in CI rather than in a PDF.</p>
+        <ul>
+          <li>Universal size and startup budgets</li>
+          <li>Store compliance checks before submission</li>
+          <li>Doctor CLI for local checks</li>
+          <li>GitHub Action for automated CI checks</li>
+          <li>Expo/RN, Capacitor, native Android, native iOS, and Flutter</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Measured budgets and related notes</h2>
+        <p>The numbers come from the Mobile Engineering Standards v0.1.0. Read the <a href="../../writing/mobile-budgets.html">budgets post</a> for the tiers, reference devices, and the calculator that emits a starter <code>quality-gates.json</code>.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://logismikolabs.com/mobile-engineering-standards/">Live docs <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="https://github.com/logismikolabs/mobile-engineering-standards">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/mobile-budgets.html">Budgets a store delivery size can meet</a></li>
+            <li><a href="../../writing/">All engineering notes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

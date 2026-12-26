@@ -6,10 +6,11 @@
   <title>Flaky screenshots: fonts, animations, and viewport drift</title>
   <meta name="description" content="The causes of false diffs after thresholds are tuned: web fonts, animations, caret, viewport drift, and the stabilization order that fixes them." />
   <meta name="author" content="Logismiko Labs" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/flaky-screenshots.html" />
   <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Flaky screenshots: fonts, animations, and viewport drift" />
@@ -70,7 +71,7 @@
     "inLanguage": "en-US"
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -87,10 +88,12 @@
         <span class="visually-hidden">Toggle navigation menu</span>
       </label>
       <nav class="nav-links">
-        <a href="../#services">Services</a>
-        <a href="../#projects">Projects</a>
-        <a href="./" aria-current="page">Writing</a>
-        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
       </nav>
     </div>
   </header>
@@ -207,16 +210,20 @@ await page.waitForLoadState('networkidle');</code></pre>
           <p><strong>A visual suite that cries wolf?</strong> We stabilize it end to end — capture, masks, thresholds, and triage. See <a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a> or <a href="mailto:logismikolabs@gmail.com?subject=Visual%20QA%20enquiry">discuss a visual QA project</a>.</p>
         </div>
 
-        <a class="back-link" href="./">All writing</a>
       </div>
 
-    <aside class="related">
-      <h3>Related reading</h3>
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
       <ul>
         <li><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a></li>
-        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
         <li><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></li>
+        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
       </ul>
+      <p class="post-nav">
+        <a class="post-nav-prev" href="./what-a-store-re-review-costs.html" aria-label="Previous note: What a store re-review costs your launch"><span class="dir" aria-hidden="true">←</span> What a store re-review costs your launch</a>
+        <a class="post-nav-next" href="./visual-testing-dark-mode.html" aria-label="Next note: Testing dark mode and theming visually">Testing dark mode and theming visually <span class="dir" aria-hidden="true">→</span></a>
+      </p>
+      <a class="back-link" href="./">All writing</a>
     </aside>
 
     <script type="application/ld+json">
@@ -275,5 +282,6 @@ await page.waitForLoadState('networkidle');</code></pre>
       });
     })();
   </script>
+  <script src="./post.js" defer></script>
 </body>
 </html>
