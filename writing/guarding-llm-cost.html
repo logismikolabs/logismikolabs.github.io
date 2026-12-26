@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guarding the cost of an LLM feature over time</title>
+  <meta name="description" content="Token spend per session, caching, model routing, and the dashboards and alarms that keep an AI feature inside its per-answer budget as usage grows." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/guarding-llm-cost.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Guarding the cost of an LLM feature over time" />
+  <meta property="og:description" content="Token spend per session, caching, model routing, and the dashboards and alarms that keep an AI feature inside its per-answer budget as usage grows." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/guarding-llm-cost.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="AI engineering" />
+  <meta property="article:tag" content="llm cost" />
+  <meta property="article:tag" content="budgets" />
+  <meta property="article:tag" content="observability" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Guarding the cost of an LLM feature over time" />
+  <meta name="twitter:description" content="Token spend per session, caching, model routing, and the dashboards and alarms that keep an AI feature inside its per-answer budget as usage grows." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Guarding the cost of an LLM feature over time",
+    "description": "Token spend per session, caching, model routing, and the dashboards and alarms that keep an AI feature inside its per-answer budget as usage grows.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/guarding-llm-cost.html"
+    },
+    "url": "https://logismikolabs.com/writing/guarding-llm-cost.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "AI engineering",
+    "keywords": "llm cost, budgets, observability",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">AI Engineering</p>
+        <h1>Guarding the cost of an LLM feature over time</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The demo cost cents. The month after launch, the line item arrived — and it grows
+          with every user, every context window improvement, and every well-meaning feature
+          that adds a paragraph to the prompt. An LLM feature is the rare part of a stack
+          where the marginal cost of a request is material, so cost belongs in the same
+          observability tier as latency and errors.
+        </p>
+
+        <h2>Why cost drifts upward</h2>
+        <p>
+          Nothing in an LLM feature is expensive on day one. The drift comes from four
+          compounding sources:
+        </p>
+        <ul>
+          <li><strong>Usage:</strong> the cost curve is usage times per-request cost, and usage is the only part that grows by itself.</li>
+          <li><strong>Context creep:</strong> each feature adds instructions, examples, and retrieved documents to the prompt. Nobody deletes context; features only append. The prompt is an accreting sediment layer.</li>
+          <li><strong>Model drift:</strong> a feature built on the cheap model gets promoted to a stronger one "just for this edge case" — and never demoted.</li>
+          <li><strong>Retry storms:</strong> flaky output plus naive retries multiplies spend exactly when quality is worst.</li>
+        </ul>
+        <p>
+          The per-answer cost formula from <a href="./rag-in-production.html">RAG in production</a> is the right unit of account — embedding, retrieval, prompt tokens, output tokens — and it is the right unit over time too, because it can be tracked as a metric with a budget line.
+        </p>
+
+        <h2>The levers, in order of impact</h2>
+        <ol>
+          <li><strong>Cache what is cacheable.</strong> Exact-match caching for repeated prompts, and near-duplicate caching on a normalized key (same document set, same question shape) for RAG. Cache hit rate is the one cost metric whose improvement costs quality nothing.</li>
+          <li><strong>Cut the context.</strong> Prompt compression, fewer few-shot examples, and tighter retrieval windows. Trimming context also speeds the answer up; it is the rare lever that improves two budgets at once.</li>
+          <li><strong>Route by difficulty.</strong> Small model first, escalate only when the cheap answer is not good enough — by retrieval confidence, by task type, or by a fast self-check. Most requests are easy; pricing them all at the strong model's rate is a decision nobody made deliberately.</li>
+          <li><strong>Cap and shape the output.</strong> Output tokens cost more than input tokens. Constrain the response format, stop generation on a completed structure, and prefer summaries over essays where the product allows.</li>
+          <li><strong>Batch the offline work.</strong> Embedding at ingest time, classification of stored content, anything not user-facing runs on batch pricing and off-peak.</li>
+        </ol>
+        <pre><code>async function answer(query, context) {
+  const cached = await cache.get(key(query, context));
+  if (cached) return { ...cached, cacheHit: true };
+
+  const draft = await complete({ model: 'small', prompt: build(query, context) });
+  if (confident(draft, context)) return log(draft, 'small');
+
+  const final = await complete({ model: 'strong', prompt: build(query, context) });
+  return log(final, 'strong');
+}</code></pre>
+
+        <h2>What to dashboard</h2>
+        <p>
+          A cost guardrail is a small set of metrics with alarms, not a finance report:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric</th><th>What it answers</th><th>Alarm</th></tr></thead>
+            <tbody>
+              <tr><td>Cost per answer (p50, p95)</td><td>is the unit economy holding?</td><td>p95 above budget line</td></tr>
+              <tr><td>Tokens per answer, split input/output</td><td>did context or output creep?</td><td>week-over-week rise</td></tr>
+              <tr><td>Cache hit rate</td><td>is the cheapest path being used?</td><td>sudden drop</td></tr>
+              <tr><td>Model mix</td><td>did the expensive route become the default?</td><td>share shift</td></tr>
+              <tr><td>Retry rate</td><td>is quality spend hiding as retries?</td><td>rate above baseline</td></tr>
+              <tr><td>Spend per user / per session</td><td>is any user or tenant an outlier?</td><td>outlier above cap</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Log every request with its model, token counts, cache status, and routed path —
+          the observability requirement from <a href="./ai-agent-architecture.html">AI agent architecture</a>, applied to cost. Without per-request logs, the first cost investigation starts from nothing.
+        </p>
+
+        <h2>Hard limits, not just dashboards</h2>
+        <p>
+          Dashboards tell you afterward. A guardrail that protects the business needs
+          limits that act before the month closes:
+        </p>
+        <ul>
+          <li><strong>Per-user and per-tenant caps:</strong> a daily spend ceiling per account, with a graceful degradation path — smaller model, shorter context, queued answers, or a clear limit message.</li>
+          <li><strong>A feature-level kill switch:</strong> any LLM feature can be turned off without a deploy. Every AI feature ships with one, and it is tested before launch.</li>
+          <li><strong>Provider-level spend alerts</strong> as the outer boundary, because internal metrics can be wrong when the routing logic is.</li>
+          <li><strong>Degradation that is designed, not improvised:</strong> decide now what the feature does at 90% of budget (route down), 100% (queue), and beyond (disable), so the incident response is a lookup, not a debate.</li>
+        </ul>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>Context creep:</strong> the prompt that started at 800 tokens is 4,000 by the third feature. Track tokens per answer as a first-class metric and review prompt growth in every change.</li>
+          <li><strong>The expensive default:</strong> routing code that falls back to the strong model on any uncertainty becomes the strong model with extra steps. Measure the model mix; keep the escalation rate honest.</li>
+          <li><strong>Cache that poisons quality:</strong> an over-broad cache key serves yesterday's context. Cache on content versioning, and invalidate with the corpus.</li>
+          <li><strong>Retry storms:</strong> cap attempts per request and per user, and back off with jitter — the same discipline as the network layer.</li>
+          <li><strong>Cost as a quarterly surprise:</strong> spend reviewed by finance, not by engineering. Put the budget line in the engineering dashboard; the bill is a lagging indicator of everything above.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build AI-powered applications with the cost model designed alongside the
+          feature: per-answer budgets, caching and routing, spend dashboards with alarms,
+          and the degradation paths that keep a cost spike from becoming an incident. We are
+          based in India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>An AI feature with a bill to watch?</strong> We set the per-answer budget and the guardrails around it. See our <a href="../#services">AI engineering services</a>. <a href="mailto:logismikolabs@gmail.com?subject=AI%20engineering%20enquiry">Discuss an AI project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./rag-in-production.html">RAG in production</a></li>
+        <li><a href="./evaluating-ai-features.html">Evaluating AI features before shipping them</a></li>
+        <li><a href="./prompt-pipeline.html">From prototype to prompt pipeline</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Guarding the cost of an LLM feature",
+          "item": "https://logismikolabs.com/writing/guarding-llm-cost.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

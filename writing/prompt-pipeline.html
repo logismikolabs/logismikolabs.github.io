@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>From prototype to prompt pipeline</title>
+  <meta name="description" content="What changes when prompts stop being strings in code: versioning, typed templates, regression suites in CI, rollouts, and the review loop a prompt needs in production." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/prompt-pipeline.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="From prototype to prompt pipeline" />
+  <meta property="og:description" content="What changes when prompts stop being strings in code: versioning, typed templates, regression suites in CI, rollouts, and the review loop a prompt needs in production." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/prompt-pipeline.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="AI engineering" />
+  <meta property="article:tag" content="prompts" />
+  <meta property="article:tag" content="ci" />
+  <meta property="article:tag" content="llm evaluation" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="From prototype to prompt pipeline" />
+  <meta name="twitter:description" content="What changes when prompts stop being strings in code: versioning, typed templates, regression suites in CI, rollouts, and the review loop a prompt needs in production." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "From prototype to prompt pipeline",
+    "description": "What changes when prompts stop being strings in code: versioning, typed templates, regression suites in CI, rollouts, and the review loop a prompt needs in production.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/prompt-pipeline.html"
+    },
+    "url": "https://logismikolabs.com/writing/prompt-pipeline.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "AI engineering",
+    "keywords": "prompts, ci, llm evaluation",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">AI Engineering</p>
+        <h1>From prototype to prompt pipeline</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          In a prototype, a prompt is a string in the code, edited live, judged by feel. In
+          production, that string is the most-edited line in the codebase, changed by
+          people who do not deploy, and responsible for quality, tone, safety, and a per-
+          answer budget. Prompts stop being strings and start being artifacts: versioned,
+          tested, reviewed, rolled out, and logged.
+        </p>
+
+        <h2>What changes at production scale</h2>
+        <ul>
+          <li><strong>The editors change.</strong> Product, support, and domain experts all have opinions on the prompt, and some of them are right. A prompt buried in application code gets edited by whoever has repo access, which is not the same set of people.</li>
+          <li><strong>The blast radius changes.</strong> One wording change alters tone, refusal behavior, token cost, and latency at once — for every user, in the same deploy.</li>
+          <li><strong>The models change.</strong> A prompt tuned for one model needs re-tuning when the model or its version changes underneath it. That migration needs a harness, not hope.</li>
+          <li><strong>The history matters.</strong> "It worked better last week" needs an answer, and the answer is a version id and a diff.</li>
+        </ul>
+
+        <h2>The pipeline</h2>
+        <ol>
+          <li><strong>Source-controlled prompts.</strong> Every prompt is a file in the repository, with an id, a version, and a changelog. Git is the prompt's product history.</li>
+          <li><strong>Typed templates.</strong> Variables declared, validated at load, and documented. No string concatenation with user data — the injection surface is a parameter list, and the structure is reviewed.</li>
+          <li><strong>A golden set per prompt.</strong> Real inputs with expected behavior, built the way <a href="./evaluating-ai-features.html">How to evaluate an AI feature before shipping it</a> describes, kept in the repo next to the prompt it tests.</li>
+          <li><strong>Regression runs in CI.</strong> A prompt change without a run is a code change without a test: the suite scores the candidate prompt against the golden set and reports what moved, including token counts and cost per answer.</li>
+          <li><strong>Staged rollout.</strong> New versions go to a percentage of traffic with the same gates as any release: quality metrics, refusal rate, cost, latency. One-click revert, rehearsed.</li>
+          <li><strong>Logging with the version id.</strong> Every production answer records which prompt version produced it, so a quality dip can be traced to the exact change — or ruled out in one query.</li>
+        </ol>
+        <pre><code>prompts/
+  support-answer/
+    v7.md              # the prompt itself, templated
+    manifest.json      # variables, model, max_output_tokens, tests
+    CHANGELOG.md
+    golden/
+      cases.yaml       # input -> expected behavior, kept versioned</code></pre>
+
+        <h2>Typed templates, concretely</h2>
+        <pre><code>{
+  "id": "support-answer",
+  "version": "7",
+  "variables": ["customer_message", "retrieved_chunks", "tone"],
+  "model": "strong",
+  "max_output_tokens": 600,
+  "constraints": ["cite chunk ids", "refuse when unsupported", "no new policy claims"]
+}</code></pre>
+        <ul>
+          <li><strong>Validate at load:</strong> a template rendered with a missing or mistyped variable fails startup or fails the request loudly — never renders <code>[object Object]</code> to a model.</li>
+          <li><strong>Keep retrieved content in a data channel.</strong> A document that contains instructions is still a document; delimit it, and never grant the prompt new powers based on retrieved text. The agent rules in <a href="./ai-agent-architecture.html">AI agent architecture</a> apply verbatim.</li>
+          <li><strong>Budget in the template:</strong> <code>max_output_tokens</code> and the context window belong in the manifest, so the cost guardrails in <a href="./guarding-llm-cost.html">Guarding the cost of an LLM feature</a> are checked where the prompt is defined, not where it is called.</li>
+        </ul>
+
+        <h2>The review loop</h2>
+        <p>
+          A prompt change is a code review with different content:
+        </p>
+        <ul>
+          <li>The <strong>diff</strong> shows what changed; the <strong>eval report</strong> shows what it did to the golden set — scores, failures, cost, latency. Both are attached to the pull request.</li>
+          <li><strong>Failures are triaged like test failures:</strong> a regression is either a bad change or a bad test case. Both get fixed; neither gets ignored.</li>
+          <li><strong>Judges are versioned too.</strong> An LLM-as-judge rubric is itself a prompt; it lives in the same repo and changes under the same discipline, or the scores drift and nobody notices why.</li>
+          <li><strong>Human spot checks</strong> on a sample keep the judge honest — the calibration habit from the evaluation method, run at a small fixed rate.</li>
+        </ul>
+
+        <h2>Rollout and rollback</h2>
+        <p>
+          Deploy a new prompt version the way you deploy anything user-facing:
+        </p>
+        <ol>
+          <li>Shadow or canary: run the new version on mirrored or low-percentage traffic first, with the eval suite as the first gate.</li>
+          <li>Watch production metrics keyed by version: quality signals (thumbs down, escalation rate), refusal rate, tokens per answer, latency percentiles.</li>
+          <li>Roll back by pinning the previous version — a config change, not a deploy. Keep the previous version renderable for as long as any traffic might arrive pinned to it.</li>
+        </ol>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>The hotfix prompt:</strong> an urgent wording change made directly in production config, bypassing the pipeline, untested. The pipeline needs a fast path that is still the pipeline: a small change, a small eval, a review.</li>
+          <li><strong>Overfitted to the golden set:</strong> a prompt tuned until it aces the test cases and degrades on real traffic. Keep a held-out set and refresh cases from production samples.</li>
+          <li><strong>Prompt sprawl:</strong> variants forked per customer, per locale, per campaign, with no shared core. Compose from shared fragments and track the combinations.</li>
+          <li><strong>Version drift in the logs:</strong> answers logged without a prompt version, so the postmortem starts with guesswork. The version id is as mandatory as the user id.</li>
+          <li><strong>Silently changing models:</strong> a provider updates a model under the same name. Pin model versions where the provider allows, and re-run the golden set on any change — the harness pays for itself at the first migration.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build AI-powered applications with prompts treated as production artifacts:
+          versioned templates, golden-set regression in CI, staged rollouts, and logging
+          that makes quality traceable. We are based in India (IST) and work remotely with
+          teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Prompts becoming unmanageable?</strong> We set up the pipeline that makes them versioned and testable. See our <a href="../#services">AI engineering services</a>. <a href="mailto:logismikolabs@gmail.com?subject=AI%20engineering%20enquiry">Discuss an AI project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./evaluating-ai-features.html">Evaluating AI features before shipping them</a></li>
+        <li><a href="./guarding-llm-cost.html">Guarding the cost of an LLM feature</a></li>
+        <li><a href="./technical-spec.html">What belongs in a technical spec</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "From prototype to prompt pipeline",
+          "item": "https://logismikolabs.com/writing/prompt-pipeline.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

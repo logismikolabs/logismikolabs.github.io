@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Over-the-air updates that fit a size budget</title>
+  <meta name="description" content="What ships over the air in Flutter, Expo, and Capacitor, what store rules allow, and how to keep an OTA update inside the store delivery budget." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Over-the-air updates that fit a size budget" />
+  <meta property="og:description" content="What ships over the air in Flutter, Expo, and Capacitor, what store rules allow, and how to keep an OTA update inside the store delivery budget." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="ota updates" />
+  <meta property="article:tag" content="app size" />
+  <meta property="article:tag" content="store review" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Over-the-air updates that fit a size budget" />
+  <meta name="twitter:description" content="What ships over the air in Flutter, Expo, and Capacitor, what store rules allow, and how to keep an OTA update inside the store delivery budget." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Over-the-air updates that fit a size budget",
+    "description": "What ships over the air in Flutter, Expo, and Capacitor, what store rules allow, and how to keep an OTA update inside the store delivery budget.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html"
+    },
+    "url": "https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "ota updates, app size, store review",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Over-the-air updates that fit a size budget</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The binary you shipped is not the app your users are running. In a cross-platform
+          stack, a large part of the app is interpreted code that can be replaced without a
+          store submission — which is exactly why the stores regulate it. An OTA channel is a
+          second distribution system, and it deserves the same budgets, gates, and rollback
+          story as the first one.
+        </p>
+
+        <h2>What can go over the air, per stack</h2>
+        <p>
+          Every cross-platform stack splits the app into a native shell (shipped through the
+          store, changed by a store review) and an interpreted layer (the part OTA systems
+          replace):
+        </p>
+        <ul>
+          <li><strong>Expo / React Native:</strong> the JS bundle and assets. Expo's EAS Update is the maintained path; Microsoft's CodePush went through retirement announcements and forks, which is its own argument for owning your update infrastructure.</li>
+          <li><strong>Flutter:</strong> Dart AOT compilation means Flutter cannot swap app code the way React Native can; the maintained path (Shorebird) patches compiled Dart code. Treat it as more restricted and verify it against current store policy before relying on it.</li>
+          <li><strong>Capacitor:</strong> the web assets in the WebView bundle. Any OTA service (Capgo, self-hosted) that swaps the <code>public/</code> directory works, and updates are plain web code.</li>
+        </ul>
+        <p>
+          What none of them may change: native modules, permissions, entitlements, anything
+          that alters the app's declared behavior. A feature that needs a new native plugin
+          needs a store submission. Deciding this boundary up front is half the work — it is
+          the same distinction the store rejection categories draw, as in
+          <a href="./app-store-rejection-reasons.html">Google Play and App Store rejection reasons, and the fix for each</a>.
+        </p>
+
+        <h2>What the stores allow</h2>
+        <p>
+          Both stores allow updates to JavaScript/interpreted code and assets, provided the
+          update does not change the app's purpose or bypass review. The language differs,
+          the shape is the same: interpreted content yes, changed behavior no.
+        </p>
+        <ul>
+          <li>The updated code must run within the shipped native shell — no downloading and executing native binaries.</li>
+          <li>Pushed functionality must match the app's reviewed description. An OTA that turns a camera utility into a marketplace is a rejection, not a feature.</li>
+          <li>Purchases and account systems still need the store's payment rules, whether the code arrived OTA or in the binary.</li>
+        </ul>
+        <details class="aside">
+          <summary>Read the clause your stack depends on</summary>
+          <p>
+            For iOS this is the guideline on interpreted code (historically 3.3.2 in the
+            developer agreement); for Google Play it is the Device and Network Abuse and
+            related policy clauses. Policies move. Before you build a launch plan on top of
+            OTA, re-read the current clause text — the shape has been stable for years, but
+            the numbering and wording change.
+          </p>
+        </details>
+
+        <h2>The budgets an OTA channel needs</h2>
+        <p>
+          A size budget that only constrains store submissions is half a budget. The update
+          channel has its own costs, and they compound differently: the store binary is
+          downloaded once per install, the OTA payload once per update.
+        </p>
+        <ul>
+          <li><strong>Update payload budget:</strong> hold each OTA update small enough to apply on a metered connection — for a mid-size app we hold updates to low single-digit MB, and treat anything over that as a release-engineering incident. Diff-based updates (or on-the-fly bundle diffs, which EAS Update does with asset and bundle granularity) are the mechanism, not an excuse to grow the base bundle.</li>
+          <li><strong>Base bundle budget:</strong> an OTA-heavy team grows the JS bundle until the store delivery size drifts out of budget. Keep it on the same quality gates as everything else — the budgets in <a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a> and the AAB/IPA anatomy in <a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a> apply to the interpreted layer too.</li>
+          <li><strong>Apply-time budget:</strong> an update that swaps an 8 MB bundle on next launch competes with the 2.5 s cold start budget in <a href="./cold-start-budgets.html">Cold start budgets</a>. Verify cold start right after an OTA apply, not just on a fresh binary.</li>
+        </ul>
+
+        <h2>Rollout is a release process, not a flag</h2>
+        <p>
+          The failure mode of OTA is speed without control: an update to 100% of users in one
+          step, with no revert path. Production practice is a staged rollout with the same
+          gates a store release would have:
+        </p>
+        <ol>
+          <li><strong>Staging channel:</strong> internal builds consume the staging channel; CI publishes there first.</li>
+          <li><strong>Percentage rollout:</strong> publish to a small cohort (single digits), hold, watch crash-free sessions and the OTA adoption curve.</li>
+          <li><strong>Hold gates:</strong> no promotion while crash rate, error rate, or a product metric is off baseline. An OTA update that ships a crash to everyone is a same-day incident; a staged one is a statistic.</li>
+          <li><strong>Revert:</strong> republishing the previous bundle must be one command, rehearsed in staging. Note the asymmetry: a bad store binary cannot be recalled, but a bad OTA must be, quickly.</li>
+        </ol>
+        <pre><code># Example shape: publish, then promote after gates hold
+eas update --branch staging --message "hotfix: checkout total"
+# gates: crash-free sessions, error rate, adoption curve on staging
+eas channel:edit production --branch staging   # promote, behind a % rollout</code></pre>
+
+        <h2>Observability an OTA update must ship with</h2>
+        <ul>
+          <li>Report the running <strong>update id/runtime version</strong> with every crash and error report, or a regression in an OTA build is indistinguishable from one in the binary.</li>
+          <li>Track <strong>adoption lag</strong> — how quickly the new update id reaches users, split by platform version. A bundle that never reaches 80% adoption is often failing to apply on older shells.</li>
+          <li>Alert on <strong>apply failures</strong> separately from launch crashes: an update that downloads but never applies is a silent fleet-wide revert to the old code.</li>
+        </ul>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>Shell drift:</strong> an OTA bundle that assumes a newer native shell than users have. Pin the runtime version so bundles only apply to matching shells.</li>
+          <li><strong>Stuck adoption:</strong> users who never receive the update, found later via a bug fixed "last month". Track adoption as a metric, not a hope.</li>
+          <li><strong>Budget drift:</strong> each hotfix adds a little to the bundle until delivery size is out of budget. Size the bundle in the same CI gate as the binary.</li>
+          <li><strong>Policy drift:</strong> a feature that crossed the interpreted/native line somewhere in a hotfix. Keep the boundary written down and reviewed before publishing.</li>
+          <li><strong>Revert that was never tested:</strong> the one time you need it, the publish tooling has changed. Rehearse reverts on the staging channel.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build cross-platform apps in Flutter, Expo/React Native, and Capacitor, and we
+          set up the delivery side too: store submission pipelines, OTA channels with staged
+          rollouts and revert paths, and the size and cold-start budgets that keep both honest.
+          We are based in India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Setting up an OTA channel?</strong> We design the rollout and revert process alongside the feature work. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20engineering%20enquiry">Discuss a mobile project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a></li>
+        <li><a href="./app-store-rejection-reasons.html">Store rejection reasons and the fix for each</a></li>
+        <li><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Over-the-air updates that fit a size budget",
+          "item": "https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

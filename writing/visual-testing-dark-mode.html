@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testing dark mode and theming visually</title>
+  <meta name="description" content="Capturing both themes in one suite, catching contrast and token failures automatically, and keeping themed baselines stable." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/visual-testing-dark-mode.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Testing dark mode and theming visually" />
+  <meta property="og:description" content="Capturing both themes in one suite, catching contrast and token failures automatically, and keeping themed baselines stable." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/visual-testing-dark-mode.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Visual QA" />
+  <meta property="article:tag" content="dark mode" />
+  <meta property="article:tag" content="theming" />
+  <meta property="article:tag" content="visual qa" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Testing dark mode and theming visually" />
+  <meta name="twitter:description" content="Capturing both themes in one suite, catching contrast and token failures automatically, and keeping themed baselines stable." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Testing dark mode and theming visually",
+    "description": "Capturing both themes in one suite, catching contrast and token failures automatically, and keeping themed baselines stable.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/visual-testing-dark-mode.html"
+    },
+    "url": "https://logismikolabs.com/writing/visual-testing-dark-mode.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Visual QA",
+    "keywords": "dark mode, theming, visual qa",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Visual QA</p>
+        <h1>Testing dark mode and theming visually</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Dark mode is not a color swap; it is a second product shipped through the same
+          tokens. Everything the light theme gets right can be wrong in the dark theme,
+          from an image that becomes a white flare to a shadow that stops meaning depth.
+          A visual suite that only captures one theme certifies half the product.
+        </p>
+
+        <h2>What actually breaks in the dark</h2>
+        <ul>
+          <li><strong>Hard-coded colors that survived the token pass.</strong> One <code>#fff</code> in a component stylesheet becomes an unreadable field label at 11 pm.</li>
+          <li><strong>Images and logos exported for light backgrounds.</strong> A dark icon on a dark surface, or a white-background chart image glowing in a dark card.</li>
+          <li><strong>Shadows that become invisible or wrong.</strong> Shadows built for light surfaces are nearly invisible on dark ones, so depth cues vanish and elevation becomes ambiguous.</li>
+          <li><strong>Contrast that passes in one theme and fails in the other.</strong> The muted gray that works on white is unreadable on near-black, and WCAG contrast does not care which theme shipped first.</li>
+          <li><strong>Charts and data visualization.</strong> Palettes chosen for white backgrounds have too little separation between series on dark ones.</li>
+          <li><strong>Half-theming:</strong> the app respects <code>prefers-color-scheme</code> but one library, one embedded widget, or one marketing page does not.</li>
+        </ul>
+
+        <h2>Make the theme a test variable</h2>
+        <p>
+          The theme should be capturable deterministically — not by toggling a UI control,
+          but by emulating what the OS reports. Playwright drives it per page:
+        </p>
+        <pre><code>for (const scheme of ['light', 'dark']) {
+  const page = await browser.newPage({ colorScheme: scheme });
+  await page.goto(url);
+  await stabilize(page);          // fonts, animations, masks — the usual order
+  await capture(page, `${route}-${scheme}.png`);
+}</code></pre>
+        <ul>
+          <li><strong>Two baselines per page:</strong> <code>home-light.png</code> and <code>home-dark.png</code>, produced by the same capture run, never by a second manual pass. A theme switch through the UI tests the switch, not the theme.</li>
+          <li><strong>Force the app's theme path:</strong> if the product stores a manual override, capture all three states it can render — light, dark, and system. The system mode is where <code>prefers-color-scheme</code> bugs hide.</li>
+          <li><strong>Include the transition states:</strong> the theme toggle itself, and any surface that opens while the theme is mid-switch. Most theme bugs are in the second-oldest layer of the stack, which renders before the tokens finish applying.</li>
+        </ul>
+        <details class="aside">
+          <summary>Why capture the theme, not just assert tokens</summary>
+          <p>
+            A token audit can verify that no component hard-codes a color, and it should
+            run. But it cannot see the composed result: the image whose exported colors
+            clash with the surface, the gradient that loses its meaning, the chart that
+            renders. Pixel capture sees the page the user sees — that is the point of a
+            visual gate.
+          </p>
+        </details>
+
+        <h2>Contrast as an automated check</h2>
+        <p>
+          Screenshot diffs catch what changed. Contrast checks catch what was always wrong.
+          Both belong in the suite:
+        </p>
+        <ol>
+          <li><strong>Walk the DOM per theme</strong> and compute contrast for text nodes and interactive elements from their resolved computed styles — foreground, background, and effective size.</li>
+          <li><strong>Assert the WCAG threshold</strong> (4.5:1 for body text, 3:1 for large text and UI components) per element, and fail with a selector, not a screenshot: the fix must be locatable.</li>
+          <li><strong>Let the Vision LLM read what arithmetic misses.</strong> A zero-key heuristic pass plus a Vision LLM review — the screencheck pipeline in <a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a> — catches the composed mistakes: the dark-on-dark hero, the icon that vanishes against its card. LLM review is a classifier here, with the pixel and contrast checks as ground truth.</li>
+        </ol>
+
+        <h2>Keeping themed baselines stable</h2>
+        <p>
+          Themed suites inherit every flake risk in <a href="./flaky-screenshots.html">Flaky screenshots</a> plus two of their own:
+        </p>
+        <ul>
+          <li><strong>The theme-transition animation:</strong> a capture mid-crossfade produces a diff that looks like a regression. Neutralize transitions in the capture, then capture the end state.</li>
+          <li><strong>The theme source of truth:</strong> if the app decides the theme from time of day, geolocation, or a server flag, the capture is not deterministic. For the suite, pin the theme — a query parameter or a <code>data-theme</code> attribute that overrides everything.</li>
+        </ul>
+        <pre><code>:root[data-theme-override="dark"] {
+  color-scheme: dark;
+}
+:root[data-theme-override="light"] {
+  color-scheme: light;
+}</code></pre>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>The token bypass:</strong> one component ships a hard-coded light color. The composed capture catches it in the same PR; a token-only audit would too, but the capture proves the fix.</li>
+          <li><strong>One-theme CI:</strong> the dark baselines exist but are only re-recorded, never compared, because a flaky dark suite was muted. Fix the flakiness; the method does not change per theme.</li>
+          <li><strong>Export-for-light assets:</strong> a logo supplied once, in one color. Treat brand assets as theme-aware deliverables and give each theme its own variant in the asset pipeline.</li>
+          <li><strong>Contrast debt disguised as style:</strong> muted text at 3.8:1 everywhere. Set the automated threshold and burn the debt down deliberately, one section per release.</li>
+          <li><strong>Embedded widgets that do not theme:</strong> a third-party checkout or chat widget renders in its own theme. Scope the suite to first-party surfaces and file the rest with the vendor.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build web applications on our zero-dependency design system, where theming is
+          token overrides, and we run the visual QA pipeline — capture per viewport and per
+          theme, contrast checks, and Vision LLM review — that keeps both themes shippable.
+          We are based in India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Dark mode shipping soon?</strong> We set up the themed capture suite and the contrast gate that go with it. See <a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a> or <a href="mailto:logismikolabs@gmail.com?subject=Visual%20QA%20enquiry">discuss a visual QA project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./web-design-system-zero-dependencies.html">180 components, zero dependencies</a></li>
+        <li><a href="./flaky-screenshots.html">Flaky screenshots: fonts, animations, and viewport drift</a></li>
+        <li><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Testing dark mode and theming visually",
+          "item": "https://logismikolabs.com/writing/visual-testing-dark-mode.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

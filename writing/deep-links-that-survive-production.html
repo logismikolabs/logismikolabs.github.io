@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deep links that survive production</title>
+  <meta name="description" content="Android App Links and iOS Universal Links verification, the silent fallback failures, and the test matrix that keeps links working through releases." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/deep-links-that-survive-production.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Deep links that survive production: App Links, Universal Links, and fallbacks" />
+  <meta property="og:description" content="Android App Links and iOS Universal Links verification, the silent fallback failures, and the test matrix that keeps links working through releases." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/deep-links-that-survive-production.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="deep links" />
+  <meta property="article:tag" content="universal links" />
+  <meta property="article:tag" content="app links" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deep links that survive production: App Links, Universal Links, and fallbacks" />
+  <meta name="twitter:description" content="Android App Links and iOS Universal Links verification, the silent fallback failures, and the test matrix that keeps links working through releases." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Deep links that survive production: App Links, Universal Links, and the fallback matrix",
+    "description": "Android App Links and iOS Universal Links verification, the silent fallback failures, and the test matrix that keeps links working through releases.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/deep-links-that-survive-production.html"
+    },
+    "url": "https://logismikolabs.com/writing/deep-links-that-survive-production.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "deep links, universal links, app links",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Deep links that survive production: App Links, Universal Links, and the fallback matrix</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          A deep link has two ways to fail: loudly, with an error, or silently, by opening
+          the web page instead of the app. The silent one is the expensive one — every
+          campaign, referral, and notification that routes through it loses the conversion
+          with no stack trace anywhere. Verification is a handshake between your app and your
+          web server, and it breaks from either side.
+        </p>
+
+        <h2>Two mechanisms, one idea</h2>
+        <p>
+          Both platforms solve the same problem — a plain <code>https://</code> link that
+          opens the app instead of the browser, only if the app can prove it owns the domain:
+        </p>
+        <ul>
+          <li><strong>Android App Links:</strong> the app declares intent filters with <code>autoVerify</code>; the OS fetches <code>https://your.domain/.well-known/assetlinks.json</code> and checks that the signing certificate fingerprints match the installed app. One file can assert multiple apps and multiple domains.</li>
+          <li><strong>iOS Universal Links:</strong> the app's entitlement lists the domains; Applebot fetches <code>https://your.domain/.well-known/apple-app-site-association</code> (no extension), validates it, and caches the result on Apple's CDN. The app records what it handles with an associated-domains entitlement and (since iOS 14) an <code>applinks</code> service entry.</li>
+        </ul>
+        <p>
+          The web server is in the link's critical path. That is the part teams forget:
+          deep linking is a web-deployment dependency, not a mobile setting.
+        </p>
+
+        <h2>Where verification silently breaks</h2>
+        <p>
+          Every one of these produces the same symptom — the link opens the web page — and
+          none of them produces an error in your app's logs:
+        </p>
+        <ul>
+          <li><strong>SHA mismatch:</strong> the assetlinks fingerprint belongs to the debug keystore, or the app was re-signed for a different channel. Each store build must be checked against the file that is actually deployed.</li>
+          <li><strong>Redirects:</strong> the OS fetchers follow redirects inconsistently. The well-known path must serve 200 directly, over HTTPS, from every domain the entitlements and filters declare — including <code>www.</code> variants and subdomains.</li>
+          <li><strong>Wrong content type or trailing content:</strong> the AASA must be served as <code>application/json</code>; an HTML error page from a misrouted fallback counts as a failed verification.</li>
+          <li><strong>CDN caching gone wrong:</strong> Apple caches the AASA aggressively. A fix deployed at noon can still be the old broken file at 6 pm — on the CDN that matters, not your origin.</li>
+          <li><strong>App updated under the user:</strong> iOS re-verifies on some installs and updates; a domain added in a release without the matching server change breaks the links that worked before.</li>
+          <li><strong>Path mistakes:</strong> case sensitivity, query parameters, and trailing slashes. The JSON path filters are pattern matching, and the patterns you assume are rarely the ones you shipped.</li>
+        </ul>
+
+        <h2>The test matrix that catches it</h2>
+        <p>
+          Deep-link testing is combinatorial, so write the matrix down and run it against
+          every release candidate, not just once at setup:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dimension</th><th>Variants to cover</th></tr></thead>
+            <tbody>
+              <tr><td>Domain</td><td>each linked domain and subdomain, www and apex, http forced to https</td></tr>
+              <tr><td>Link source</td><td>browser, another app, a notification, a QR code</td></tr>
+              <tr><td>App state</td><td>not installed (web fallback works), installed cold, installed warm, app in background on the target screen</td></tr>
+              <tr><td>Route</td><td>deep, medium, and shallow paths; unknown path; link to content the user cannot access</td></tr>
+              <tr><td>Auth state</td><td>logged out (does the app log in first, then navigate?), logged in</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Two routes deserve their own tests because they are always forgotten: the link to
+          content that no longer exists (it must land on a sensible screen, not a blank
+          detail page), and the link opened on a device where verification has failed (it
+          must still be a usable web page — the web fallback is a product, not an accident).
+        </p>
+
+        <h2>Deferred deep links: the install gap</h2>
+        <p>
+          A link clicked before the app is installed cannot be handled by the app — the OS
+          opens the store, and by the time the app first launches the click context is gone.
+          Deferred deep linking recovers it with a clipboard hint, an install referrer
+          (Android's Play Install Referrer, or Apple's newer equivalents), or a match
+          service. Each mechanism is fragile and privacy-sensitive:
+        </p>
+        <ul>
+          <li>Prefer platform-provided attribution (Play Install Referrer) over fingerprint matching; clipboard-based approaches need explicit user consent on modern iOS.</li>
+          <li>Store only what the routing needs — campaign id and content path, not identity.</li>
+          <li>Time-box the match: a link from a week ago should not redirect a new user to last week's checkout.</li>
+        </ul>
+
+        <h2>Keep verification in CI, not in memory</h2>
+        <p>
+          The handshake fails from the web side too, so check it from the web side — a small
+          script in CI or a scheduled job beats remembering the rules:
+        </p>
+        <pre><code>// Release gate: the app to be shipped must match the deployed file.
+const released = await fetch('https://your.domain/.well-known/assetlinks.json')
+  .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
+const fingerprints = sha256OfKeystore(signingConfig.release);   // what you will ship
+const claims = extractAndroidPackageFingerprints(released);       // what the server says
+if (!matches(claims, fingerprints)) process.exit(1);</code></pre>
+        <ul>
+          <li>Run the same check for the AASA against the app's team id and bundle id, and hit it through the CDN, not just the origin.</li>
+          <li>Assert on content type and status code, not just JSON parse.</li>
+          <li>Include every domain in the intent filters and entitlements — the ones no one remembers are the ones that break.</li>
+        </ul>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>Verified in dev, broken in prod:</strong> different keystores and bundle ids per environment. The gate above, run on release artifacts, is the fix.</li>
+          <li><strong>Domain migration:</strong> moving domains without moving both files. Deep-link domains are load-bearing infrastructure; treat moves like certificate renewals.</li>
+          <li><strong>Cache lag treated as a bug:</strong> Apple's CDN caching is correct behavior. Test with a fresh link path if you must verify a change today.</li>
+          <li><strong>Custom scheme as the primary channel:</strong> schemes are fine as a secondary channel for your own emails and notifications, but they are hijackable by other apps and unverified. Never build the growth funnel on them.</li>
+          <li><strong>Broken web fallback:</strong> the app fails verification, and the link lands on a page that 404s. The web fallback must render the same content the app would have shown.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build cross-platform apps in Flutter, Expo/React Native, and Capacitor, and the
+          plumbing around them: deep-link routing, App Links and Universal Links
+          verification with release gates in CI, and the store-readiness work that keeps
+          submissions clean. We are based in India (IST) and work remotely with teams
+          worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Links opening the web page instead of the app?</strong> We diagnose verification failures and set up the release gates that keep them fixed. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20engineering%20enquiry">Discuss a mobile project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./app-store-rejection-reasons.html">Store rejection reasons and the fix for each</a></li>
+        <li><a href="./ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></li>
+        <li><a href="./technical-spec.html">What belongs in a technical spec</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Deep links that survive production",
+          "item": "https://logismikolabs.com/writing/deep-links-that-survive-production.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

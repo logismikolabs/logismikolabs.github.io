@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flaky screenshots: fonts, animations, and viewport drift</title>
+  <meta name="description" content="The causes of false diffs after thresholds are tuned: web fonts, animations, caret, viewport drift, and the stabilization order that fixes them." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/flaky-screenshots.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Flaky screenshots: fonts, animations, and viewport drift" />
+  <meta property="og:description" content="The causes of false diffs after thresholds are tuned: web fonts, animations, caret, viewport drift, and the stabilization order that fixes them." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/flaky-screenshots.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Visual QA" />
+  <meta property="article:tag" content="flakiness" />
+  <meta property="article:tag" content="fonts" />
+  <meta property="article:tag" content="playwright" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Flaky screenshots: fonts, animations, and viewport drift" />
+  <meta name="twitter:description" content="The causes of false diffs after thresholds are tuned: web fonts, animations, caret, viewport drift, and the stabilization order that fixes them." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Flaky screenshots: fonts, animations, and viewport drift",
+    "description": "The causes of false diffs after thresholds are tuned: web fonts, animations, caret, viewport drift, and the stabilization order that fixes them.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/flaky-screenshots.html"
+    },
+    "url": "https://logismikolabs.com/writing/flaky-screenshots.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Visual QA",
+    "keywords": "flakiness, fonts, playwright",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Visual QA</p>
+        <h1>Flaky screenshots: fonts, animations, and viewport drift</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          The suite passed on Friday and failed on Monday, and nothing changed. That is the
+          signature of a suite that has not been stabilized — thresholds were tuned, masks
+          were added, but the page itself still renders differently between runs. The fix is
+          never a bigger threshold. The fix is finding what moves.
+        </p>
+
+        <h2>What actually moves</h2>
+        <p>
+          After reviewing dozens of flaky screenshot suites, the causes fall into a short
+          list, roughly in order of how often they bite:
+        </p>
+        <ol>
+          <li><strong>Web fonts arriving late.</strong> The classic two-diff font: the capture fires before the web font loads, so the baseline holds fallback text and today's run holds the real face — or the reverse. Same page, same code, pixels differ.</li>
+          <li><strong>Animations and transitions.</strong> An entry animation frozen at a different frame, a skeleton shimmer, a hover state left mid-transition. Any capture that races a transition is a coin flip.</li>
+          <li><strong>Live content.</strong> Dates, clocks, avatars, counters, A/B variants, consent banners, cookie walls, and anything randomized per load.</li>
+          <li><strong>Focus and caret.</strong> A text input with focus renders a blinking caret; depending on the phase of the blink, the caret is in the shot or not.</li>
+          <li><strong>Viewport drift.</strong> A scrollbar appearing on one run and not the next (content crossed a threshold), a device pixel ratio mismatch between the machine that recorded the baseline and the one that compares, or a font-scaling accessibility setting leaking in from the OS.</li>
+          <li><strong>Images and iframes loading lazily.</strong> A lazy image that was above the fold in the baseline run and never loaded in this one.</li>
+          <li><strong>Cache and service workers.</strong> A cold run and a warm run of the same URL are two different pages.</li>
+        </ol>
+        <details class="aside">
+          <summary>The scrollbar trap</summary>
+          <p>
+            A page whose content height sits exactly near the viewport boundary will show a
+            scrollbar in some runs and not others, shifting every element by its width and
+            producing a wall of diffs from a one-pixel layout difference. Hide scrollbars in
+            the capture (or force them always-on) before you spend an afternoon blaming CSS.
+          </p>
+        </details>
+
+        <h2>The stabilization order</h2>
+        <p>
+          The order matters, because each step removes a class of noise and lets the next
+          step see what remains. Doing them out of order is how suites end up blind:
+        </p>
+        <ol>
+          <li><strong>Wait for what the page waits for.</strong> Fonts, images, and network idle — explicitly, not with a fixed sleep.</li>
+          <li><strong>Neutralize motion.</strong> Disable animations and transitions for the capture, globally, before any masking is discussed.</li>
+          <li><strong>Neutralize time and chance.</strong> Fix the clock, freeze randomness, seed the data, and log in with a dedicated capture account.</li>
+          <li><strong>Mask the irreducible.</strong> What still moves and must still exist (ad slots, live charts) gets masked, not thresholded.</li>
+          <li><strong>Threshold last, and only as a safety margin.</strong> A small anti-aliasing tolerance on top of a stable page — not a substitute for stability. The full method is in <a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a>.</li>
+        </ol>
+        <pre><code>// The two lines that fix most flaky suites
+await page.emulateMedia({ reducedMotion: 'reduce' });
+await page.addStyleTag({ content: `
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    caret-color: transparent !important;
+  }
+` });
+await page.evaluate(() => document.fonts.ready);
+await page.waitForLoadState('networkidle');</code></pre>
+
+        <h2>Fonts deserve their own step</h2>
+        <p>
+          Fonts fail in ways a <code>fonts.ready</code> await does not cover. Self-host the
+          faces the capture needs so the suite does not depend on a third-party CDN; assert
+          that the font actually applied (a computed-style check on a canary element beats
+          hope); and if the product loads fonts conditionally, load them unconditionally in
+          the capture environment. A suite that renders in a fallback face produces beautiful,
+          stable, useless baselines.
+        </p>
+
+        <h2>Pin the environment, not just the page</h2>
+        <ul>
+          <li>Pin the browser version and the device pixel ratio; record baselines in the same container image CI uses. A baseline from a developer's laptop is a liability.</li>
+          <li>Set the viewport and disable the OS-level font scaling the runner might inherit.</li>
+          <li>Control the data: a seeded, deterministic test dataset — the same reason a seed belongs in a bug report in <a href="./deterministic-market-data.html">Same seed, same candles</a>.</li>
+          <li>Re-record baselines only through the same scripted path, and diff the new baseline against the old one before accepting it: a baseline change is a release, not a chore.</li>
+        </ul>
+
+        <h2>Triage: reading the diff, not just the percentage</h2>
+        <p>
+          When a stable suite fails, the diff image answers faster than any log. Read it by
+          region: a band at the top means a nav or a banner; scattered speckle means font
+          hinting or subpixel differences; a shifted column means layout, not styling. A
+          tiled heatmap — like the vertical tiling in <a href="./zero-dependency-png-diffing.html">Zero-dependency PNG diffing and tiling</a> — makes a 3000-pixel page readable in one screen.
+        </p>
+        <ul>
+          <li><strong>Reproducible on rerun:</strong> real regression. Fix the page or accept the baseline deliberately.</li>
+          <li><strong>Intermittent, same region every time:</strong> a mover that stabilization missed. Mask or freeze it.</li>
+          <li><strong>Intermittent, different regions:</strong> environment drift — browser version, fonts, DPR. Check the runner first, the page second.</li>
+        </ul>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>The sleeping suite:</strong> so noisy that failures are ignored, so the one real regression also gets ignored. Silence the noise; never train the team to dismiss red.</li>
+          <li><strong>The over-masked suite:</strong> masks accrete until the test asserts almost nothing. Review masks like code — each one has a reason and an owner.</li>
+          <li><strong>The threshold that ate the suite:</strong> every flake fixed by raising the threshold until a real layout break passes. If a diff needs a big threshold, the page is the bug.</li>
+          <li><strong>Baselines as a mood:</strong> re-recorded ad hoc, so the suite compares today against a mix of weeks. Re-record through CI, with a reviewed commit.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We run visual QA as a CI gate, not a chore: screencap for capture across
+          viewports, screencheck for heuristics, pixel diffs, and Vision LLM review, and the
+          stabilization work that keeps a suite trustworthy. We are based in India (IST) and
+          work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>A visual suite that cries wolf?</strong> We stabilize it end to end — capture, masks, thresholds, and triage. See <a href="./visual-qa-with-screencheck.html">Catching layout bugs before launch with screencheck</a> or <a href="mailto:logismikolabs@gmail.com?subject=Visual%20QA%20enquiry">discuss a visual QA project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./pixel-diff-thresholds.html">Tuning pixel diff thresholds so CI stays green</a></li>
+        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
+        <li><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flaky screenshots",
+          "item": "https://logismikolabs.com/writing/flaky-screenshots.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

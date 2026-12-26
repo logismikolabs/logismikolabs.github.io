@@ -102,6 +102,16 @@
               <path d="M154 110h30M154 130h22" stroke="currentColor" stroke-width="1.4" opacity=".5"/>
               <path d="M232 28v124" stroke="currentColor" stroke-width="1" opacity=".2"/>
             </symbol>
+            <symbol id="glyph-web" viewBox="0 0 320 180">
+              <rect x="96" y="34" width="128" height="112" rx="10" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M96 56h128" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+              <circle cx="110" cy="45" r="2.5" fill="currentColor"/><circle cx="120" cy="45" r="2.5" fill="currentColor" opacity=".5"/>
+              <rect x="112" y="72" width="42" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <rect x="162" y="72" width="42" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+              <rect x="112" y="106" width="42" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".6"/>
+              <rect x="162" y="106" width="42" height="26" rx="5" fill="none" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M133 85h6M183 85h6M133 119h6" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linecap="round"/>
+            </symbol>
             <symbol id="glyph-data" viewBox="0 0 320 180">
               <g stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
                 <path d="M106 56v84M132 42v96M158 66v72M184 36v104M210 60v84M236 46v98"/>
@@ -123,12 +133,13 @@
           <p class="post-context">Logismiko Labs · Writing</p>
           <h1>Engineering notes <em>&amp; benchmarks</em></h1>
           <p class="lede">How we keep mobile apps lightweight, test web layouts across devices, and verify software behavior. Where a post cites a number, it comes from our own studio tools and links to the method behind it.</p>
-          <p class="archive-meta"><span>17 notes</span><span>Last updated <time datetime="2026-12-22">December 22, 2026</time></span></p>
+          <p class="archive-meta"><span>28 notes</span><span>Last updated <time datetime="2026-12-23">December 23, 2026</time></span></p>
           <nav class="archive-index" aria-label="Topics on this page">
-            <a href="#mobile" class="idx-mobile"><span class="tick"></span>Mobile<span class="count">5</span></a>
-            <a href="#visual-qa" class="idx-visual"><span class="tick"></span>Visual QA<span class="count">5</span></a>
-            <a href="#ai" class="idx-ai"><span class="tick"></span>AI<span class="count">3</span></a>
-            <a href="#consulting" class="idx-consulting"><span class="tick"></span>Consulting<span class="count">3</span></a>
+            <a href="#mobile" class="idx-mobile"><span class="tick"></span>Mobile<span class="count">9</span></a>
+            <a href="#visual-qa" class="idx-visual"><span class="tick"></span>Visual QA<span class="count">7</span></a>
+            <a href="#ai" class="idx-ai"><span class="tick"></span>AI<span class="count">5</span></a>
+            <a href="#consulting" class="idx-consulting"><span class="tick"></span>Consulting<span class="count">5</span></a>
+            <a href="#web" class="idx-web"><span class="tick"></span>Web<span class="count">1</span></a>
             <a href="#data" class="idx-data"><span class="tick"></span>Data<span class="count">1</span></a>
           </nav>
         </header>
@@ -136,7 +147,7 @@
         <section class="post-group group-mobile" id="mobile" aria-labelledby="mobile-title">
           <div class="group-head">
             <h2 id="mobile-title">Mobile engineering</h2>
-            <span class="group-count">5 notes</span>
+            <span class="group-count">9 notes</span>
           </div>
           <div class="post-grid">
             <article class="post-card">
@@ -174,13 +185,41 @@
               <p class="post-summary">Universal mobile budgets, piloted versus draft stack tracks, and the calculator that turns them into quality gates.</p>
               <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
             </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">ota updates</span></div>
+              <h3><a href="./ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></h3>
+              <p class="post-summary">What ships over the air per stack, what store rules allow, and the rollout and revert process the update channel needs.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">deep links</span></div>
+              <h3><a href="./deep-links-that-survive-production.html">Deep links that survive production</a></h3>
+              <p class="post-summary">App Links and Universal Links verification, the silent fallback failures, and the test matrix that keeps links working.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">battery</span></div>
+              <h3><a href="./battery-and-data-budgets.html">Battery and data budgets: the mobile costs after cold start</a></h3>
+              <p class="post-summary">Wake time, background work, and data per session: budgets for what users feel in week two, and how to measure each.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-mobile"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">mobile</span><span class="post-tag">launch</span></div>
+              <h3><a href="./what-a-store-re-review-costs.html">What a store re-review costs your launch</a></h3>
+              <p class="post-summary">Review timelines, the re-review loop, and how one rejected submission compounds into weeks on the critical path.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
           </div>
         </section>
 
         <section class="post-group group-visual" id="visual-qa" aria-labelledby="visual-title">
           <div class="group-head">
             <h2 id="visual-title">Visual QA</h2>
-            <span class="group-count">5 notes</span>
+            <span class="group-count">7 notes</span>
           </div>
           <div class="post-grid">
             <article class="post-card">
@@ -218,13 +257,27 @@
               <p class="post-summary">Full-app capture benchmarked: discovery, sequential versus concurrent capture, and multi-viewport runs on a live site.</p>
               <p class="post-card-date"><time datetime="2026-12-15">Dec 15, 2026</time></p>
             </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">flakiness</span></div>
+              <h3><a href="./flaky-screenshots.html">Flaky screenshots: fonts, animations, and viewport drift</a></h3>
+              <p class="post-summary">What moves between runs after thresholds are tuned, and the stabilization order that fixes it without blinding the suite.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-visual"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">visual qa</span><span class="post-tag">dark mode</span></div>
+              <h3><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></h3>
+              <p class="post-summary">Two baselines per page, contrast as an automated check, and the themed-suite traps: crossfades and theme sources of truth.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
           </div>
         </section>
 
         <section class="post-group group-ai" id="ai" aria-labelledby="ai-title">
           <div class="group-head">
             <h2 id="ai-title">AI engineering</h2>
-            <span class="group-count">3 notes</span>
+            <span class="group-count">5 notes</span>
           </div>
           <div class="post-grid">
             <article class="post-card">
@@ -248,13 +301,27 @@
               <p class="post-summary">Typed tools, least privilege, idempotent retries, approval gates, and the observability that makes an agent debuggable.</p>
               <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
             </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">llm cost</span></div>
+              <h3><a href="./guarding-llm-cost.html">Guarding the cost of an LLM feature over time</a></h3>
+              <p class="post-summary">Caching, context trimming, model routing, and the dashboards and hard limits that keep an AI feature inside its budget.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-ai"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">ai</span><span class="post-tag">prompts</span></div>
+              <h3><a href="./prompt-pipeline.html">From prototype to prompt pipeline</a></h3>
+              <p class="post-summary">Versioned templates, golden-set regressions in CI, staged rollouts, and the review loop a production prompt needs.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
           </div>
         </section>
 
         <section class="post-group group-consulting" id="consulting" aria-labelledby="consulting-title">
           <div class="group-head">
             <h2 id="consulting-title">Product &amp; consulting</h2>
-            <span class="group-count">3 notes</span>
+            <span class="group-count">5 notes</span>
           </div>
           <div class="post-grid">
             <article class="post-card">
@@ -277,6 +344,36 @@
               <h3><a href="./technical-spec.html">What belongs in a technical spec</a></h3>
               <p class="post-summary">The sections that make a spec buildable: scope and non-goals, flows, data, API, failure states, testing, and rollout.</p>
               <p class="post-card-date"><time datetime="2026-12-22">Dec 22, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">launch</span></div>
+              <h3><a href="./post-launch-checklist.html">A launch checklist for the month after an MVP ships</a></h3>
+              <p class="post-summary">Week one is visibility, week two is listening, and the month closes with a data-backed decision on what gets built next.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-consulting"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">consulting</span><span class="post-tag">estimating</span></div>
+              <h3><a href="./reading-a-studio-estimate.html">How to read a studio's estimate</a></h3>
+              <p class="post-summary">Fixed bid or hourly, what the breakdown reveals, the assumptions that matter, and the questions that turn a quote into a plan.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
+            </article>
+          </div>
+        </section>
+
+        <section class="post-group group-web" id="web" aria-labelledby="web-title">
+          <div class="group-head">
+            <h2 id="web-title">Web engineering</h2>
+            <span class="group-count">1 note</span>
+          </div>
+          <div class="post-grid">
+            <article class="post-card">
+              <div class="card-plate" aria-hidden="true"><svg viewBox="0 0 320 180" focusable="false"><use href="#glyph-web"/></svg></div>
+              <div class="post-tags"><span class="post-tag group">web</span><span class="post-tag">design system</span></div>
+              <h3><a href="./web-design-system-zero-dependencies.html">180 components, zero dependencies: a framework-free design system</a></h3>
+              <p class="post-summary">Framework-free Custom Elements on brand tokens, the size budget per component, and why zero dependencies held up.</p>
+              <p class="post-card-date"><time datetime="2026-12-23">Dec 23, 2026</time></p>
             </article>
           </div>
         </section>
@@ -323,17 +420,28 @@
         {"@type":"BlogPosting","headline":"AI agent architecture: tools, guardrails, and the human in the loop","url":"https://logismikolabs.com/writing/ai-agent-architecture.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Designing a production AI agent: typed tools, permission boundaries, idempotent retries, guardrails, approval gates, and observability.","articleSection":"AI engineering","keywords":"ai agents, guardrails, tool use"},
         {"@type":"BlogPosting","headline":"Google Play and App Store rejection reasons, and the fix for each","url":"https://logismikolabs.com/writing/app-store-rejection-reasons.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"The Google Play and App Store rejection categories that catch most submissions, from crashes and privacy to payments, with a fix for each.","articleSection":"Mobile engineering","keywords":"app store review, google play, ios"},
         {"@type":"BlogPosting","headline":"An architecture review checklist for a growing codebase","url":"https://logismikolabs.com/writing/architecture-review-checklist.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"A practical architecture review checklist: boundaries, data ownership, failure modes, observability, security, testing, delivery, and cost.","articleSection":"Consulting","keywords":"architecture review, technical due diligence, scalability"},
+        {"@type":"BlogPosting","headline":"Battery and data budgets: the mobile costs after cold start","url":"https://logismikolabs.com/writing/battery-and-data-budgets.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Wake time, background work, and data per session: budgets for the mobile costs users feel after cold start, and how to measure each one.","articleSection":"Mobile engineering","keywords":"battery, network, mobile budgets"},
         {"@type":"BlogPosting","headline":"Cold start budgets: what 2.5 s looks like on a budget phone","url":"https://logismikolabs.com/writing/cold-start-budgets.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"How to measure cold start against a 2.5 s budget on a budget phone: what counts, how to measure per stack, and where startup time goes.","articleSection":"Mobile engineering","keywords":"cold start, app performance, mobile budgets"},
+        {"@type":"BlogPosting","headline":"Deep links that survive production: App Links, Universal Links, and the fallback matrix","url":"https://logismikolabs.com/writing/deep-links-that-survive-production.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Android App Links and iOS Universal Links verification, the silent fallback failures, and the test matrix that keeps links working through releases.","articleSection":"Mobile engineering","keywords":"deep links, universal links, app links"},
         {"@type":"BlogPosting","headline":"Same seed, same candles","url":"https://logismikolabs.com/writing/deterministic-market-data.html","datePublished":"2026-12-15","dateModified":"2026-12-18","description":"Deterministic synthetic market data with TapeMachine: 525,600 one-minute bars in 285 ms, hash-verified seed reproducibility.","articleSection":"Data engineering","keywords":"deterministic, market data, TapeMachine"},
         {"@type":"BlogPosting","headline":"How to evaluate an AI feature before shipping it","url":"https://logismikolabs.com/writing/evaluating-ai-features.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Build a golden set, write a rubric, run regression prompts in CI, and gate on the failures that matter before an AI feature ships.","articleSection":"AI engineering","keywords":"llm evaluation, ai testing, golden set"},
+        {"@type":"BlogPosting","headline":"Flaky screenshots: fonts, animations, and viewport drift","url":"https://logismikolabs.com/writing/flaky-screenshots.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"The causes of false diffs after thresholds are tuned: web fonts, animations, caret, viewport drift, and the stabilization order that fixes them.","articleSection":"Visual QA","keywords":"flakiness, fonts, playwright"},
         {"@type":"BlogPosting","headline":"Flutter vs Expo vs Capacitor: how we choose a cross-platform stack","url":"https://logismikolabs.com/writing/flutter-vs-expo-vs-capacitor.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Flutter, Expo/React Native, or Capacitor: compare store delivery size, cold start, native access, team skills, and store rules.","articleSection":"Mobile engineering","keywords":"cross-platform, flutter, react native, capacitor"},
+        {"@type":"BlogPosting","headline":"Guarding the cost of an LLM feature over time","url":"https://logismikolabs.com/writing/guarding-llm-cost.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Token spend per session, caching, model routing, and the dashboards and alarms that keep an AI feature inside its per-answer budget as usage grows.","articleSection":"AI engineering","keywords":"llm cost, budgets, observability"},
         {"@type":"BlogPosting","headline":"Budgets a store delivery size can actually meet","url":"https://logismikolabs.com/writing/mobile-budgets.html","datePublished":"2026-12-15","dateModified":"2026-12-18","description":"Universal mobile budgets: under 15 MB simple and 25 MB medium delivery size, 2.5 s cold start, piloted vs draft stack tracks.","articleSection":"Mobile engineering","keywords":"mobile budgets, app size, store delivery"},
+        {"@type":"BlogPosting","headline":"Over-the-air updates that fit a size budget","url":"https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"What ships over the air in Flutter, Expo, and Capacitor, what store rules allow, and how to keep an OTA update inside the store delivery budget.","articleSection":"Mobile engineering","keywords":"ota updates, app size, store review"},
         {"@type":"BlogPosting","headline":"Tuning pixel diff thresholds so CI stays green","url":"https://logismikolabs.com/writing/pixel-diff-thresholds.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Why screenshot diffs cry wolf, how perceptual hashing differs from pixel diffs, and how to stabilize, mask, and threshold a visual test suite.","articleSection":"Visual QA","keywords":"pixel diff, visual regression, dhash"},
         {"@type":"BlogPosting","headline":"Visual regression testing with Playwright and GitHub Actions","url":"https://logismikolabs.com/writing/playwright-visual-regression.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"A full Playwright visual regression setup: config, screenshot tests, baseline strategy, and a GitHub Actions workflow that uploads diffs when a test fails.","articleSection":"Visual QA","keywords":"playwright, visual regression, github actions"},
+        {"@type":"BlogPosting","headline":"A launch checklist for the month after an MVP ships","url":"https://logismikolabs.com/writing/post-launch-checklist.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"The first month after launch: observability, error tracking, store readiness, review responses, and the handover questions to settle before week one ends.","articleSection":"Consulting","keywords":"launch, mvp, handover"},
+        {"@type":"BlogPosting","headline":"From prototype to prompt pipeline","url":"https://logismikolabs.com/writing/prompt-pipeline.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"What changes when prompts stop being strings in code: versioning, typed templates, regression suites in CI, rollouts, and the review loop a prompt needs in production.","articleSection":"AI engineering","keywords":"prompts, ci, llm evaluation"},
         {"@type":"BlogPosting","headline":"RAG in production: chunking, retrieval, and cost per answer","url":"https://logismikolabs.com/writing/rag-in-production.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"RAG in production: structure-aware chunking, hybrid retrieval and reranking, grounded answers with citations, evaluation, and cost per answer.","articleSection":"AI engineering","keywords":"rag, retrieval, llm cost"},
+        {"@type":"BlogPosting","headline":"How to read a studio's estimate","url":"https://logismikolabs.com/writing/reading-a-studio-estimate.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Fixed bid or hourly, what an estimate's breakdown reveals, the assumptions that matter, and the questions that turn a quote into a plan.","articleSection":"Consulting","keywords":"estimating, contracts, hiring"},
         {"@type":"BlogPosting","headline":"How to scope an MVP before hiring a development studio","url":"https://logismikolabs.com/writing/scope-an-mvp.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"A founder's guide to MVP scope: define the core loop, cut everything else, write the scope down, and ask a studio the questions that reveal how it works.","articleSection":"Consulting","keywords":"mvp, product scope, startups"},
         {"@type":"BlogPosting","headline":"What belongs in a technical spec","url":"https://logismikolabs.com/writing/technical-spec.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"The sections that make a technical spec useful: problem, scope and non-goals, flows, data, API, failure states, testing, rollout, and open questions.","articleSection":"Consulting","keywords":"technical spec, software design, documentation"},
         {"@type":"BlogPosting","headline":"Catching layout bugs before launch with screencheck","url":"https://logismikolabs.com/writing/visual-qa-with-screencheck.html","datePublished":"2026-12-18","dateModified":"2026-12-18","description":"screencheck v0.1.0: Playwright screenshot capture, zero-key heuristics, baseline pixel diffs, pluggable Vision LLMs as one visual QA CI gate.","articleSection":"Visual QA","keywords":"screencheck, visual QA, screenshot testing"},
+        {"@type":"BlogPosting","headline":"Testing dark mode and theming visually","url":"https://logismikolabs.com/writing/visual-testing-dark-mode.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Capturing both themes in one suite, catching contrast and token failures automatically, and keeping themed baselines stable.","articleSection":"Visual QA","keywords":"dark mode, theming, visual qa"},
+        {"@type":"BlogPosting","headline":"180 components, zero dependencies: a framework-free design system","url":"https://logismikolabs.com/writing/web-design-system-zero-dependencies.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Building the Logismiko Labs web design system: framework-free Custom Elements on brand tokens, why zero dependencies held up, and the budget each component carries.","articleSection":"Web engineering","keywords":"web design system, custom elements, zero dependencies"},
+        {"@type":"BlogPosting","headline":"What a store re-review costs your launch","url":"https://logismikolabs.com/writing/what-a-store-re-review-costs.html","datePublished":"2026-12-23","dateModified":"2026-12-23","description":"Review timelines, the re-review loop, and how one rejected submission compounds into weeks: planning a launch with store review in the critical path.","articleSection":"Mobile engineering","keywords":"store review, launch, release planning"},
         {"@type":"BlogPosting","headline":"Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA","url":"https://logismikolabs.com/writing/why-is-my-app-40mb.html","datePublished":"2026-12-22","dateModified":"2026-12-22","description":"Where download size comes from in Android AABs and iOS IPAs, the four sizes teams confuse, and what to cut first against a 15 or 25 MB budget.","articleSection":"Mobile engineering","keywords":"app size, android app bundle, ios ipa"},
         {"@type":"BlogPosting","headline":"Zero-dependency PNG diffing and tiling in Node.js","url":"https://logismikolabs.com/writing/zero-dependency-png-diffing.html","datePublished":"2026-12-18","dateModified":"2026-12-18","description":"How pngtool v0.1.0 implements 8-bit PNG decode/encode, perceptual dHash, pixel diffing, and vertical tiling using only Node.js built-ins.","articleSection":"Node.js tooling","keywords":"pngtool, PNG diffing, Node.js"}
       ]

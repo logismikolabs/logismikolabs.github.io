@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Battery and data budgets: the mobile costs after cold start</title>
+  <meta name="description" content="Wake time, background work, and data per session: budgets for the mobile costs users feel after cold start, and how to measure each one." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/battery-and-data-budgets.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Battery and data budgets: the mobile costs after cold start" />
+  <meta property="og:description" content="Wake time, background work, and data per session: budgets for the mobile costs users feel after cold start, and how to measure each one." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/battery-and-data-budgets.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="battery" />
+  <meta property="article:tag" content="network" />
+  <meta property="article:tag" content="mobile budgets" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Battery and data budgets: the mobile costs after cold start" />
+  <meta name="twitter:description" content="Wake time, background work, and data per session: budgets for the mobile costs users feel after cold start, and how to measure each one." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Battery and data budgets: the mobile costs after cold start",
+    "description": "Wake time, background work, and data per session: budgets for the mobile costs users feel after cold start, and how to measure each one.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/battery-and-data-budgets.html"
+    },
+    "url": "https://logismikolabs.com/writing/battery-and-data-budgets.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "battery, network, mobile budgets",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>Battery and data budgets: the mobile costs after cold start</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Cold start gets the budget, and the app then spends the rest of the day unmanaged.
+          Heat, drain, and metered data are what users actually feel in week two — the review
+          that says "battery hog" is written long after the launch that everyone measured.
+          The fix is the same discipline as size and startup: name the spend, set a budget,
+          put it in CI.
+        </p>
+
+        <h2>What users feel, and what causes it</h2>
+        <p>
+          Battery complaints are rarely about the screen-on time the app earns. They are
+          about the work done when the app is not in front of the user:
+        </p>
+        <ul>
+          <li><strong>Wake locks and background execution:</strong> the CPU stays up because a timer, a sync job, or a websocket heartbeat never lets it sleep.</li>
+          <li><strong>Chatty networking:</strong> a radio wake per request. The radio cost per request is large; the payload cost is small. Ten small requests cost far more battery than one batched one.</li>
+          <li><strong>Polling instead of push:</strong> every poll is a radio wake plus a TLS handshake. Polling "just to check" is the most common self-inflicted battery drain in the apps we review.</li>
+          <li><strong>Location precision:</strong> continuous fine-grained GPS where coarse or last-known would do.</li>
+          <li><strong>Perceived data spend:</strong> images at full resolution over metered connections, full syncs where a delta would do, retries without backoff that multiply all of the above.</li>
+        </ul>
+
+        <h2>The budgets</h2>
+        <p>
+          In the same way the universal standards hold size and cold start, hold background
+          and network spend to written budgets. These are the ones we set with teams; the
+          exact numbers are agreed per product, but the shape is always the same:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric</th><th>Budget shape</th><th>Why</th></tr></thead>
+            <tbody>
+              <tr><td>Foreground network per typical session</td><td>an MB-scale ceiling, agreed per app class</td><td>metered plans and hotspot users</td></tr>
+              <tr><td>Background network per 24 h, idle app</td><td>near zero, exception-listed per feature</td><td>idle drain is what reviews mention</td></tr>
+              <tr><td>Partial wake lock time per 24 h</td><td>a small, counted allowance</td><td>CPU awake while the screen is off</td></tr>
+              <tr><td>Radio wake-ups per hour, idle</td><td>single digits at most</td><td>each wake costs more than its payload</td></tr>
+              <tr><td>Poll frequency for non-critical data</td><td>push or scheduled job, never a timer</td><td>polling is the default bug</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Budgets without measurement are vibes. Each row needs a number, a measurement
+          method, and a place in CI — the same three parts that make a size budget real.
+        </p>
+
+        <h2>Measuring honestly</h2>
+        <ul>
+          <li><strong>Battery and energy:</strong> Android's Battery Historian over a scripted usage run shows exactly who held the wake lock; Xcode's energy gauge and Instruments' Energy Log give the per-process impact on iOS. Measure on the budget reference device, not the flagship — the CPU and radio efficiency gap is the whole story.</li>
+          <li><strong>Network:</strong> instrument the client with a per-tag byte counter (screen, sync, images, analytics) and report it as a metric, split by metered versus unmetered. Aggregate server logs cannot tell you what a session on a budget phone did.</li>
+          <li><strong>Background:</strong> force the scenario — app in background for 24 hours on a bench device — and diff battery and bytes. Background behavior is invisible in normal testing because nobody keeps the app installed overnight on purpose.</li>
+          <li><strong>Cold interaction:</strong> watch the change after each release. A regression in background network shows up as a slow curve on the drain chart, not a crash.</li>
+        </ul>
+
+        <h2>Where the wins usually are</h2>
+        <ol>
+          <li><strong>Replace polling with push or scheduled work.</strong> One push instead of 240 polls a day is the largest single battery win most apps can make.</li>
+          <li><strong>Batch and defer.</strong> Queue non-urgent uploads and syncs; run them when the device is charging, on Wi-Fi, or during the next foreground session.</li>
+          <li><strong>Shrink the images.</strong> Modern formats, correct sizes, and a CDN that serves per-viewport variants usually cut media payload more than every other change combined. The size discipline in <a href="./why-is-my-app-40mb.html">Why is my app 40 MB?</a> applies to bytes-over-the-wire too.</li>
+          <li><strong>Sync deltas, not snapshots.</strong> A timestamp-cursor sync turns a 2 MB refresh into a few KB most of the time.</li>
+          <li><strong>Give the network stack a backoff policy once.</strong> Retries without exponential backoff turn every server hiccup into a battery incident.</li>
+        </ol>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>The midnight sync:</strong> a scheduled job that drifts into the night and wakes the device in a hundred pockets. Schedule with the OS's windowing (WorkManager, BGTaskScheduler), never your own timer.</li>
+          <li><strong>The heartbeat websocket:</strong> kept alive for a feature used twice a day. Connect on demand; the connection is not a service.</li>
+          <li><strong>Analytics above the product:</strong> the tracking SDK out-spends the product's own network budget. Give third-party SDKs the same byte budget and audit them annually.</li>
+          <li><strong>Retry storms:</strong> an outage plus aggressive retries is both a backend incident and a fleet-wide battery incident. Backoff with jitter, and a cap on attempts per day.</li>
+          <li><strong>Data saver ignored:</strong> users on metered connections get full media. Honor the OS data-saver mode; it is a direct signal of what the user will forgive.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We build cross-platform apps with the whole delivery measured — size, cold start,
+          battery, and network — through the doctor CLI and CI gates in our mobile
+          engineering standards. If a review says "battery hog", we can usually name the
+          wake-up source within a day. We are based in India (IST) and work remotely with
+          teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Measuring what the app spends?</strong> We set battery and data budgets that fit your product and wire them into CI. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20engineering%20enquiry">Discuss a mobile project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./cold-start-budgets.html">Cold start budgets</a></li>
+        <li><a href="./mobile-budgets.html">Budgets a store delivery size can actually meet</a></li>
+        <li><a href="./architecture-review-checklist.html">An architecture review checklist</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Battery and data budgets",
+          "item": "https://logismikolabs.com/writing/battery-and-data-budgets.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

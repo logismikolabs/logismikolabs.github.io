@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What a store re-review costs your launch</title>
+  <meta name="description" content="Review timelines, the re-review loop, and how one rejected submission compounds into weeks: planning a launch with store review in the critical path." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/what-a-store-re-review-costs.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="What a store re-review costs your launch" />
+  <meta property="og:description" content="Review timelines, the re-review loop, and how one rejected submission compounds into weeks: planning a launch with store review in the critical path." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/what-a-store-re-review-costs.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Mobile engineering" />
+  <meta property="article:tag" content="store review" />
+  <meta property="article:tag" content="launch" />
+  <meta property="article:tag" content="release planning" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="What a store re-review costs your launch" />
+  <meta name="twitter:description" content="Review timelines, the re-review loop, and how one rejected submission compounds into weeks: planning a launch with store review in the critical path." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "What a store re-review costs your launch",
+    "description": "Review timelines, the re-review loop, and how one rejected submission compounds into weeks: planning a launch with store review in the critical path.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/what-a-store-re-review-costs.html"
+    },
+    "url": "https://logismikolabs.com/writing/what-a-store-re-review-costs.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Mobile engineering",
+    "keywords": "store review, launch, release planning",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Mobile Engineering</p>
+        <h1>What a store re-review costs your launch</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          A launch date is a store review with a launch attached. Most teams plan the build
+          and the marketing and treat review as a formality measured in hours. Then a
+          rejection arrives at the worst possible moment, and the real cost is not the days
+          of review — it is the loop: fix, re-test, re-submit, re-review, and re-plan
+          everything that was scheduled on top.
+        </p>
+
+        <h2>The timelines, honestly</h2>
+        <p>
+          Median review times are short and public — both stores usually review in well under
+          two days, often hours. That is the median, and planning on a median is how a
+          two-day buffer becomes a two-week slip:
+        </p>
+        <ul>
+          <li><strong>First submissions</strong> take longer than updates. A new account's first app faces both review and account checks.</li>
+          <li><strong>Seasonal peaks</strong> (holiday freezes, major OS releases) stretch review times by days to weeks. Apple publishes its holiday freeze window; Google has its own promotion freeze for some categories.</li>
+          <li><strong>The rejection loop has no median.</strong> One category of rejection adds one more loop; an account-level issue (fraud signals, policy strikes) can add weeks or end the release.</li>
+          <li><strong>Metadata rejections</strong> can be fixed and re-reviewed fast; <strong>binary rejections</strong> mean a new build, a new round of QA, and a new review — with the risk that a changed binary trips a different reviewer on a different reason.</li>
+        </ul>
+        <details class="aside">
+          <summary>Why a clean resubmission can still be rejected again</summary>
+          <p>
+            Reviewers differ, builds differ, and a resubmission is a new review, not the
+            second half of the old one. This is why the fix for a rejection is never only
+            "address the cited reason" — it is "address the cited reason, then re-run the
+            whole pre-review checklist", because the next reviewer will not know the last
+            one passed everything else.
+          </p>
+        </details>
+
+        <h2>What the cost actually is</h2>
+        <p>
+          The review itself is the smallest line. The compounding items dominate:
+        </p>
+        <ol>
+          <li><strong>Calendar loss:</strong> a launch date moves in whole-store-cycle units. Miss the window and the next one is next week — or, across a holiday freeze, next month.</li>
+          <li><strong>Campaign drift:</strong> press, ads, and creator commitments booked against a date. Rebooking costs money and credibility, and some of it cannot be rebooked at all.</li>
+          <li><strong>Rank and discovery:</strong> category rankings and featuring pipelines reward launches that actually happen on time; a slipped launch enters a different competitive field.</li>
+          <li><strong>Team context:</strong> the engineers who fixed the rejection have moved to the next feature by the time the resubmission goes out. Re-acquiring that context is real, unbudgeted work.</li>
+          <li><strong>Trust with the store:</strong> repeated rejections on the same issue put an account into a stricter regime. The cheapest review is always the first one.</li>
+        </ol>
+
+        <h2>Planning a launch with review in the critical path</h2>
+        <ul>
+          <li><strong>Freeze earlier than feels comfortable.</strong> The submission candidate should be frozen days before the target date, not hours. Every post-freeze "tiny fix" is a new review cycle.</li>
+          <li><strong>Run the pre-review checklist as a gate, twice:</strong> once before the internal sign-off and once on the final binary. The categories that catch most submissions, with the fix for each, are in <a href="./app-store-rejection-reasons.html">Google Play and App Store rejection reasons, and the fix for each</a>.</li>
+          <li><strong>Prepare the store assets like code:</strong> screenshots, descriptions, and privacy declarations in the repo, reviewed in the same pull request as the release. Metadata is half of what reviewers see.</li>
+          <li><strong>Give reviewers a way in:</strong> demo accounts, a walkthrough video for features that need setup, and a short note on what changed. Reviewers spend minutes per app; removing guesswork removes a rejection class.</li>
+          <li><strong>Use staged rollout as insurance, not as an excuse:</strong> a phased release limits blast radius after approval, but it does not shorten review. Budget the review time anyway.</li>
+          <li><strong>Ask for expedited review when the reason is real:</strong> a critical crash on the live app or a time-bound event. Requests with a concrete, verifiable reason get granted; "we want it faster" does not.</li>
+        </ul>
+
+        <h2>The re-review loop, written down</h2>
+        <p>
+          When a rejection arrives, the cost is controlled by process, not by panic:
+        </p>
+        <ol>
+          <li><strong>Read the cited guideline, not just the summary text.</strong> The resolution the reviewer names is usually narrower than the guideline it sits under.</li>
+          <li><strong>Reproduce before arguing.</strong> If it is real, fix it. If it is not reproducible, the reply needs evidence — steps, a video, and a build id — not disagreement.</li>
+          <li><strong>Fix and re-run everything,</strong> including the checks that passed last time. Resubmitting the same binary unchanged rarely changes the outcome; a build with a visible diff and a clear reply does.</li>
+          <li><strong>Reply in the resolution center as a reviewer would read it:</strong> what changed, where, and how to see it. Short, factual, no frustration.</li>
+          <li><strong>Update the checklist with whatever caught you.</strong> A rejection that happens twice is a process failure, not bad luck.</li>
+        </ol>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>The buffer that gets spent early:</strong> a two-week buffer consumed by feature slips leaves review holding all the risk. Buffers for review belong to the release, not the backlog.</li>
+          <li><strong>Both stores in one plan:</strong> iOS and Android reviews are independent processes with independent failure modes. A launch that treats them as one gate fails on the slower one.</li>
+          <li><strong>Privacy as an afterthought:</strong> data-safety forms and privacy labels are read by reviewers against what the app actually does. Declare them with the build, in the same review.</li>
+          <li><strong>Rejection without archaeology:</strong> the fix that satisfies the reviewer but doesn't reach the codebase's release checklist. Every rejection should end in a checklist line, or it will recur.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          We ship apps through Google Play and the App Store regularly, and we plan launches
+          with review in the critical path: pre-review gates in CI, store assets reviewed
+          like code, and a resubmission playbook that keeps the loop to one pass. We are
+          based in India (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Planning a store launch?</strong> We run the review-readiness work alongside the build. See our <a href="../#services">mobile development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Mobile%20launch%20enquiry">Discuss a mobile project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./app-store-rejection-reasons.html">Store rejection reasons and the fix for each</a></li>
+        <li><a href="./ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></li>
+        <li><a href="./scope-an-mvp.html">How to scope an MVP before hiring a studio</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What a store re-review costs your launch",
+          "item": "https://logismikolabs.com/writing/what-a-store-re-review-costs.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

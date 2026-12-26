@@ -13,6 +13,7 @@
   --accent-violet: #a78bfa;
   --accent-blue: #60a5fa;
   --accent-slate: #94a3b8;
+  --accent-amber: #fbbf24;
   --font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
@@ -141,6 +142,7 @@ details.aside p:last-child, details.aside ul:last-child, details.aside ol:last-c
 .archive-index .idx-ai { --group: var(--accent-violet); }
 .archive-index .idx-consulting { --group: var(--accent-blue); }
 .archive-index .idx-data { --group: var(--accent-slate); }
+.archive-index .idx-web { --group: var(--accent-amber); }
 
 .glyph-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
@@ -150,6 +152,7 @@ details.aside p:last-child, details.aside ul:last-child, details.aside ol:last-c
 .post-group.group-ai { --group: var(--accent-violet); }
 .post-group.group-consulting { --group: var(--accent-blue); }
 .post-group.group-data { --group: var(--accent-slate); }
+.post-group.group-web { --group: var(--accent-amber); }
 .group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 0 0 14px; border-bottom: 1px solid var(--stroke); }
 .group-head h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.6rem; letter-spacing: -.01em; color: var(--white); }
 .group-head h2::before { content: ""; width: 4px; height: 18px; border-radius: 2px; background: var(--group); }

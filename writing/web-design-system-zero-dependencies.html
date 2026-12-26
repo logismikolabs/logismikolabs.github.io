@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>180 components, zero dependencies: a framework-free design system</title>
+  <meta name="description" content="Building the Logismiko Labs web design system: framework-free Custom Elements on brand tokens, why zero dependencies held up, and the budget each component carries." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/web-design-system-zero-dependencies.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="180 components, zero dependencies: a framework-free design system" />
+  <meta property="og:description" content="Building the Logismiko Labs web design system: framework-free Custom Elements on brand tokens, why zero dependencies held up, and the budget each component carries." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/web-design-system-zero-dependencies.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-23" />
+  <meta property="article:modified_time" content="2026-12-23" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="web design system" />
+  <meta property="article:tag" content="custom elements" />
+  <meta property="article:tag" content="zero dependencies" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="180 components, zero dependencies: a framework-free design system" />
+  <meta name="twitter:description" content="Building the Logismiko Labs web design system: framework-free Custom Elements on brand tokens, why zero dependencies held up, and the budget each component carries." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "180 components, zero dependencies: a framework-free design system",
+    "description": "Building the Logismiko Labs web design system: framework-free Custom Elements on brand tokens, why zero dependencies held up, and the budget each component carries.",
+    "datePublished": "2026-12-23",
+    "dateModified": "2026-12-23",
+    "author": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Logismiko Labs",
+      "url": "https://logismikolabs.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://logismikolabs.com/favicon.svg"
+      }
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://logismikolabs.com/writing/web-design-system-zero-dependencies.html"
+    },
+    "url": "https://logismikolabs.com/writing/web-design-system-zero-dependencies.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Web engineering",
+    "keywords": "web design system, custom elements, zero dependencies",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#services">Services</a>
+        <a href="../#projects">Projects</a>
+        <a href="./" aria-current="page">Writing</a>
+        <a class="nav-cta" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">web-design-system · Web Engineering</p>
+        <h1>180 components, zero dependencies: a framework-free design system</h1>
+        <p class="meta"><time datetime="2026-12-23">December 23, 2026</time> · Based on web-design-system v1</p>
+        <p class="lede">
+          Frameworks arrive on a schedule and leave on one too. A design system written
+          inside a framework inherits its retirement. Ours is written against the platform
+          instead: 180 ready-to-use web components — forms, overlays, navigation, data
+          display, layout, and page sections — as framework-free Custom Elements on shared
+          brand tokens, with zero runtime dependencies and no consumer build step.
+        </p>
+
+        <h2>Why the platform, not a framework</h2>
+        <p>
+          The decision is not anti-framework. Most of our product work is in a framework;
+          the design system is the layer underneath all of it. Custom Elements win for that
+          layer for three reasons:
+        </p>
+        <ul>
+          <li><strong>They outlive the framework choice.</strong> A React app, a Vue app, and a plain HTML page consume the same components. Rewriting the frontend does not mean rewriting the system.</li>
+          <li><strong>Consumers need no build step.</strong> One import registers everything; there is nothing to compile, no bundler configuration, no version matrix against the consumer's toolchain. A static site — like this one — uses the system exactly as a Next.js app would.</li>
+          <li><strong>Zero dependencies is a guarantee, not a preference.</strong> No dependency means no transitive upgrade, no CVE in a sub-dependency, no lockstep release. The web-design-system depends on the DOM and on CSS. That is the entire supply chain, and it cannot rot underneath a product that shipped with it.</li>
+        </ul>
+
+        <h2>Tokens first, components second</h2>
+        <p>
+          Every component reads the same CSS custom properties — color, spacing, radius,
+          typography, motion — and none of them hard-codes a brand value. Theming,
+          dark mode, and per-product branding are token overrides, not component forks:
+        </p>
+        <pre><code>:root {
+  --ll-color-surface: #0b1220;
+  --ll-color-text: #f8fafc;
+  --ll-color-accent: #2dd4bf;
+  --ll-radius-md: 10px;
+  --ll-space-md: 12px;
+}
+
+/* A client brand is a token sheet, not a component change */
+.brand-acme {
+  --ll-color-accent: #f59e0b;
+  --ll-radius-md: 4px;
+}</code></pre>
+        <p>
+          The discipline this buys is easy to miss: a fix to focus rings or dark-mode
+          contrast lands once, in tokens, and every component inherits it in the next
+          release. A system of 180 components that does not centralize tokens is 180
+          components of drift.
+        </p>
+
+        <h2>The size budget per component</h2>
+        <p>
+          Zero dependencies sets the floor; the budget sets the ceiling. Each component is
+          held to a small gzip budget for markup-plus-styles, with overlays and data tables
+          as the documented exceptions. The consequences are specific:
+        </p>
+        <ul>
+          <li>No utility libraries inside components. What the platform provides — <code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, form validation, <code>hidden</code> — is used instead of re-implemented.</li>
+          <li>Styles live on the tokens and the component's own stylesheet; there is no per-component CSS-in-JS runtime to pay for.</li>
+          <li>The full catalog stays small enough that a product can load it lazily per section — a form page does not pay for the data display components.</li>
+        </ul>
+        <details class="aside">
+          <summary>What "no build step" costs and what it gives back</summary>
+          <p>
+            Shipping plain ES modules that register elements on import means no minified
+            pipeline of our own and no consumer configuration. The give-back: source ships
+            as-is, so components stay readable, diffs stay reviewable, and the budget check
+            is simply the size of the file. Simplicity is the size optimization.
+          </p>
+        </details>
+
+        <h2>What a component owes the product</h2>
+        <p>
+          A design system component is a contract. Every element in the catalog carries the
+          same obligations:
+        </p>
+        <ol>
+          <li><strong>Accessible by default:</strong> keyboard operable, labeled, visible focus, ARIA only where the platform has no primitive. The accessibility fix belongs in the system, so products stop re-fixing it.</li>
+          <li><strong>Themeable through tokens only:</strong> a component that reaches into another component's internals is a bug, wherever it appears.</li>
+          <li><strong>Framework-agnostic input:</strong> attributes and properties, DOM events out. A React wrapper is a thin adapter the consumer writes once, not a code path the system maintains per framework.</li>
+          <li><strong>Documented states:</strong> empty, loading, error, and overflow states are part of the component, not the consumer's problem.</li>
+        </ol>
+        <pre><code>&lt;script type="module" src="https://cdn.example.com/web-design-system/all.js"&gt;&lt;/script&gt;
+
+&lt;ll-input label="Email" name="email" required&gt;&lt;/ll-input&gt;
+&lt;ll-button variant="primary"&gt;Create account&lt;/ll-button&gt;</code></pre>
+
+        <h2>Visual QA is part of the system</h2>
+        <p>
+          A component catalog changes in many places at once, so its safety net is visual,
+          not manual. Every component has captured states per viewport and per theme, and
+          the same pipeline the products use checks the catalog itself — Playwright capture
+          through screencap, baseline pixel diffs, and the stabilization rules in
+          <a href="./flaky-screenshots.html">Flaky screenshots</a>. A change that silently
+          breaks focus styles in a button is caught by the catalog's own suite, the same day
+          it is committed.
+        </p>
+        <p>
+          Dark mode gets the same treatment in both themes; the method is in
+          <a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a>.
+        </p>
+
+        <h2>Failure modes to design for</h2>
+        <ul>
+          <li><strong>Token bypass:</strong> a component with a hard-coded value becomes the template for the next three. Reject it in review; a token diff is cheaper than a catalog diff.</li>
+          <li><strong>Framework drift:</strong> a wrapper that grows real logic stops being an adapter. Logic belongs in the element, where every framework gets it.</li>
+          <li><strong>Versioning silence:</strong> products pinned to a version while the catalog fixes a real bug. Ship a changelog consumers actually read; the components are infrastructure and get release discipline.</li>
+          <li><strong>Catalog bloat:</strong> 180 components is a budget too. A new component has to argue against composing two existing ones.</li>
+          <li><strong>Accessibility regressions:</strong> caught by the catalog suite, not by users. The capture suite includes keyboard-walk checks per interactive element.</li>
+        </ul>
+
+        <h2>How Logismiko Labs can help</h2>
+        <p>
+          The web-design-system is open and documented at
+          <a href="https://logismikolabs.com/web-design-system/">logismikolabs.com/web-design-system</a>,
+          repository at
+          <a href="https://github.com/logismikolabs/web-design-system">github.com/logismikolabs/web-design-system</a>.
+          We build web applications on it — or extend it with your components and tokens —
+          and we run the visual QA pipeline that keeps both honest. We are based in India
+          (IST) and work remotely with teams worldwide.
+        </p>
+
+        <div class="callout">
+          <p><strong>Building a web product?</strong> We ship interfaces on the design system with visual QA built in. See our <a href="../#services">web application development services</a>. <a href="mailto:logismikolabs@gmail.com?subject=Web%20engineering%20enquiry">Discuss a web project</a>.</p>
+        </div>
+
+        <a class="back-link" href="./">All writing</a>
+      </div>
+
+    <aside class="related">
+      <h3>Related reading</h3>
+      <ul>
+        <li><a href="./flaky-screenshots.html">Flaky screenshots: fonts, animations, and viewport drift</a></li>
+        <li><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></li>
+        <li><a href="./playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
+      </ul>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://logismikolabs.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Writing",
+          "item": "https://logismikolabs.com/writing/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "180 components, zero dependencies",
+          "item": "https://logismikolabs.com/writing/web-design-system-zero-dependencies.html"
+        }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>
