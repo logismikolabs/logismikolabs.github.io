@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>visualqa-mcp | Logismiko Labs</title>
+  <meta name="description" content="MCP server that lets coding agents capture a page, diff it against a baseline, and verify their own UI changes, with workspace path guards, host allowlisting, and screenshot size caps." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/visualqa-mcp/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "visualqa-mcp", "item": "https://logismikolabs.com/projects/visualqa-mcp/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">Agent Tooling · MCP</p>
+          <h1>visualqa-mcp</h1>
+          <p class="project-lede">MCP server that lets coding agents capture a page, diff it against a baseline, and get a short PASS or FAIL with the screenshot, inside the workspace.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/visualqa-mcp">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/visualqa-mcp#readme">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="10" y="16" width="92" height="54" rx="10" fill="#101b2e" stroke="#243044"/>
+            <text x="22" y="38" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">AGENT</text>
+            <rect x="22" y="46" width="44" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+            <rect x="22" y="58" width="62" height="5" rx="2.5" fill="#334155"/>
+            <path d="M108 43h22m-5-4 5 4-5 4" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="136" y="16" width="174" height="118" rx="10" fill="#0c1627" stroke="#243044"/>
+            <rect x="146" y="26" width="154" height="14" rx="4" fill="#101b2e"/>
+            <circle cx="155" cy="33" r="2.5" fill="#334155"/><circle cx="163" cy="33" r="2.5" fill="#334155"/>
+            <text x="172" y="36" fill="#93a4bb" font-size="8" font-family="DM Mono, monospace">preview · 1280x800</text>
+            <rect x="146" y="48" width="90" height="42" rx="4" fill="#132038"/>
+            <rect x="154" y="56" width="44" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+            <rect x="154" y="68" width="70" height="5" rx="2.5" fill="#334155"/>
+            <rect x="154" y="78" width="52" height="5" rx="2.5" fill="#334155"/>
+            <rect x="242" y="48" width="58" height="42" rx="4" fill="#09101d" stroke="#fb7185" stroke-opacity=".5"/>
+            <rect x="250" y="56" width="30" height="6" rx="3" fill="#172336"/>
+            <rect x="250" y="68" width="40" height="20" rx="3" fill="#2a1626"/>
+            <rect x="254" y="72" width="14" height="8" fill="#fb7185" opacity=".8"/>
+            <rect x="146" y="98" width="154" height="26" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="154" y="114" fill="#5eead4" font-size="9" font-family="DM Mono, monospace">verify_page · PASS</text>
+            <text x="10" y="94" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">capture_page</text>
+            <text x="10" y="112" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">verify_page</text>
+            <text x="10" y="130" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">diff_images</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>3</b><span>MCP tools</span></li>
+        <li><b>1</b><span>Workspace boundary</span></li>
+        <li><b>10 MB</b><span>Default screenshot cap</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Coding agents change interfaces they cannot see. Layout overflow, broken images, and unexpected pixel changes reach review because nothing in the agent loop renders the page and compares it with what was there before.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>A small stdio Model Context Protocol server that exposes visual verification as three tools, with the same safety boundaries you would want from any agent tool.</p>
+        <ul>
+          <li>capture_page: opens an http(s) URL with Playwright, saves a PNG under .visualqa/, and reports horizontal overflow, broken images, and console errors</li>
+          <li>verify_page: compares the capture with its baseline using pngtool pixel diffing and returns PASS or FAIL, the diff ratio, and the diff image; creates or updates the baseline on request</li>
+          <li>diff_images: diffs two workspace PNGs and writes a highlighted diff image</li>
+          <li>Workspace-only file paths, optional host allowlist, viewport limits, and a screenshot size cap that deletes oversized captures before reporting</li>
+          <li>Protocol support for initialize with version negotiation, ping, tools/list, and tools/call over newline-delimited JSON-RPC</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>Pixel diffs are not semantic: animations, late fonts, and third-party widgets can cause false failures. Captures are single page loads that wait for network idle and do not click, type, or sign in. Images with different dimensions, and 16-bit or interlaced PNGs, are reported as not comparable.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/ai-agent-architecture.html">AI agent architecture</a> and <a href="../../writing/visual-qa-with-screencheck.html">Visual QA with screencheck</a> for the tool design and testing background.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/visualqa-mcp">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="/services/#ai-engineering">AI engineering services <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ci-audit | Logismiko Labs</title>
+  <meta name="description" content="Repository and CI hygiene scanner: lint GitHub Actions workflows for unpinned actions, missing permissions, timeouts, concurrency and script injection, and audit repository settings through the GitHub API." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/ci-audit/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "ci-audit", "item": "https://logismikolabs.com/projects/ci-audit/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">CI/CD · Repository Hygiene</p>
+          <h1>ci-audit</h1>
+          <p class="project-lede">Lints GitHub Actions workflows for hardening gaps and audits repository settings through the GitHub API, with one rule set and one report for both.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/ci-audit">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/ci-audit#readme">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="10" y="14" width="184" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+            <text x="22" y="32" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">.github/workflows/ci.yml</text>
+            <rect x="22" y="42" width="160" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+            <g fill="none" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m28 49 3 3 6-6"/></g>
+            <text x="44" y="56" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">permissions: contents: read</text>
+            <rect x="22" y="70" width="160" height="22" rx="5" fill="#1e1528" stroke="#fb7185" stroke-opacity=".5"/>
+            <circle cx="34" cy="81" r="3" fill="#fb7185"/>
+            <text x="44" y="84" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">uses: actions/checkout@v7</text>
+            <rect x="22" y="98" width="160" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+            <circle cx="34" cy="109" r="3" fill="#06b6d4"/>
+            <text x="44" y="112" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">timeout-minutes: 10</text>
+            <text x="206" y="34" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">18 RULES</text>
+            <rect x="206" y="44" width="102" height="24" rx="6" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".5"/>
+            <text x="214" y="60" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">scan · local</text>
+            <rect x="206" y="76" width="102" height="24" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="214" y="92" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">audit · GitHub</text>
+            <rect x="206" y="108" width="102" height="24" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="214" y="124" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">report.md</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>18</b><span>Rules</span></li>
+        <li><b>8</b><span>GitHub settings checks</span></li>
+        <li><b>0</b><span>Config files needed</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Workflow permissions, unpinned actions, missing timeouts, and unprotected branches creep into repositories over time. Reviewing every workflow by hand, then clicking through repository settings, is easy to skip and hard to do consistently across projects.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>Two commands with one rule set: a local scan that parses every workflow file, and an API audit that reads repository settings and reports what to change.</p>
+        <ul>
+          <li>Workflow linting: unpinned actions (tags and branch refs), missing or write-all permissions, missing job timeouts, missing concurrency, untrusted expressions in run steps, pull_request_target use, and invalid YAML</li>
+          <li>Repository scan: notes missing workflows and a missing Dependabot configuration</li>
+          <li>GitHub API audit: branch protection, required status checks and reviews, Actions enabled state, default workflow token permissions, Dependabot alerts, secret scanning, and push protection</li>
+          <li>Settings endpoints that return 403 are reported as notes rather than failures, so an audit still completes with a limited token or plan</li>
+          <li>Findings sorted by severity, with terminal output, Markdown report, JSON results, and configurable fail-on level</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>Workflow checks are static and conservative. A pinned commit SHA is not verified against the action's official repository, and a tag ref is a warning even though it is common practice. The audit reads a fixed set of settings and does not cover organisation policies, rulesets, or secret scanning alert counts.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/architecture-review-checklist.html">The architecture review checklist</a> and <a href="../../writing/post-launch-checklist.html">The post-launch checklist</a> for where CI and repository hygiene sit in an engineering review.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/ci-audit">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="/services/#consulting">Consulting services <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

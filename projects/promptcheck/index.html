@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>promptcheck | Logismiko Labs</title>
+  <meta name="description" content="Regression tests and cost, token, and latency budgets for LLM features, with deterministic checks, record and replay cassettes, and baseline regression diffs." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/promptcheck/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "promptcheck", "item": "https://logismikolabs.com/projects/promptcheck/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">AI Engineering · LLM Testing</p>
+          <h1>promptcheck</h1>
+          <p class="project-lede">Regression tests and cost, token, and latency budgets for LLM features, with record and replay cassettes so CI runs without an API key.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/promptcheck">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/promptcheck#readme">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="10" y="14" width="180" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+            <rect x="22" y="28" width="76" height="7" rx="3.5" fill="#2dd4bf" opacity=".8"/>
+            <rect x="22" y="46" width="156" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+            <circle cx="34" cy="57" r="3.5" fill="#2dd4bf"/>
+            <text x="46" y="61" fill="#e2e8f0" font-size="10" font-family="DM Mono, monospace">refund-window</text>
+            <text x="170" y="61" text-anchor="end" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">pass</text>
+            <rect x="22" y="74" width="156" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+            <circle cx="34" cy="85" r="3.5" fill="#fb7185"/>
+            <text x="46" y="89" fill="#e2e8f0" font-size="10" font-family="DM Mono, monospace">ticket-json</text>
+            <text x="170" y="89" text-anchor="end" fill="#fb7185" font-size="10" font-family="DM Mono, monospace">fail</text>
+            <rect x="22" y="106" width="156" height="16" rx="8" fill="#132038"/>
+            <rect x="22" y="106" width="92" height="16" rx="8" fill="#2dd4bf"/>
+            <text x="206" y="34" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">BUDGET</text>
+            <rect x="206" y="44" width="102" height="22" rx="6" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".5"/>
+            <text x="214" y="59" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">cost ok</text>
+            <rect x="206" y="74" width="102" height="22" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="214" y="89" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">p95 latency</text>
+            <rect x="206" y="104" width="102" height="22" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="214" y="119" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">replay · 0 keys</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>8</b><span>Deterministic checks</span></li>
+        <li><b>4</b><span>Budget limits</span></li>
+        <li><b>0</b><span>Runtime dependencies</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>LLM features drift silently when a model, prompt, or provider changes. Reading every answer by hand does not scale, and a CI gate that calls a live API on every run is slow, nondeterministic, and needs a key.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>A zero-dependency TypeScript CLI and library that tests LLM features like any other code: cases are data, checks are deterministic, and recorded outputs make CI reproducible.</p>
+        <ul>
+          <li>JSONL eval cases with tags, per-case system prompts, and checks: contains, not_contains, equals, regex, json_valid, json_fields, max_length, min_length</li>
+          <li>OpenAI-compatible chat completions provider, so OpenAI, gateways, and local servers work without provider-specific code</li>
+          <li>Record and replay cassettes keyed by case id, model, system prompt, and input; replay needs no API key</li>
+          <li>Budgets for total cost, total tokens, p95 latency, and failed cases, computed from real usage and measured latency</li>
+          <li>Baseline diffs that fail when a passing case starts failing, or when cost or p95 latency grows past tolerance</li>
+          <li>Terminal summary, Markdown report, and JSON output for CI artefacts</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>Every check is deterministic in this release; there is no model-judged scorer yet. Responses from providers that omit usage count as zero tokens, so cost budgets need a pricing table and a provider that reports usage.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/evaluating-ai-features.html">Evaluating AI features</a>, <a href="../../writing/guarding-llm-cost.html">Guarding LLM cost</a>, and <a href="../../writing/prompt-pipeline.html">Prompt pipelines</a> for the practice behind these checks.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/promptcheck">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="/services/#ai-engineering">AI engineering services <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

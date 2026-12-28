@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>a11ycheck | Logismiko Labs</title>
+  <meta name="description" content="Accessibility regression gate for web apps: crawl pages with Playwright, run twelve zero-key local accessibility checks, save a baseline, and fail only on new violations." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/a11ycheck/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "a11ycheck", "item": "https://logismikolabs.com/projects/a11ycheck/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">Accessibility · CI Gate</p>
+          <h1>a11ycheck</h1>
+          <p class="project-lede">Crawls same-origin pages with Playwright, runs twelve local accessibility checks inside each page, and fails CI only on new violations against a baseline.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/a11ycheck">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/a11ycheck#readme">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="10" y="14" width="196" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+            <rect x="22" y="28" width="64" height="7" rx="3.5" fill="#2dd4bf" opacity=".8"/>
+            <g fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m24 50 4 4 8-9"/><path d="m24 72 4 4 8-9"/><path d="m24 94 4 4 8-9"/>
+            </g>
+            <rect x="44" y="49" width="74" height="5" rx="2.5" fill="#334155"/>
+            <rect x="44" y="71" width="96" height="5" rx="2.5" fill="#334155"/>
+            <rect x="44" y="93" width="60" height="5" rx="2.5" fill="#334155"/>
+            <rect x="24" y="110" width="164" height="14" rx="4" fill="#101b2e"/>
+            <text x="32" y="120" fill="#67e8f9" font-size="9" font-family="DM Mono, monospace">baseline · new violations only</text>
+            <rect x="220" y="14" width="90" height="54" rx="10" fill="#101b2e" stroke="#243044"/>
+            <circle cx="240" cy="41" r="12" fill="#2dd4bf"/>
+            <text x="240" y="45" text-anchor="middle" fill="#080d17" font-size="10" font-family="DM Mono, monospace" font-weight="700">A</text>
+            <rect x="258" y="30" width="42" height="6" rx="3" fill="#93a4bb"/>
+            <rect x="258" y="42" width="30" height="5" rx="2.5" fill="#334155"/>
+            <rect x="220" y="82" width="90" height="54" rx="10" fill="#101b2e" stroke="#fb7185" stroke-opacity=".55"/>
+            <circle cx="240" cy="109" r="12" fill="#1b2536"/>
+            <text x="240" y="113" text-anchor="middle" fill="#fda4af" font-size="10" font-family="DM Mono, monospace" font-weight="700">A</text>
+            <rect x="258" y="98" width="42" height="6" rx="3" fill="#fda4af"/>
+            <rect x="258" y="110" width="30" height="5" rx="2.5" fill="#5a6d88"/>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>12</b><span>Local checks</span></li>
+        <li><b>4.5:1</b><span>AA contrast threshold</span></li>
+        <li><b>0</b><span>API keys required</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Accessibility regressions slip in unnoticed when contrast, labels, or focus order change in a redesign. Full audits are slow and manual, and most teams need a gate that catches new problems on every pull request without blocking on a legacy backlog.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>A focused regression gate: crawl the app with headless Chromium, audit each rendered page in the browser, and compare the result with a committed baseline.</p>
+        <ul>
+          <li>Twelve checks: image alt text, form labels, button and link names, heading order, duplicate ids, html lang, document title, iframe titles, positive tabindex, target sizes, and text contrast</li>
+          <li>Contrast is computed from computed styles, compositing ancestor background colours and blending translucent text before applying WCAG 2.x math</li>
+          <li>Same-origin crawl with a page limit, viewport and timeout controls, and a rule ignore list</li>
+          <li>Baseline diff keyed by page, rule, and selector, so the same element with a changed ratio stays existing and only new violations fail the build</li>
+          <li>Terminal output, Markdown report, and JSON results</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>This is a regression gate rather than a full WCAG audit. It checks the twelve rules above and does not validate ARIA roles, keyboard traps, live regions, or media captions. Text over gradients or images is approximated from computed background colours.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/visual-qa-with-screencheck.html">Visual QA with screencheck</a> and <a href="../../writing/visual-testing-dark-mode.html">Visual testing dark mode</a> for the testing approach this tool belongs to.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/a11ycheck">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="/services/#web-development">Web development services <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -419,6 +419,270 @@
               <p class="work-meta"><strong>Problem addressed:</strong> Visual regression tooling in Node.js often pulls in heavy native binary dependencies that slow down CI environments.<br /><strong>Technical details:</strong> TypeScript library built solely on Node.js built-ins (node:zlib, node:crypto, node:fs) with zero external dependencies.</p>
             </details>
           </li>
+
+          <li class="work-card">
+            <p class="work-cat">AI Engineering · LLM Testing</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="10" y="14" width="180" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+                <rect x="22" y="28" width="76" height="7" rx="3.5" fill="#2dd4bf" opacity=".8"/>
+                <rect x="22" y="46" width="156" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+                <circle cx="34" cy="57" r="3.5" fill="#2dd4bf"/>
+                <text x="46" y="61" fill="#e2e8f0" font-size="10" font-family="DM Mono, monospace">refund-window</text>
+                <text x="170" y="61" text-anchor="end" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">pass</text>
+                <rect x="22" y="74" width="156" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+                <circle cx="34" cy="85" r="3.5" fill="#fb7185"/>
+                <text x="46" y="89" fill="#e2e8f0" font-size="10" font-family="DM Mono, monospace">ticket-json</text>
+                <text x="170" y="89" text-anchor="end" fill="#fb7185" font-size="10" font-family="DM Mono, monospace">fail</text>
+                <rect x="22" y="106" width="156" height="16" rx="8" fill="#132038"/>
+                <rect x="22" y="106" width="92" height="16" rx="8" fill="#2dd4bf"/>
+                <text x="206" y="34" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">BUDGET</text>
+                <rect x="206" y="44" width="102" height="22" rx="6" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".5"/>
+                <text x="214" y="59" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">cost ok</text>
+                <rect x="206" y="74" width="102" height="22" rx="6" fill="#101b2e" stroke="#243044"/>
+                <text x="214" y="89" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">p95 latency</text>
+                <rect x="206" y="104" width="102" height="22" rx="6" fill="#101b2e" stroke="#243044"/>
+                <text x="214" y="119" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">replay · 0 keys</text>
+              </svg>
+            </div>
+            <h3>promptcheck</h3>
+            <p class="work-summary">Regression tests and cost, token, and latency budgets for LLM features, with record and replay cassettes.</p>
+            <p class="work-metric"><strong>8</strong> checks · <strong>0</strong> runtime deps</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/promptcheck/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/promptcheck">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> LLM features drift silently when a model, prompt, or provider changes, and reading every answer by hand does not scale.<br /><strong>Technical details:</strong> JSONL eval cases with eight deterministic checks, an OpenAI-compatible provider, record and replay cassettes keyed by model, system prompt, and input, budgets for cost, tokens, p95 latency, and failures, baseline regression diffs, and Markdown reports.</p>
+            </details>
+          </li>
+
+          <li class="work-card">
+            <p class="work-cat">Accessibility · CI Gate</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="10" y="14" width="196" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+                <rect x="22" y="28" width="64" height="7" rx="3.5" fill="#2dd4bf" opacity=".8"/>
+                <g fill="none" stroke="#5eead4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m24 50 4 4 8-9"/><path d="m24 72 4 4 8-9"/><path d="m24 94 4 4 8-9"/>
+                </g>
+                <rect x="44" y="49" width="74" height="5" rx="2.5" fill="#334155"/>
+                <rect x="44" y="71" width="96" height="5" rx="2.5" fill="#334155"/>
+                <rect x="44" y="93" width="60" height="5" rx="2.5" fill="#334155"/>
+                <rect x="24" y="110" width="164" height="14" rx="4" fill="#101b2e"/>
+                <text x="32" y="120" fill="#67e8f9" font-size="9" font-family="DM Mono, monospace">baseline · new violations only</text>
+                <rect x="220" y="14" width="90" height="54" rx="10" fill="#101b2e" stroke="#243044"/>
+                <circle cx="240" cy="41" r="12" fill="#2dd4bf"/>
+                <text x="240" y="45" text-anchor="middle" fill="#080d17" font-size="10" font-family="DM Mono, monospace" font-weight="700">A</text>
+                <rect x="258" y="30" width="42" height="6" rx="3" fill="#93a4bb"/>
+                <rect x="258" y="42" width="30" height="5" rx="2.5" fill="#334155"/>
+                <rect x="220" y="82" width="90" height="54" rx="10" fill="#101b2e" stroke="#fb7185" stroke-opacity=".55"/>
+                <circle cx="240" cy="109" r="12" fill="#1b2536"/>
+                <text x="240" y="113" text-anchor="middle" fill="#fda4af" font-size="10" font-family="DM Mono, monospace" font-weight="700">A</text>
+                <rect x="258" y="98" width="42" height="6" rx="3" fill="#fda4af"/>
+                <rect x="258" y="110" width="30" height="5" rx="2.5" fill="#5a6d88"/>
+              </svg>
+            </div>
+            <h3>a11ycheck</h3>
+            <p class="work-summary">Crawls pages with Playwright, runs twelve local accessibility checks, and fails only on new violations against a baseline.</p>
+            <p class="work-metric"><strong>12</strong> checks · <strong>0</strong> API keys</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/a11ycheck/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/a11ycheck">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> Accessibility regressions slip in unnoticed, and full audits are too slow to run on every change.<br /><strong>Technical details:</strong> Same-origin Playwright crawler with an in-page audit for contrast, labels, alt text, heading order, focus order, and target sizes; baseline diff keyed by page, rule, and selector so only new violations fail the build.</p>
+            </details>
+          </li>
+
+          <li class="work-card">
+            <p class="work-cat">Agent Tooling · MCP</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="10" y="16" width="92" height="54" rx="10" fill="#101b2e" stroke="#243044"/>
+                <text x="22" y="38" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">AGENT</text>
+                <rect x="22" y="46" width="44" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+                <rect x="22" y="58" width="62" height="5" rx="2.5" fill="#334155"/>
+                <path d="M108 43h22m-5-4 5 4-5 4" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="136" y="16" width="174" height="118" rx="10" fill="#0c1627" stroke="#243044"/>
+                <rect x="146" y="26" width="154" height="14" rx="4" fill="#101b2e"/>
+                <circle cx="155" cy="33" r="2.5" fill="#334155"/><circle cx="163" cy="33" r="2.5" fill="#334155"/>
+                <text x="172" y="36" fill="#93a4bb" font-size="8" font-family="DM Mono, monospace">preview · 1280x800</text>
+                <rect x="146" y="48" width="90" height="42" rx="4" fill="#132038"/>
+                <rect x="154" y="56" width="44" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+                <rect x="154" y="68" width="70" height="5" rx="2.5" fill="#334155"/>
+                <rect x="154" y="78" width="52" height="5" rx="2.5" fill="#334155"/>
+                <rect x="242" y="48" width="58" height="42" rx="4" fill="#09101d" stroke="#fb7185" stroke-opacity=".5"/>
+                <rect x="250" y="56" width="30" height="6" rx="3" fill="#172336"/>
+                <rect x="250" y="68" width="40" height="20" rx="3" fill="#2a1626"/>
+                <rect x="254" y="72" width="14" height="8" fill="#fb7185" opacity=".8"/>
+                <rect x="146" y="98" width="154" height="26" rx="6" fill="#101b2e" stroke="#243044"/>
+                <text x="154" y="114" fill="#5eead4" font-size="9" font-family="DM Mono, monospace">verify_page · PASS</text>
+                <text x="10" y="94" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">capture_page</text>
+                <text x="10" y="112" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">verify_page</text>
+                <text x="10" y="130" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">diff_images</text>
+              </svg>
+            </div>
+            <h3>visualqa-mcp</h3>
+            <p class="work-summary">MCP server that lets coding agents capture a page, diff it against a baseline, and verify their own UI changes.</p>
+            <p class="work-metric"><strong>3</strong> MCP tools · workspace-capped</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/visualqa-mcp/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/visualqa-mcp">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> Coding agents cannot see the interface they just changed, so layout regressions reach review.<br /><strong>Technical details:</strong> Stdio MCP server with capture_page, verify_page, and diff_images, built on Playwright and pngtool, with workspace-only paths, host allowlisting, and screenshot size caps.</p>
+            </details>
+          </li>
+
+          <li class="work-card">
+            <p class="work-cat">API Quality · OpenAPI</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="10" y="14" width="150" height="56" rx="10" fill="#0c1627" stroke="#243044"/>
+                <text x="22" y="34" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">GET /users/42</text>
+                <rect x="22" y="42" width="60" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+                <rect x="22" y="54" width="100" height="5" rx="2.5" fill="#334155"/>
+                <path d="M168 42h18m-4-4 4 4-4 4" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="194" y="14" width="116" height="56" rx="10" fill="#101b2e" stroke="#243044"/>
+                <text x="204" y="34" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">openapi.yaml</text>
+                <rect x="204" y="42" width="52" height="6" rx="3" fill="#8b5cf6" opacity=".8"/>
+                <rect x="204" y="54" width="84" height="5" rx="2.5" fill="#334155"/>
+                <rect x="10" y="88" width="150" height="48" rx="10" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".45"/>
+                <text x="22" y="108" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">200 · schema ok</text>
+                <text x="22" y="124" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">documented endpoint</text>
+                <rect x="172" y="88" width="138" height="48" rx="10" fill="#101b2e" stroke="#fb7185" stroke-opacity=".55"/>
+                <text x="184" y="108" fill="#fb7185" font-size="10" font-family="DM Mono, monospace">500 undocumented</text>
+                <text x="184" y="124" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">$.role enum drift</text>
+              </svg>
+            </div>
+            <h3>contractcheck</h3>
+            <p class="work-summary">Checks real browser traffic against an OpenAPI 3.x spec and flags undocumented endpoints, undeclared statuses, and schema drift.</p>
+            <p class="work-metric"><strong>3</strong> violation rules · HAR + native traffic</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/contractcheck/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/contractcheck">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> API docs drift from what endpoints really return, and the mismatch is found by clients.<br /><strong>Technical details:</strong> Records XHR, fetch, and document responses with Playwright (or reads HAR files), matches paths to OpenAPI templates, validates JSON responses against the schema subset, and reports violations with counts when they repeat.</p>
+            </details>
+          </li>
+
+          <li class="work-card">
+            <p class="work-cat">CI/CD · Repository Hygiene</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="10" y="14" width="184" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+                <text x="22" y="32" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">.github/workflows/ci.yml</text>
+                <rect x="22" y="42" width="160" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+                <g fill="none" stroke="#5eead4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m28 49 3 3 6-6"/></g>
+                <text x="44" y="56" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">permissions: contents: read</text>
+                <rect x="22" y="70" width="160" height="22" rx="5" fill="#1e1528" stroke="#fb7185" stroke-opacity=".5"/>
+                <circle cx="34" cy="81" r="3" fill="#fb7185"/>
+                <text x="44" y="84" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">uses: actions/checkout@v7</text>
+                <rect x="22" y="98" width="160" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+                <circle cx="34" cy="109" r="3" fill="#06b6d4"/>
+                <text x="44" y="112" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">timeout-minutes: 10</text>
+                <text x="206" y="34" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">18 RULES</text>
+                <rect x="206" y="44" width="102" height="24" rx="6" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".5"/>
+                <text x="214" y="60" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">scan · local</text>
+                <rect x="206" y="76" width="102" height="24" rx="6" fill="#101b2e" stroke="#243044"/>
+                <text x="214" y="92" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">audit · GitHub</text>
+                <rect x="206" y="108" width="102" height="24" rx="6" fill="#101b2e" stroke="#243044"/>
+                <text x="214" y="124" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">report.md</text>
+              </svg>
+            </div>
+            <h3>ci-audit</h3>
+            <p class="work-summary">Lints GitHub Actions workflows and audits repository settings for security and reliability gaps.</p>
+            <p class="work-metric"><strong>18</strong> rules · local + GitHub API</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/ci-audit/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/ci-audit">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> Workflow permissions, unpinned actions, missing timeouts, and unprotected branches creep in over time.<br /><strong>Technical details:</strong> YAML workflow linter for unpinned actions, permissions, timeouts, concurrency, script injection, and pull_request_target; GitHub API audit for branch protection, Actions permissions, Dependabot alerts, and secret scanning.</p>
+            </details>
+          </li>
+
+          <li class="work-card">
+            <p class="work-cat">Internationalisation · QA</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="10" y="14" width="136" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+                <text x="22" y="32" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">en.json</text>
+                <rect x="22" y="42" width="112" height="18" rx="4" fill="#101b2e"/>
+                <text x="30" y="54" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">nav.home</text>
+                <rect x="22" y="66" width="112" height="18" rx="4" fill="#101b2e"/>
+                <text x="30" y="78" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">cart.items  {count}</text>
+                <rect x="22" y="90" width="112" height="18" rx="4" fill="#101b2e"/>
+                <text x="30" y="102" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">greet  {{name}}</text>
+                <rect x="22" y="114" width="112" height="18" rx="4" fill="#101b2e"/>
+                <text x="30" y="126" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">file.copied  %d</text>
+                <path d="M152 75h14m-4-4 4 4-4 4" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="174" y="14" width="136" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+                <text x="186" y="32" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">fr.json</text>
+                <rect x="186" y="42" width="112" height="18" rx="4" fill="#101b2e"/>
+                <text x="194" y="54" fill="#5eead4" font-size="9" font-family="DM Mono, monospace">nav.home</text>
+                <circle cx="288" cy="51" r="2.5" fill="#2dd4bf"/>
+                <rect x="186" y="66" width="112" height="18" rx="4" fill="#1e1528" stroke="#fb7185" stroke-opacity=".5"/>
+                <text x="194" y="78" fill="#fda4af" font-size="9" font-family="DM Mono, monospace">cart.items  {n}</text>
+                <rect x="186" y="90" width="112" height="18" rx="4" fill="#101b2e"/>
+                <text x="194" y="102" fill="#5eead4" font-size="9" font-family="DM Mono, monospace">pseudo.json</text>
+                <rect x="186" y="114" width="112" height="18" rx="4" fill="#1e1528" stroke="#fb7185" stroke-opacity=".5"/>
+                <text x="194" y="126" fill="#fda4af" font-size="9" font-family="DM Mono, monospace">missing key</text>
+              </svg>
+            </div>
+            <h3>localecheck</h3>
+            <p class="work-summary">Compares translation catalogs, catches placeholder drift, and generates a pseudo-localised catalog for layout tests.</p>
+            <p class="work-metric"><strong>7</strong> rules · pseudo locale</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/localecheck/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/localecheck">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> Missing keys and placeholder mismatches reach users in every language except the one tested.<br /><strong>Technical details:</strong> Flattens nested locale JSON, compares catalogs against a base locale, checks placeholder styles ({{name}}, {name}, printf), scans source for t() key usage, and builds a pseudo-localised catalog that preserves placeholders.</p>
+            </details>
+          </li>
+
+          <li class="work-card">
+            <p class="work-cat">Design Tokens · Contrast</p>
+            <div class="work-visual" aria-hidden="true">
+              <svg viewBox="0 0 320 150" focusable="false">
+                <rect x="12" y="16" width="140" height="118" rx="10" fill="#0c1627" stroke="#243044"/>
+                <text x="24" y="34" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">tokens.json</text>
+                <rect x="24" y="44" width="116" height="18" rx="4" fill="#101b2e"/>
+                <text x="32" y="56" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">color.text</text>
+                <rect x="24" y="68" width="116" height="18" rx="4" fill="#101b2e"/>
+                <text x="32" y="80" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">color.bg</text>
+                <rect x="24" y="92" width="116" height="18" rx="4" fill="#101b2e"/>
+                <text x="32" y="104" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">color.surface</text>
+                <rect x="168" y="16" width="140" height="118" rx="10" fill="#101b2e" stroke="#243044"/>
+                <rect x="180" y="30" width="116" height="46" rx="6" fill="#080d17" stroke="#243044"/>
+                <text x="192" y="58" fill="#f8fafc" font-size="14" font-family="Manrope, sans-serif" font-weight="700">Aa</text>
+                <text x="286" y="58" text-anchor="end" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">WCAG AA</text>
+                <text x="180" y="94" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">contrast pairs</text>
+                <rect x="180" y="104" width="116" height="14" rx="7" fill="#132038"/>
+                <rect x="180" y="104" width="88" height="14" rx="7" fill="#2dd4bf"/>
+              </svg>
+            </div>
+            <h3>tokencheck</h3>
+            <p class="work-summary">Validates design token aliases, catches CSS custom property drift, flags unused tokens, and tests WCAG contrast pairs.</p>
+            <p class="work-metric"><strong>7</strong> rules · <strong>0</strong> runtime deps</p>
+            <div class="card-links">
+              <a class="pill-link primary-link" href="./projects/tokencheck/">View project <span aria-hidden="true">→</span></a>
+              <a class="pill-link" href="https://github.com/logismikolabs/tokencheck">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+            <details class="work-more">
+              <summary>Problem &amp; technical details</summary>
+              <p class="work-meta"><strong>Problem addressed:</strong> Token files, CSS custom properties, and real contrast drift apart as a design system grows.<br /><strong>Technical details:</strong> Resolves DTCG and plain JSON tokens with {alias} references, maps token paths to CSS custom properties, checks declarations and var() usage, and measures contrast with WCAG 2.x math.</p>
+            </details>
+          </li>
         </ul>
       </div>
     </section>
@@ -808,6 +1072,13 @@
             <li><a href="./projects/screencap/">screencap</a></li>
             <li><a href="./projects/screencheck/">screencheck</a></li>
             <li><a href="./projects/pngtool/">pngtool</a></li>
+            <li><a href="./projects/promptcheck/">promptcheck</a></li>
+            <li><a href="./projects/a11ycheck/">a11ycheck</a></li>
+            <li><a href="./projects/visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="./projects/contractcheck/">contractcheck</a></li>
+            <li><a href="./projects/ci-audit/">ci-audit</a></li>
+            <li><a href="./projects/localecheck/">localecheck</a></li>
+            <li><a href="./projects/tokencheck/">tokencheck</a></li>
           </ul>
         </div>
         <div>

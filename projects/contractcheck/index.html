@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>contractcheck | Logismiko Labs</title>
+  <meta name="description" content="API contract checks driven by real browser traffic: record responses, match them against an OpenAPI 3.x spec, and flag undocumented endpoints, undeclared status codes, and schema drift." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/contractcheck/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "contractcheck", "item": "https://logismikolabs.com/projects/contractcheck/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">API Quality · OpenAPI</p>
+          <h1>contractcheck</h1>
+          <p class="project-lede">Checks real browser traffic against an OpenAPI 3.x spec and flags undocumented endpoints, undeclared status codes, and response schema drift.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/contractcheck">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/contractcheck#readme">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="10" y="14" width="150" height="56" rx="10" fill="#0c1627" stroke="#243044"/>
+            <text x="22" y="34" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">GET /users/42</text>
+            <rect x="22" y="42" width="60" height="6" rx="3" fill="#2dd4bf" opacity=".8"/>
+            <rect x="22" y="54" width="100" height="5" rx="2.5" fill="#334155"/>
+            <path d="M168 42h18m-4-4 4 4-4 4" stroke="#5eead4" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="194" y="14" width="116" height="56" rx="10" fill="#101b2e" stroke="#243044"/>
+            <text x="204" y="34" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">openapi.yaml</text>
+            <rect x="204" y="42" width="52" height="6" rx="3" fill="#8b5cf6" opacity=".8"/>
+            <rect x="204" y="54" width="84" height="5" rx="2.5" fill="#334155"/>
+            <rect x="10" y="88" width="150" height="48" rx="10" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".45"/>
+            <text x="22" y="108" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">200 · schema ok</text>
+            <text x="22" y="124" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">documented endpoint</text>
+            <rect x="172" y="88" width="138" height="48" rx="10" fill="#101b2e" stroke="#fb7185" stroke-opacity=".55"/>
+            <text x="184" y="108" fill="#fb7185" font-size="10" font-family="DM Mono, monospace">500 undocumented</text>
+            <text x="184" y="124" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">$.role enum drift</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>3</b><span>Violation rules</span></li>
+        <li><b>2</b><span>Traffic formats (native + HAR)</span></li>
+        <li><b>1</b><span>OpenAPI 3.x spec</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>API documentation drifts from what endpoints really return. A field turns nullable, an enum gains a value, a new status code appears, and the mismatch is found by clients rather than in CI.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>Check what the application actually sends and receives in a browser against the spec you already maintain, without writing request tests by hand.</p>
+        <ul>
+          <li>record drives Chromium through one or more URLs and stores XHR, fetch, and document responses, including JSON bodies</li>
+          <li>Imports HAR 1.2 files exported from browser devtools as an alternative to recording</li>
+          <li>Matches each request path to OpenAPI path templates segment by segment, preferring exact templates and fewer parameters</li>
+          <li>Looks up declared status codes as exact, then NXX ranges, then default, and reports undocumented endpoints and statuses</li>
+          <li>Validates JSON response bodies against the schema subset OpenAPI uses most, including local $ref values, required fields, enums, array items, and additionalProperties: false</li>
+          <li>De-duplicates repeated violations and writes a Markdown report and JSON results</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>OpenAPI 3.x only; Swagger 2.0 documents are rejected with a clear message. Responses are validated, not request bodies. Only JSON responses are schema-checked, and the validator ignores format, pattern, discriminators, and conditional keywords rather than guessing at them.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/technical-spec.html">The technical spec</a> and <a href="../../writing/architecture-review-checklist.html">The architecture review checklist</a> for how contracts fit into planning and review.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/contractcheck">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="/services/#web-development">Web development services <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>

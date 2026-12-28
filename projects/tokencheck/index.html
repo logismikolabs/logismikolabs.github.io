@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>tokencheck | Logismiko Labs</title>
+  <meta name="description" content="Design-token and contrast checks for CI: validate aliases, catch CSS custom property drift, flag unused tokens, and test WCAG contrast pairs." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/tokencheck/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "tokencheck", "item": "https://logismikolabs.com/projects/tokencheck/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">Design Tokens · Contrast</p>
+          <h1>tokencheck</h1>
+          <p class="project-lede">Validates design token aliases, catches CSS custom property drift, flags unused tokens, and measures WCAG contrast pairs.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/tokencheck">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="https://github.com/logismikolabs/tokencheck#readme">Read the docs <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="12" y="16" width="140" height="118" rx="10" fill="#0c1627" stroke="#243044"/>
+            <text x="24" y="34" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">tokens.json</text>
+            <rect x="24" y="44" width="116" height="18" rx="4" fill="#101b2e"/>
+            <text x="32" y="56" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">color.text</text>
+            <rect x="24" y="68" width="116" height="18" rx="4" fill="#101b2e"/>
+            <text x="32" y="80" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">color.bg</text>
+            <rect x="24" y="92" width="116" height="18" rx="4" fill="#101b2e"/>
+            <text x="32" y="104" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">color.surface</text>
+            <rect x="168" y="16" width="140" height="118" rx="10" fill="#101b2e" stroke="#243044"/>
+            <rect x="180" y="30" width="116" height="46" rx="6" fill="#080d17" stroke="#243044"/>
+            <text x="192" y="58" fill="#f8fafc" font-size="14" font-family="Manrope, sans-serif" font-weight="700">Aa</text>
+            <text x="286" y="58" text-anchor="end" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">WCAG AA</text>
+            <text x="180" y="94" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">contrast pairs</text>
+            <rect x="180" y="104" width="116" height="14" rx="7" fill="#132038"/>
+            <rect x="180" y="104" width="88" height="14" rx="7" fill="#2dd4bf"/>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>7</b><span>Rules</span></li>
+        <li><b>2</b><span>Token formats (DTCG + plain JSON)</span></li>
+        <li><b>0</b><span>Runtime dependencies</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Token files, CSS custom properties, and the contrast values users actually see drift apart as a design system grows. A renamed token leaves a dead CSS variable behind, a muted text colour fails AA after a theme tweak, and nobody notices until a review or an accessibility audit.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>A zero-dependency TypeScript CLI and library that treats tokens, CSS, and contrast as one checkable surface.</p>
+        <ul>
+          <li>Reads W3C Design Tokens ($value and $type) and plain nested JSON token files</li>
+          <li>Resolves {alias} references and reports unknown targets and cycles</li>
+          <li>Maps each token path to a kebab-case CSS custom property (color.text.primary becomes --color-text-primary)</li>
+          <li>Reports tokens missing from the stylesheet, custom properties that no token defines, and tokens unused by var() references or aliases when --usage is passed</li>
+          <li>Measures foreground and background pairs against WCAG 2.x contrast minimums, compositing translucent backgrounds over white and translucent text over the background</li>
+          <li>Parses hex (3, 4, 6, and 8 digits), rgb()/rgba(), and hsl()/hsla() with comma or space syntax</li>
+          <li>Terminal output, Markdown report, JSON results, exit codes, and a one-off contrast helper command</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>Named colours, color-mix(), gradients, and oklch() are reported as unsupported rather than guessed. The CSS scan is textual, so comments are not stripped and declarations inside @media blocks are read like any other. Unused-token detection follows var() references and aliases only; tokens imported in TypeScript are not traced.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Read <a href="../../writing/web-design-system-zero-dependencies.html">The zero-dependency web design system</a> and <a href="../../writing/visual-testing-dark-mode.html">Visual testing dark mode</a> for the token system and contrast practice this tool supports.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/tokencheck">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="../../projects/web-design-system/">Web Design System <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+</body>
+</html>
