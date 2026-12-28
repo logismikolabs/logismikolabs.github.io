@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobile engineering notes | Logismiko Labs</title>
+  <meta name="description" content="Engineering notes on mobile app delivery size, cold start, store review, over-the-air updates, deep links, and battery and data budgets for iOS and Android." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/topics/mobile/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Mobile engineering notes | Logismiko Labs" />
+  <meta property="og:description" content="Engineering notes on mobile app delivery size, cold start, store review, over-the-air updates, deep links, and battery and data budgets for iOS and Android." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/topics/mobile/" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: measured tools for shipping software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Mobile engineering notes | Logismiko Labs" />
+  <meta name="twitter:description" content="Engineering notes on mobile app delivery size, cold start, store review, over-the-air updates, deep links, and battery and data budgets for iOS and Android." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: measured tools for shipping software" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:determiner" content="" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/writing/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://logismikolabs.com/writing/" },
+      { "@type": "ListItem", "position": 3, "name": "Mobile engineering", "item": "https://logismikolabs.com/writing/topics/mobile/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="/#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#process">Process</a>
+        <a href="/writing/" aria-current="page">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="/#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <header class="archive-hero">
+          <p class="post-context">Logismiko Labs · Writing · Topic</p>
+          <h1>Mobile engineering</h1>
+          <p class="lede">Cross-platform stack choice, delivery size, cold start, store review, over-the-air updates, deep links, and battery and data budgets for iOS and Android apps.</p>
+          <p class="archive-meta"><span>9 notes</span></p>
+        </header>
+
+        <ol class="topic-list">
+          <li class="topic-item">
+            <h2><a href="/writing/flutter-vs-expo-vs-capacitor.html">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-22">December 22, 2026</time><span>5 min read</span></p>
+            <p class="topic-summary">Store delivery size, cold start, native access, team fit, and store rules compared as decision criteria.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/why-is-my-app-40mb.html">Why is my app 40 MB? What actually ships in an Android AAB and an iOS IPA</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-22">December 22, 2026</time><span>4 min read</span></p>
+            <p class="topic-summary">The four sizes teams confuse, what users actually download, and the usual suspects to cut first.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/app-store-rejection-reasons.html">Google Play and App Store rejection reasons, and the fix for each</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-22">December 22, 2026</time><span>5 min read</span></p>
+            <p class="topic-summary">The rejection categories that catch most submissions, from launch crashes and privacy declarations to payments.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/cold-start-budgets.html">Cold start budgets: what 2.5 s looks like on a budget phone</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-22">December 22, 2026</time><span>5 min read</span></p>
+            <p class="topic-summary">What counts as cold start, how to measure it honestly per stack, and where startup time actually goes.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/mobile-budgets.html">Budgets a store delivery size can actually meet</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-15">December 15, 2026</time><span>2 min read</span></p>
+            <p class="topic-summary">Universal mobile budgets, piloted versus draft stack tracks, and the calculator that turns them into quality gates.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/ota-updates-that-fit-a-budget.html">Over-the-air updates that fit a size budget</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-23">December 23, 2026</time><span>6 min read</span></p>
+            <p class="topic-summary">What ships over the air per stack, what store rules allow, and the rollout and revert process the update channel needs.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/deep-links-that-survive-production.html">Deep links that survive production</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-23">December 23, 2026</time><span>5 min read</span></p>
+            <p class="topic-summary">App Links and Universal Links verification, the silent fallback failures, and the test matrix that keeps links working.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/battery-and-data-budgets.html">Battery and data budgets: the mobile costs after cold start</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-23">December 23, 2026</time><span>5 min read</span></p>
+            <p class="topic-summary">Wake time, background work, and data per session: budgets for what users feel in week two, and how to measure each.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/what-a-store-re-review-costs.html">What a store re-review costs your launch</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-23">December 23, 2026</time><span>5 min read</span></p>
+            <p class="topic-summary">Review timelines, the re-review loop, and how one rejected submission compounds into weeks on the critical path.</p>
+          </li>
+        </ol>
+
+        <p class="topic-back"><a class="back-link" href="/writing/">← All writing notes</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> ·
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

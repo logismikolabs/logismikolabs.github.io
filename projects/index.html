@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio Projects: Open-Source Tools and Standards | Logismiko Labs</title>
+  <meta name="description" content="Every open-source studio project from Logismiko Labs in one place: AI evaluation, accessibility, visual QA, API contracts, CI, localisation, design-token, mobile, and web tools, filterable by category." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="/styles.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Studio Projects: Open-Source Tools and Standards" />
+  <meta property="og:description" content="Every open-source studio project from Logismiko Labs in one place, filterable by category, with links to details, live docs, and GitHub." />
+  <meta property="og:url" content="https://logismikolabs.com/projects/" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: measured tools for shipping software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Studio Projects: Open-Source Tools and Standards" />
+  <meta name="twitter:description" content="Every open-source studio project from Logismiko Labs in one place, filterable by category." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: measured tools for shipping software" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:large" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Studio projects", "item": "https://logismikolabs.com/projects/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="/">
+        <img src="/favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="/projects/" aria-current="page">Work</a>
+        <a href="/services/">Services</a>
+        <a href="/#process">Process</a>
+        <a href="/writing/">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="/#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="svc-hero">
+      <div class="container">
+        <p class="svc-kicker">Logismiko Labs · Studio projects</p>
+        <h1>Tools we <em>ship.</em></h1>
+        <p class="sub">Every open-source standard, CLI, and library we build in the open, in one place. These are the studio's own public projects rather than client case studies, and each links to its details, live docs, and GitHub repository. Need help applying them to a product? <a href="/services/">See our services</a>.</p>
+        <p class="proj-count">12 studio projects</p>
+      </div>
+    </div>
+
+    <div class="container proj-index">
+      <div class="filter-bar" id="project-filter" role="group" aria-label="Filter projects by category">
+        <button type="button" class="filter-chip" data-category="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-chip" data-category="ai" aria-pressed="false">AI</button>
+        <button type="button" class="filter-chip" data-category="web" aria-pressed="false">Web</button>
+        <button type="button" class="filter-chip" data-category="mobile" aria-pressed="false">Mobile</button>
+        <button type="button" class="filter-chip" data-category="visual-qa" aria-pressed="false">Visual QA</button>
+        <button type="button" class="filter-chip" data-category="accessibility" aria-pressed="false">Accessibility</button>
+        <button type="button" class="filter-chip" data-category="api" aria-pressed="false">API</button>
+        <button type="button" class="filter-chip" data-category="ci-cd" aria-pressed="false">CI/CD</button>
+        <button type="button" class="filter-chip" data-category="localisation" aria-pressed="false">Localisation</button>
+        <button type="button" class="filter-chip" data-category="design-tokens" aria-pressed="false">Design tokens</button>
+        <p class="filter-count" id="project-filter-count" aria-live="polite">Showing all 12 projects</p>
+      </div>
+
+      <ul class="proj-grid" id="project-grid">
+        <li class="proj-card" data-category="mobile">
+          <p class="proj-cat">Mobile · Standards &amp; CI</p>
+          <h2>Mobile Engineering Standards</h2>
+          <p class="proj-summary">Measurable production standards for Android and iOS apps across five stack tracks.</p>
+          <p class="work-metric"><strong>15 MB / 25 MB</strong> delivery tiers</p>
+          <p class="proj-links">
+            <a href="/projects/mobile-engineering-standards/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/mobile-engineering-standards/" aria-label="Mobile Engineering Standards live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/mobile-engineering-standards" aria-label="Mobile Engineering Standards on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="web">
+          <p class="proj-cat">Web · Design System</p>
+          <h2>Web Design System</h2>
+          <p class="proj-summary">Framework-free Custom Elements on shared brand tokens, with no consumer build step.</p>
+          <p class="work-metric"><strong>180</strong> components · <strong>0</strong> runtime deps</p>
+          <p class="proj-links">
+            <a href="/projects/web-design-system/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/web-design-system/" aria-label="Web Design System live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/web-design-system" aria-label="Web Design System on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="visual-qa">
+          <p class="proj-cat">QA Automation · Playwright</p>
+          <h2>screencap</h2>
+          <p class="proj-summary">Auto-discovers routes and captures screenshots across desktop, tablet, and mobile.</p>
+          <p class="work-metric"><strong>26 pages</strong> in <strong>7.69 s</strong></p>
+          <p class="proj-links">
+            <a href="/projects/screencap/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/screencap/" aria-label="screencap live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/screencap" aria-label="screencap on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="visual-qa">
+          <p class="proj-cat">Visual QA · AI &amp; Heuristics</p>
+          <h2>screencheck</h2>
+          <p class="proj-summary">Automated visual QA combining screenshot capture, heuristics, pixel diffing, and Vision LLMs.</p>
+          <p class="work-metric"><strong>0 keys</strong> for local heuristics</p>
+          <p class="proj-links">
+            <a href="/projects/screencheck/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/screencheck/" aria-label="screencheck live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/screencheck" aria-label="screencheck on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="visual-qa">
+          <p class="proj-cat">Image Tooling · Zero Dependencies</p>
+          <h2>pngtool</h2>
+          <p class="proj-summary">Pure-Node PNG decode and encode, perceptual dHash, pixel diffing, and tiling.</p>
+          <p class="work-metric"><strong>0</strong> external dependencies</p>
+          <p class="proj-links">
+            <a href="/projects/pngtool/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/pngtool/" aria-label="pngtool live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/pngtool" aria-label="pngtool on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="ai">
+          <p class="proj-cat">AI Engineering · LLM Testing</p>
+          <h2>promptcheck</h2>
+          <p class="proj-summary">Regression tests and cost, token, and latency budgets for LLM features, with record and replay cassettes.</p>
+          <p class="work-metric"><strong>8</strong> checks · <strong>0</strong> runtime deps</p>
+          <p class="proj-links">
+            <a href="/projects/promptcheck/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/promptcheck/" aria-label="promptcheck live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/promptcheck" aria-label="promptcheck on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="accessibility">
+          <p class="proj-cat">Accessibility · CI Gate</p>
+          <h2>a11ycheck</h2>
+          <p class="proj-summary">Crawls pages with Playwright, runs twelve local accessibility checks, and fails only on new violations against a baseline.</p>
+          <p class="work-metric"><strong>12</strong> checks · <strong>0</strong> API keys</p>
+          <p class="proj-links">
+            <a href="/projects/a11ycheck/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/a11ycheck/" aria-label="a11ycheck live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/a11ycheck" aria-label="a11ycheck on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="ai">
+          <p class="proj-cat">Agent Tooling · MCP</p>
+          <h2>visualqa-mcp</h2>
+          <p class="proj-summary">MCP server that lets coding agents capture a page, diff it against a baseline, and verify their own UI changes.</p>
+          <p class="work-metric"><strong>3</strong> MCP tools · workspace-capped</p>
+          <p class="proj-links">
+            <a href="/projects/visualqa-mcp/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/visualqa-mcp/" aria-label="visualqa-mcp live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/visualqa-mcp" aria-label="visualqa-mcp on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="api">
+          <p class="proj-cat">API Quality · OpenAPI</p>
+          <h2>contractcheck</h2>
+          <p class="proj-summary">Checks real browser traffic against an OpenAPI 3.x spec and flags undocumented endpoints, undeclared statuses, and schema drift.</p>
+          <p class="work-metric"><strong>3</strong> violation rules · HAR + native traffic</p>
+          <p class="proj-links">
+            <a href="/projects/contractcheck/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/contractcheck/" aria-label="contractcheck live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/contractcheck" aria-label="contractcheck on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="ci-cd">
+          <p class="proj-cat">CI/CD · Repository Hygiene</p>
+          <h2>ci-audit</h2>
+          <p class="proj-summary">Lints GitHub Actions workflows and audits repository settings for security and reliability gaps.</p>
+          <p class="work-metric"><strong>18</strong> rules · local + GitHub API</p>
+          <p class="proj-links">
+            <a href="/projects/ci-audit/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/ci-audit/" aria-label="ci-audit live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/ci-audit" aria-label="ci-audit on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="localisation">
+          <p class="proj-cat">Internationalisation · QA</p>
+          <h2>localecheck</h2>
+          <p class="proj-summary">Compares translation catalogs, catches placeholder drift, and generates a pseudo-localised catalog for layout tests.</p>
+          <p class="work-metric"><strong>7</strong> rules · pseudo locale</p>
+          <p class="proj-links">
+            <a href="/projects/localecheck/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/localecheck/" aria-label="localecheck live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/localecheck" aria-label="localecheck on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+        <li class="proj-card" data-category="design-tokens">
+          <p class="proj-cat">Design Tokens · Contrast</p>
+          <h2>tokencheck</h2>
+          <p class="proj-summary">Validates design token aliases, catches CSS custom property drift, flags unused tokens, and tests WCAG contrast pairs.</p>
+          <p class="work-metric"><strong>7</strong> rules · <strong>0</strong> runtime deps</p>
+          <p class="proj-links">
+            <a href="/projects/tokencheck/">Project details <span aria-hidden="true">→</span></a>
+            <a href="https://logismikolabs.com/tokencheck/" aria-label="tokencheck live docs">Docs <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/logismikolabs/tokencheck" aria-label="tokencheck on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+          </p>
+        </li>
+      </ul>
+
+      <p class="proj-empty" id="projects-empty" hidden></p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+          <p><a href="/accessibility/">Accessibility statement</a></p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=AI%20engineering%20enquiry">AI Engineering</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Web%20application%20enquiry">Web Application Development</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Mobile Application Development</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Technical%20consulting%20enquiry">Product Engineering &amp; Consulting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="/projects/mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="/projects/web-design-system/">Web Design System</a></li>
+            <li><a href="/projects/screencap/">screencap</a></li>
+            <li><a href="/projects/screencheck/">screencheck</a></li>
+            <li><a href="/projects/pngtool/">pngtool</a></li>
+            <li><a href="/projects/promptcheck/">promptcheck</a></li>
+            <li><a href="/projects/a11ycheck/">a11ycheck</a></li>
+            <li><a href="/projects/visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="/projects/contractcheck/">contractcheck</a></li>
+            <li><a href="/projects/ci-audit/">ci-audit</a></li>
+            <li><a href="/projects/localecheck/">localecheck</a></li>
+            <li><a href="/projects/tokencheck/">tokencheck</a></li>
+            <li><a href="/projects/">All studio projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/logismikolabs/">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var bar = document.getElementById('project-filter');
+      if (!bar) return;
+      var chips = Array.prototype.slice.call(bar.querySelectorAll('.filter-chip'));
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.proj-card[data-category]'));
+      var count = document.getElementById('project-filter-count');
+      var empty = document.getElementById('projects-empty');
+      var labels = {
+        ai: 'AI',
+        web: 'Web',
+        mobile: 'Mobile',
+        'visual-qa': 'Visual QA',
+        accessibility: 'Accessibility',
+        api: 'API',
+        'ci-cd': 'CI/CD',
+        localisation: 'Localisation',
+        'design-tokens': 'Design tokens'
+      };
+      var total = cards.length;
+      var category = 'all';
+
+      function apply(push) {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = category === 'all' || card.getAttribute('data-category') === category;
+          card.hidden = !match;
+          if (match) shown++;
+        });
+        chips.forEach(function (chip) {
+          chip.setAttribute('aria-pressed', chip.getAttribute('data-category') === category ? 'true' : 'false');
+        });
+        if (count) {
+          count.textContent = 'Showing ' + (category === 'all' ? 'all ' + total : shown + ' of ' + total) +
+            ' projects' + (category !== 'all' ? ' · ' + labels[category] : '');
+        }
+        if (empty) {
+          if (shown === 0 && category !== 'all') {
+            empty.hidden = false;
+            empty.textContent = 'No projects in ' + labels[category] + ' yet. Choose All to see every project.';
+          } else {
+            empty.hidden = true;
+          }
+        }
+        if (push !== false && history.replaceState) {
+          history.replaceState(null, '', location.pathname + (category !== 'all' ? '?category=' + category : '') + location.hash);
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener('click', function () { category = chip.getAttribute('data-category'); apply(); });
+      });
+
+      var initial = null;
+      try {
+        initial = new URLSearchParams(window.location.search).get('category');
+      } catch (err) { initial = null; }
+      if (initial && labels[initial]) category = initial;
+      if (category !== 'all') apply(false);
+    })();
+  </script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

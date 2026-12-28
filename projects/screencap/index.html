@@ -32,6 +32,11 @@
         <img src="../../favicon.svg" alt="" width="26" height="26" />
         <span>Logismiko Labs</span>
       </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-btn">
         <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
@@ -122,6 +127,7 @@
             <span>Logismiko Labs</span>
           </a>
           <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+          <p><a href="/accessibility/">Accessibility statement</a></p>
         </div>
         <div>
           <h3>Studio Projects</h3>
@@ -138,6 +144,7 @@
             <li><a href="../ci-audit/">ci-audit</a></li>
             <li><a href="../localecheck/">localecheck</a></li>
             <li><a href="../tokencheck/">tokencheck</a></li>
+            <li><a href="../">All studio projects</a></li>
           </ul>
         </div>
         <div>
@@ -174,5 +181,6 @@
       });
     })();
   </script>
+  <script src="/quicknav.js" defer></script>
 </body>
 </html>

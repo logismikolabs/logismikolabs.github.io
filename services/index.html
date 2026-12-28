@@ -74,6 +74,11 @@
         <img src="/favicon.svg" alt="" width="26" height="26" />
         <span>Logismiko Labs</span>
       </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-btn">
         <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
@@ -95,7 +100,7 @@
       <div class="container">
         <p class="svc-kicker">Logismiko Labs · Services</p>
         <h1>What we <em>build.</em></h1>
-        <p class="sub">Four focused ways we help startups and businesses ship reliable software, from early MVPs to production systems. Written scope before code, direct contact with engineers, and verified quality on every release.</p>
+        <p class="sub">Four focused ways we help startups and businesses ship reliable software, from early MVPs to production systems. Written scope before code, direct contact with engineers, and verified quality on every release. Each engagement is backed by tools we build and ship in the open: <a href="/projects/">browse the studio projects</a>.</p>
       </div>
     </div>
 
@@ -145,6 +150,15 @@
                 <li><span class="svc-when">Ongoing</span> Monitoring, model routing, and re-evaluation as usage grows</li>
               </ol>
             </div>
+            <div class="svc-evidence">
+              <p class="svc-label">Open-source evidence</p>
+              <ul class="svc-evidence-list">
+                <li><a href="/projects/promptcheck/">promptcheck</a> <span>eval cases, record/replay cassettes and cost budgets for LLM features in CI</span></li>
+                <li><a href="/writing/evaluating-ai-features.html">How to evaluate an AI feature before shipping it</a></li>
+                <li><a href="/writing/rag-in-production.html">RAG in production: chunking, retrieval, and cost per answer</a></li>
+                <li><a href="/writing/ai-agent-architecture.html">AI agent architecture: tools, guardrails, and the human in the loop</a></li>
+              </ul>
+            </div>
             <a class="svc-cta" href="/?service=ai-engineering#contact">Discuss this service <span aria-hidden="true">→</span></a>
           </section>
 
@@ -184,6 +198,17 @@
                 <li><span class="svc-when">Weeks 3–8</span> Feature builds shipping in weekly releases with visual QA in CI</li>
                 <li><span class="svc-when">Ongoing</span> Release checks, documentation, and handover your team can run</li>
               </ol>
+            </div>
+            <div class="svc-evidence">
+              <p class="svc-label">Open-source evidence</p>
+              <ul class="svc-evidence-list">
+                <li><a href="/projects/tokencheck/">tokencheck</a> <span>design-token aliases, CSS custom property drift and WCAG contrast pairs in CI</span></li>
+                <li><a href="/projects/a11ycheck/">a11ycheck</a> <span>accessibility regression gate: twelve checks and baseline diffing</span></li>
+                <li><a href="/projects/visualqa-mcp/">visualqa-mcp</a> <span>screenshot and diff pages so an agent verifies its own UI changes</span></li>
+                <li><a href="/projects/contractcheck/">contractcheck</a> <span>OpenAPI checks against traffic recorded from a real browser</span></li>
+                <li><a href="/writing/web-design-system-zero-dependencies.html">180 components, zero dependencies: a framework-free design system</a></li>
+                <li><a href="/writing/playwright-visual-regression.html">Visual regression testing with Playwright and GitHub Actions</a></li>
+              </ul>
             </div>
             <a class="svc-cta" href="/?service=web-development#contact">Discuss this service <span aria-hidden="true">→</span></a>
           </section>
@@ -225,6 +250,16 @@
                 <li><span class="svc-when">Ongoing</span> OTA update channel and re-review process that fits the budget</li>
               </ol>
             </div>
+            <div class="svc-evidence">
+              <p class="svc-label">Open-source evidence</p>
+              <ul class="svc-evidence-list">
+                <li><a href="/projects/a11ycheck/">a11ycheck</a> <span>touch-target, label and contrast checks run at a mobile viewport</span></li>
+                <li><a href="/projects/visualqa-mcp/">visualqa-mcp</a> <span>page captures and baseline diffs for layout regressions between releases</span></li>
+                <li><a href="/projects/localecheck/">localecheck</a> <span>translation catalog QA and pseudo-localisation before layout overflow</span></li>
+                <li><a href="/writing/flutter-vs-expo-vs-capacitor.html">Flutter vs Expo vs Capacitor: how we choose a cross-platform stack</a></li>
+                <li><a href="/writing/cold-start-budgets.html">Cold start budgets: what 2.5 s looks like on a budget phone</a></li>
+              </ul>
+            </div>
             <a class="svc-cta" href="/?service=mobile-development#contact">Discuss this service <span aria-hidden="true">→</span></a>
           </section>
 
@@ -261,6 +296,16 @@
                 <li><span class="svc-when">Ongoing</span> Release checks that keep the plan honest after we step back</li>
               </ol>
             </div>
+            <div class="svc-evidence">
+              <p class="svc-label">Open-source evidence</p>
+              <ul class="svc-evidence-list">
+                <li><a href="/projects/ci-audit/">ci-audit</a> <span>18 workflow hardening rules and a GitHub repository settings audit</span></li>
+                <li><a href="/projects/contractcheck/">contractcheck</a> <span>what an API actually returns against its OpenAPI document</span></li>
+                <li><a href="/projects/a11ycheck/">a11ycheck</a> <span>an accessibility baseline for an existing product</span></li>
+                <li><a href="/writing/architecture-review-checklist.html">An architecture review checklist for a growing codebase</a></li>
+                <li><a href="/writing/technical-spec.html">What belongs in a technical spec</a></li>
+              </ul>
+            </div>
             <a class="svc-cta" href="/?service=consulting#contact">Discuss this service <span aria-hidden="true">→</span></a>
           </section>
         </div>
@@ -277,6 +322,7 @@
             <span>Logismiko Labs</span>
           </a>
           <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+          <p><a href="/accessibility/">Accessibility statement</a></p>
         </div>
         <div>
           <h3>Services</h3>
@@ -302,6 +348,7 @@
             <li><a href="/projects/ci-audit/">ci-audit</a></li>
             <li><a href="/projects/localecheck/">localecheck</a></li>
             <li><a href="/projects/tokencheck/">tokencheck</a></li>
+            <li><a href="/projects/">All studio projects</a></li>
           </ul>
         </div>
         <div>
@@ -332,5 +379,6 @@
       });
     })();
   </script>
+  <script src="/quicknav.js" defer></script>
 </body>
 </html>

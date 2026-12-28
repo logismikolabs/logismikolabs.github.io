@@ -17,6 +17,7 @@
 
 ## Studio Projects & Engineering Experiments
 
+- Studio projects index: https://logismikolabs.com/projects/ (all twelve studio projects with category filters)
 - mobile-engineering-standards: Measurable production standards for Android and iOS apps (universal budgets, store rules, five stack tracks), with a doctor CLI, agent skill, and GitHub Action. Docs: https://logismikolabs.com/mobile-engineering-standards/ Repository: https://github.com/logismikolabs/mobile-engineering-standards
 - screencap: Playwright-powered TypeScript library and CLI to auto-discover pages (link crawling, sitemap.xml, robots.txt) and capture screenshots across desktop, tablet, and mobile viewports. Docs: https://logismikolabs.com/screencap/ Repository: https://github.com/logismikolabs/screencap
 - screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.com/screencheck/ Repository: https://github.com/logismikolabs/screencheck

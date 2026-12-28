@@ -83,6 +83,11 @@
         <img src="./favicon.svg" alt="" width="26" height="26" />
         <span>Logismiko Labs</span>
       </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
       <input type="checkbox" id="nav-toggle" class="nav-toggle">
       <label for="nav-toggle" class="nav-toggle-btn">
         <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
@@ -234,7 +239,7 @@
       <div class="container">
         <div class="section-head reveal">
           <p class="section-label">02 / Selected work</p>
-          <h2>Tools we <em>ship.</em></h2>
+          <h2><a class="work-heading-link" href="./projects/">Tools we <em>ship.</em></a></h2>
           <p class="sub">Open-source standards and tools built by our studio. These are our own public projects rather than client case studies.</p>
         </div>
         <ul class="work-grid reveal">
@@ -991,6 +996,7 @@
           <form class="brief reveal" id="brief-form" novalidate>
             <h3>Build a project brief</h3>
             <p>Answer a few questions and get a structured email draft, ready to copy or send. Nothing leaves your browser until you send it.</p>
+            <p class="brief-draft-note" id="brief-draft-note" hidden>Draft restored from this device.</p>
             <div class="brief-grid">
               <div class="brief-field wide">
                 <label for="brief-what">What are you building?</label>
@@ -1034,6 +1040,7 @@
               <button type="submit" class="primary-btn">Create brief <span aria-hidden="true">→</span></button>
               <button type="button" class="ghost-btn" id="brief-copy" hidden>Copy brief</button>
               <a class="pill-link" id="brief-send" href="mailto:logismikolabs@gmail.com?subject=Project%20enquiry" hidden>Open in email</a>
+              <button type="button" class="ghost-btn" id="brief-clear" hidden>Clear draft</button>
             </div>
             <p class="brief-status" id="brief-status" role="status" aria-live="polite"></p>
             <div class="brief-preview" id="brief-preview" hidden>
@@ -1054,6 +1061,7 @@
             <span>Logismiko Labs</span>
           </a>
           <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+          <p><a href="/accessibility/">Accessibility statement</a></p>
         </div>
         <div>
           <h3>Services</h3>
@@ -1079,6 +1087,7 @@
             <li><a href="./projects/ci-audit/">ci-audit</a></li>
             <li><a href="./projects/localecheck/">localecheck</a></li>
             <li><a href="./projects/tokencheck/">tokencheck</a></li>
+            <li><a href="./projects/">All studio projects</a></li>
           </ul>
         </div>
         <div>
@@ -1142,8 +1151,49 @@
         var copyBtn = document.getElementById('brief-copy');
         var statusEl = document.getElementById('brief-status');
         var emailAddr = 'logismikolabs@gmail.com';
+        var draftKey = 'logismiko-brief-draft-v1';
+        var draftNote = document.getElementById('brief-draft-note');
+        var clearBtn = document.getElementById('brief-clear');
+        var storage = null;
+        try {
+          var probe = 'logismiko-brief-probe';
+          window.localStorage.setItem(probe, '1');
+          window.localStorage.removeItem(probe);
+          storage = window.localStorage;
+        } catch (err) { storage = null; }
 
-        // Prefill from a Services page CTA (?service=…)
+        function readDraft() {
+          if (!storage) return null;
+          try {
+            var raw = storage.getItem(draftKey);
+            if (!raw) return null;
+            var data = JSON.parse(raw);
+            return data && typeof data === 'object' ? data : null;
+          } catch (err) { return null; }
+        }
+        function draftHasContent(data) {
+          if (!data) return false;
+          return Object.keys(fields).some(function (key) {
+            return typeof data[key] === 'string' && data[key].trim() !== '';
+          });
+        }
+        function saveDraft() {
+          if (!storage) return;
+          var data = {};
+          var any = false;
+          Object.keys(fields).forEach(function (key) {
+            var value = fields[key].value;
+            data[key] = value;
+            if (typeof value === 'string' && value.trim() !== '') any = true;
+          });
+          try {
+            if (any) storage.setItem(draftKey, JSON.stringify(data));
+            else storage.removeItem(draftKey);
+          } catch (err) { /* storage full or blocked: the form still works without saving */ }
+          if (clearBtn) clearBtn.hidden = !any;
+        }
+
+        // Prefill from a Services page CTA (?service=…), unless a saved draft exists
         var serviceNames = {
           'ai-engineering': 'AI engineering',
           'web-development': 'Web application development',
@@ -1155,7 +1205,15 @@
           var serviceParam = new URLSearchParams(window.location.search).get('service');
           if (serviceParam && serviceNames[serviceParam]) prefilledService = serviceNames[serviceParam];
         } catch (err) { prefilledService = null; }
-        if (prefilledService) {
+
+        var storedDraft = readDraft();
+        if (draftHasContent(storedDraft)) {
+          Object.keys(fields).forEach(function (key) {
+            if (typeof storedDraft[key] === 'string') fields[key].value = storedDraft[key];
+          });
+          if (draftNote) draftNote.hidden = false;
+          if (clearBtn) clearBtn.hidden = false;
+        } else if (prefilledService) {
           fields.what.value = 'Service: ' + prefilledService + ' — ';
           if (sendLink) sendLink.href = 'mailto:' + emailAddr + '?subject=' + encodeURIComponent(prefilledService + ' enquiry');
         }
@@ -1195,9 +1253,30 @@
         }
 
         Object.keys(fields).forEach(function (key) {
-          fields[key].addEventListener('input', function () { if (fields[key].getAttribute('aria-invalid') === 'true') validate(); });
-          fields[key].addEventListener('change', function () { if (fields[key].getAttribute('aria-invalid') === 'true') validate(); });
+          fields[key].addEventListener('input', function () {
+            if (fields[key].getAttribute('aria-invalid') === 'true') validate();
+            saveDraft();
+          });
+          fields[key].addEventListener('change', function () {
+            if (fields[key].getAttribute('aria-invalid') === 'true') validate();
+            saveDraft();
+          });
         });
+
+        if (clearBtn) {
+          clearBtn.addEventListener('click', function () {
+            Object.keys(fields).forEach(function (key) {
+              fields[key].value = '';
+              setError(key, '');
+            });
+            try { if (storage) storage.removeItem(draftKey); } catch (err) { /* ignore */ }
+            if (draftNote) draftNote.hidden = true;
+            preview.hidden = true; copyBtn.hidden = true; sendLink.hidden = true;
+            statusEl.textContent = 'Draft cleared.';
+            clearBtn.hidden = true;
+            fields.what.focus();
+          });
+        }
 
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -1235,5 +1314,6 @@
       }
     })();
   </script>
+  <script src="/quicknav.js" defer></script>
 </body>
 </html>
