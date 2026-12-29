@@ -1,0 +1,86 @@
+---
+interface Props {
+  variant?: 'site' | 'writing';
+}
+
+const { variant = 'site' } = Astro.props;
+const projects = [
+  ['mobile-engineering-standards', 'Mobile Engineering Standards'],
+  ['web-design-system', 'Web Design System'],
+  ['screencap', 'screencap'],
+  ['screencheck', 'screencheck'],
+  ['pngtool', 'pngtool'],
+  ['promptcheck', 'promptcheck'],
+  ['a11ycheck', 'a11ycheck'],
+  ['visualqa-mcp', 'visualqa-mcp'],
+  ['contractcheck', 'contractcheck'],
+  ['ci-audit', 'ci-audit'],
+  ['localecheck', 'localecheck'],
+  ['tokencheck', 'tokencheck'],
+  ['headerscheck', 'headerscheck'],
+  ['auditkit-mcp', 'auditkit-mcp'],
+  ['vitalscheck', 'vitalscheck'],
+];
+---
+
+{variant === 'writing' ? (
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> ·
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+) : (
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+          <p><a href="/accessibility/">Accessibility statement</a></p>
+          <p><a href="/audit/">Free site audit</a></p>
+        </div>
+        <div>
+          <h3>Services</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=AI%20engineering%20enquiry">AI Engineering</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Web%20application%20enquiry">Web Application Development</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Mobile%20application%20enquiry">Mobile Application Development</a></li>
+            <li><a href="mailto:logismikolabs@gmail.com?subject=Technical%20consulting%20enquiry">Product Engineering &amp; Consulting</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            {projects.map(([slug, name]) => (
+              <li><a href={`/projects/${slug}/`}>{name}</a></li>
+            ))}
+            <li><a href="/projects/">All studio projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+            <li><a href="https://www.instagram.com/logismikolabs/">Instagram</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+)}

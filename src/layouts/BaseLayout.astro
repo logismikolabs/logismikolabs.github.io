@@ -1,0 +1,74 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  canonical?: string;
+  metaHtml?: string;
+  jsonLdHtml?: string;
+  shell?: 'home' | 'page' | 'writing';
+  active?: string[];
+  scriptsHtml?: string;
+  postScript?: boolean;
+}
+
+const {
+  title,
+  canonical = '',
+  metaHtml = '',
+  jsonLdHtml = '',
+  shell = 'page',
+  active = [],
+  scriptsHtml = '',
+  postScript = false,
+} = Astro.props;
+
+const isWriting = shell === 'writing';
+const cssHref = isWriting ? '/writing/styles.css' : '/styles.css';
+const headerVariant = shell === 'home' ? 'home' : isWriting ? 'writing' : 'page';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title set:html={title} />
+  {canonical && <link rel="canonical" href={canonical} />}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href={cssHref} />
+  <Fragment set:html={metaHtml} />
+  <Fragment set:html={jsonLdHtml} />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <Header variant={headerVariant} active={active} />
+
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <Footer variant={isWriting ? 'writing' : 'site'} />
+  <script is:inline>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+  <Fragment set:html={scriptsHtml} />
+  <Fragment set:html={postScript ? '<script src="/writing/post.js" defer></script>' : ''} />
+  <script is:inline src="/quicknav.js" defer></script>
+</body>
+</html>

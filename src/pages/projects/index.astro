@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { loadLegacy } from '../../lib/legacy';
+
+const page = loadLegacy('projects/index.html');
+---
+
+<BaseLayout
+  title={page.title}
+  canonical={page.canonical}
+  metaHtml={page.metaHtml}
+  jsonLdHtml={page.jsonLdHtml}
+  shell="page"
+  active={['work']}
+  scriptsHtml={page.scriptsHtml}
+>
+  <Fragment set:html={page.mainHtml} />
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant?: 'home' | 'page' | 'writing';
+  active?: string[];
+}
+
+const { variant = 'page', active = [] } = Astro.props;
+const isHome = variant === 'home';
+const isWriting = variant === 'writing';
+const containerClass = isWriting ? 'container container-wide nav' : 'container nav';
+const workHref = isHome ? '#projects' : active.includes('work') ? '/projects/' : '/#projects';
+const links = [
+  { key: 'work', href: workHref, label: 'Work' },
+  { key: 'services', href: '/services/', label: 'Services' },
+  { key: 'process', href: isHome ? '#process' : '/#process', label: 'Process' },
+  { key: 'writing', href: isHome ? '#writing' : '/writing/', label: 'Writing' },
+  { key: 'faq', href: '/faq/', label: 'FAQ' },
+];
+const ctaHref = isHome ? '#contact' : '/#contact';
+---
+
+<header>
+  <div class={containerClass}>
+    <a class="brand" href="/">
+      <img src="/favicon.svg" alt="" width="26" height="26" />
+      <span>Logismiko Labs</span>
+    </a>
+    <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+      <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span class="qnav-label">Search</span>
+      <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+    </button>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-btn">
+      <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+      <span class="visually-hidden">Toggle navigation menu</span>
+    </label>
+    <nav class="nav-links">
+      {links.map((link) => (
+        <a href={link.href} aria-current={active.includes(link.key) ? 'page' : undefined}>{link.label}</a>
+      ))}
+      <a class="nav-cta" href={ctaHref}>Discuss a project</a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { listPostSlugs, loadLegacy } from '../../lib/legacy';
+
+export function getStaticPaths() {
+  return listPostSlugs().map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const page = loadLegacy(`writing/${slug}.html`);
+---
+
+<BaseLayout
+  title={page.title}
+  canonical={page.canonical}
+  metaHtml={page.metaHtml}
+  jsonLdHtml={page.jsonLdHtml}
+  shell="writing"
+  active={['writing']}
+  scriptsHtml={page.scriptsHtml}
+  postScript
+>
+  <Fragment set:html={page.mainHtml} />
+</BaseLayout>

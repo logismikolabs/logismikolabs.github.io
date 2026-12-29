@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { listProjectSlugs, loadLegacy } from '../../lib/legacy';
+
+export function getStaticPaths() {
+  return listProjectSlugs().map((slug) => ({ params: { slug } }));
+}
+
+const { slug } = Astro.params;
+const page = loadLegacy(`projects/${slug}/index.html`);
+---
+
+<BaseLayout
+  title={page.title}
+  canonical={page.canonical}
+  metaHtml={page.metaHtml}
+  jsonLdHtml={page.jsonLdHtml}
+  shell="page"
+  scriptsHtml={page.scriptsHtml}
+>
+  <Fragment set:html={page.mainHtml} />
+</BaseLayout>
