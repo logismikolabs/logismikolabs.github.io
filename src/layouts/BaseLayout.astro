@@ -42,7 +42,7 @@ const headerVariant = shell === 'home' ? 'home' : isWriting ? 'writing' : 'page'
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href={cssHref} />
+  <link rel="stylesheet" href={`${cssHref}?v=2`} />
   <Fragment set:html={metaHtml} />
   <Fragment set:html={jsonLdHtml} />
 </head>
