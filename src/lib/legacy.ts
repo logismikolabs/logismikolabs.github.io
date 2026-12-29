@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Astro bundles prerendered pages into dist/.prerender before running them, so
@@ -53,9 +53,9 @@ function read(rel: string): string {
 let cachedMeta: Record<string, LegacyMeta> | null = null;
 
 function metaMap(): Record<string, LegacyMeta> {
-  if (cachedMeta) return cachedMeta;
-  const file = join(contentRoot, 'legacy-meta.json');
-  cachedMeta = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  if (!cachedMeta) {
+    cachedMeta = JSON.parse(readFileSync(join(contentRoot, 'legacy-meta.json'), 'utf8'));
+  }
   return cachedMeta;
 }
 
@@ -80,36 +80,12 @@ export function listTopicSlugs(): string[] {
     .sort();
 }
 
-const META_RE = /<meta\b[^>]*\/?>/gi;
 const JSONLD_RE = /<script type="application\/ld\+json">[\s\S]*?<\/script>/gi;
-const SCRIPT_RE = /<script\b[^>]*>[\s\S]*?<\/script>/gi;
 
 export function loadLegacy(rel: string): LegacyPage {
-  const html = read(rel);
   const meta = metaMap()[rel];
-  if (meta) {
-    return { ...meta, mainHtml: html.trim() };
-  }
-  const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
-  const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"\s*\/?>/i);
-  const head = (html.match(/<head>([\s\S]*?)<\/head>/i) || ['', ''])[1];
-  const metas = (head.match(META_RE) || []).filter(
-    (tag) => !/charset=/i.test(tag) && !/name="viewport"/i.test(tag),
-  );
-  const jsonLd = head.match(JSONLD_RE) || [];
-  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
-  const afterFooter = html.split(/<\/footer>/i).pop() || '';
-  const scripts = (afterFooter.match(SCRIPT_RE) || []).filter(
-    (script) => !/\bsrc=/i.test(script) && !/nav-toggle/.test(script),
-  );
-  return {
-    title: titleMatch ? titleMatch[1].trim() : '',
-    canonical: canonicalMatch ? canonicalMatch[1] : '',
-    metaHtml: metas.join('\n  '),
-    jsonLdHtml: jsonLd.join('\n  '),
-    mainHtml: mainMatch ? mainMatch[1].trim() : html.trim(),
-    scriptsHtml: scripts.join('\n  '),
-  };
+  if (!meta) throw new Error(`No metadata for legacy page: ${rel}`);
+  return { ...meta, mainHtml: read(rel).trim() };
 }
 
 function metaContent(head: string, attr: string, name: string): string | null {
@@ -125,18 +101,16 @@ function metaContents(head: string, attr: string, name: string): string[] {
 
 export function postEntry(slug: string): PostEntry {
   const rel = `writing/${slug}.html`;
-  const html = read(rel);
   const meta = metaMap()[rel];
-  const head = meta ? meta.metaHtml : (html.match(/<head>([\s\S]*?)<\/head>/i) || ['', ''])[1];
-  const jsonLdSource = meta ? meta.jsonLdHtml : head;
-  const jsonLdBlocks = jsonLdSource.match(JSONLD_RE) || [];
+  if (!meta) throw new Error(`No metadata for legacy post: ${rel}`);
+  const fragment = read(rel);
   let headline = '';
   let description = '';
   let published = '';
   let modified = '';
   let section = '';
   let keywords = '';
-  for (const block of jsonLdBlocks) {
+  for (const block of meta.jsonLdHtml.match(JSONLD_RE) || []) {
     const raw = block.replace(/^<script[^>]*>/i, '').replace(/<\/script>$/i, '');
     let data: unknown;
     try {
@@ -159,21 +133,19 @@ export function postEntry(slug: string): PostEntry {
       }
     }
   }
-  const titleTag = html.match(/<title>([\s\S]*?)<\/title>/i);
-  const fallbackTitle = meta ? decodeEntities(meta.title) : titleTag ? decodeEntities(titleTag[1]) : '';
-  const metaDescription = metaContent(head, 'name', 'description') || '';
-  const timeMatch = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/i);
-  const publishedDate = published || metaContent(head, 'property', 'article:published_time') || (timeMatch ? timeMatch[1] : '') || '1970-01-01';
-  const modifiedDate = modified || metaContent(head, 'property', 'article:modified_time') || publishedDate;
-  const tagMetas = metaContents(head, 'property', 'article:tag');
+  const metaDescription = metaContent(meta.metaHtml, 'name', 'description') || '';
+  const timeMatch = fragment.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/i);
+  const publishedDate = published || metaContent(meta.metaHtml, 'property', 'article:published_time') || (timeMatch ? timeMatch[1] : '') || '1970-01-01';
+  const modifiedDate = modified || metaContent(meta.metaHtml, 'property', 'article:modified_time') || publishedDate;
+  const tagMetas = metaContents(meta.metaHtml, 'property', 'article:tag');
   const keywordTags = keywords
     .split(',')
     .map((word) => word.trim())
     .filter(Boolean);
-  const sectionName = section || metaContent(head, 'property', 'article:section') || '';
+  const sectionName = section || metaContent(meta.metaHtml, 'property', 'article:section') || '';
   return {
     slug,
-    title: headline || fallbackTitle.split(' | ')[0].trim() || slug,
+    title: headline || decodeEntities(meta.title).split(' | ')[0].trim() || slug,
     description: description || metaDescription,
     published: publishedDate,
     modified: modifiedDate,

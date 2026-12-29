@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { loadLegacy } from '../lib/legacy';
 
 const page = loadLegacy('index.html');
+const scriptsHtml = `${page.scriptsHtml}\n<script src="/home.js" defer></script>`.trim();
 ---
 
 <BaseLayout
@@ -11,7 +12,7 @@ const page = loadLegacy('index.html');
   metaHtml={page.metaHtml}
   jsonLdHtml={page.jsonLdHtml}
   shell="home"
-  scriptsHtml={page.scriptsHtml}
+  scriptsHtml={scriptsHtml}
 >
   <Fragment set:html={page.mainHtml} />
 </BaseLayout>
