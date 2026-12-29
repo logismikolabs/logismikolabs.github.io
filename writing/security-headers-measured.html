@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security headers, measured: what production sites miss most</title>
+  <meta name="description" content="A security header baseline for web apps: what each header buys, the failures that show up most, a safe Content-Security-Policy rollout, and how to gate headers in CI." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/security-headers-measured.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Security headers, measured: what production sites miss most" />
+  <meta property="og:description" content="A security header baseline for web apps: what each header buys, the failures that show up most, a safe Content-Security-Policy rollout, and how to gate headers in CI." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/security-headers-measured.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="security headers" />
+  <meta property="article:tag" content="csp" />
+  <meta property="article:tag" content="hsts" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Security headers, measured: what production sites miss most" />
+  <meta name="twitter:description" content="A security header baseline for web apps: what each header buys, the failures that show up most, a safe Content-Security-Policy rollout, and how to gate headers in CI." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Security headers, measured: what production sites miss most",
+    "description": "A security header baseline for web apps: what each header buys, the failures that show up most, a safe Content-Security-Policy rollout, and how to gate headers in CI.",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/", "logo": { "@type": "ImageObject", "url": "https://logismikolabs.com/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://logismikolabs.com/writing/security-headers-measured.html" },
+    "url": "https://logismikolabs.com/writing/security-headers-measured.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Web engineering",
+    "keywords": "security headers, csp, hsts",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Web Engineering</p>
+        <h1>Security headers, measured: what production sites miss most</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Security headers are the cheapest hardening work in a web stack: no rewrite, no migration, just instructions the browser enforces on every response. They also rot silently, one deployment at a time. This is the baseline we measure against, the failures that show up again and again, and how to make the baseline a CI gate instead of a quarterly scramble.
+        </p>
+
+        <h2>What a security header audit is, and is not</h2>
+        <p>A header audit reads the response the browser receives. It does not execute page JavaScript, does not act as an attacker, and does not replace a penetration test. What it does is answer a concrete question: is the browser getting the instructions it needs to enforce transport security, script boundaries, frame isolation, and cookie scope?</p>
+        <p>That makes it the cheapest useful check in the toolbox. Every request to every page and API origin is checked in one command, and every finding has a small number of known causes and known fixes. The studio's open-source tool, <code>headerscheck</code> v0.1.0, implements thirteen rules over a zero-dependency CLI and library. It fetches a URL, reads the final response, and reports each finding with a severity, a rule id, and a message you can act on.</p>
+        <pre><code>headerscheck https://example.com --report headers.md --fail-on warning</code></pre>
+        <p>The command exits <code>1</code> when findings at or above the chosen level exist, <code>0</code> when the response is clean, and <code>2</code> on usage or fetch errors. <code>--json</code> writes machine-readable results. The same logic is a library (<code>auditUrl</code>, <code>checkHeaders</code>, <code>hasFindingAtOrAbove</code>) so the audit can sit inside a larger pipeline or an agent tool.</p>
+
+        <h2>The baseline we measure against</h2>
+        <p>Each rule is a defensible default, not a compliance certificate. The thresholds are deliberately conservative.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Severity</th><th>What is checked</th></tr></thead>
+          <tbody>
+            <tr><td><code>no-https</code></td><td>error</td><td>The final response URL is served over https</td></tr>
+            <tr><td><code>missing-hsts</code></td><td>warning</td><td><code>Strict-Transport-Security</code> is present on https responses</td></tr>
+            <tr><td><code>hsts-no-max-age</code></td><td>warning</td><td>The header declares <code>max-age</code></td></tr>
+            <tr><td><code>hsts-short-max-age</code></td><td>warning</td><td><code>max-age</code> is at least 15552000 seconds (180 days)</td></tr>
+            <tr><td><code>missing-csp</code></td><td>warning</td><td><code>Content-Security-Policy</code> is present</td></tr>
+            <tr><td><code>csp-unsafe</code></td><td>warning</td><td>The policy contains neither <code>'unsafe-inline'</code> nor <code>'unsafe-eval'</code></td></tr>
+            <tr><td><code>missing-nosniff</code></td><td>warning</td><td><code>X-Content-Type-Options</code> is <code>nosniff</code></td></tr>
+            <tr><td><code>missing-frame-guard</code></td><td>warning</td><td><code>X-Frame-Options</code> or a CSP <code>frame-ancestors</code> directive is set</td></tr>
+            <tr><td><code>missing-referrer-policy</code></td><td>warning</td><td><code>Referrer-Policy</code> is present</td></tr>
+            <tr><td><code>weak-referrer-policy</code></td><td>warning</td><td><code>Referrer-Policy</code> is not <code>unsafe-url</code></td></tr>
+            <tr><td><code>missing-permissions-policy</code></td><td>info</td><td><code>Permissions-Policy</code> is present</td></tr>
+            <tr><td><code>server-disclosure</code></td><td>info</td><td><code>X-Powered-By</code> and versioned <code>Server</code> headers are absent</td></tr>
+            <tr><td><code>cookie-flags</code></td><td>warning</td><td>Every <code>Set-Cookie</code> sets <code>Secure</code> on https, <code>HttpOnly</code>, and <code>SameSite</code></td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The HSTS minimum follows common guidance: a year is better, six months is the floor this tool accepts before warning. The cookie check treats <code>HttpOnly</code> as required, which is right for session cookies and arguably strict for a cookie deliberately read by JavaScript, so treat that finding as a question rather than an automatic change.</p>
+
+        <h2>The failures that show up again and again</h2>
+        <ul>
+          <li><strong>Headers set in the application, lost at the proxy.</strong> The most common root cause of a missing header is not ignorance. It is a deployment sandwich: nginx, then a CDN, then the app server, each with its own header configuration, and the layer that wins is not the one the developer edited. Start your investigation at the edge. If <code>curl -I https://your-site.com</code> does not show the header, no application middleware will fix it. Some CDNs also strip or rewrite headers unless they are allowlisted.</li>
+          <li><strong>A CSP that exists but does not constrain.</strong> <code>Content-Security-Policy: default-src *</code> or a policy that includes <code>'unsafe-inline'</code> in <code>script-src</code> is present in the checklist and weak in practice: any injected inline script runs. The path out is not to delete the policy. It is to inventory inline scripts, move them into files or give them nonces, and tighten <code>script-src</code> step by step. The <code>csp-unsafe</code> rule keeps a policy that quietly stopped constraining anything visible in CI.</li>
+          <li><strong>Cookies without <code>SameSite</code> or <code>Secure</code>.</strong> Cookies set on the server often inherit defaults from a framework helper written before <code>SameSite</code> mattered. A cookie without <code>SameSite</code> is treated as <code>Lax</code> by modern browsers, far better than the old behaviour, but explicit <code>SameSite=Lax</code> or <code>Strict</code> says what you meant. <code>Secure</code> is non-negotiable on https, and <code>HttpOnly</code> belongs on every cookie JavaScript does not need to read.</li>
+          <li><strong>Framing left open.</strong> Missing <code>X-Frame-Options</code> is still common on marketing pages and embedded forms. A page that can be framed by any origin is a clickjacking surface. The modern instruction is the CSP <code>frame-ancestors</code> directive; <code>X-Frame-Options: DENY</code> or <code>SAMEORIGIN</code> covers older browsers. The tool accepts either.</li>
+          <li><strong>Version disclosure in <code>X-Powered-By</code> and <code>Server</code>.</strong> This is an info finding, not a vulnerability. The header is still a free map for an attacker matching exploit versions to your stack. Turning it off is usually a one-line change in the framework or reverse proxy.</li>
+        </ul>
+
+        <h2>Rolling out a Content-Security-Policy without breaking the site</h2>
+        <p>The most common reason teams never ship a CSP is fear of breaking production analytics, payment widgets, or a chat embed nobody remembers adding. Roll it out in three stages instead of one.</p>
+        <p><strong>Stage 1: observe.</strong> Send <code>Content-Security-Policy-Report-Only</code> with a policy close to what you eventually want, plus a <code>report-uri</code> or <code>report-to</code> endpoint. Nothing is blocked. Collect violation reports for a week or two, including from your own team's browsers.</p>
+        <p><strong>Stage 2: classify.</strong> Every violation falls into one of four buckets: an inline script you can move or nonce, a third-party origin you actually need and should allow explicitly, an origin you no longer need and should remove, or browser extension noise. Extensions are the usual reason a report stream never reaches zero; recognise the pattern (<code>chrome-extension://</code>, <code>moz-extension://</code>) and ignore it rather than loosening the policy.</p>
+        <p><strong>Stage 3: enforce.</strong> Move the same policy to <code>Content-Security-Policy</code> and keep the report endpoint for a release. If you use nonces, make sure every template pipeline that renders HTML passes the same per-request value; a cached page with a stale nonce breaks on the first load.</p>
+        <p>Two traps are worth naming up front. First, do not add <code>preload</code> to HSTS until every subdomain in scope is committed to https, because removal from the preload list takes months. Second, do not combine a strict CSP rollout with a framework upgrade in the same sprint. If something breaks, you want one variable at a time.</p>
+
+        <h2>Making it a gate</h2>
+        <p>A security header scan is most useful in continuous integration, where it runs against staging after every deploy or on a schedule against production. The CLI is designed for exactly that:</p>
+        <pre><code>- uses: logismikolabs/headerscheck@v0.1.0
+  with:
+    args: https://staging.example.com --report headers.md --fail-on warning</code></pre>
+        <p>Start with <code>--fail-on error</code> so a missing https redirect fails the build while warnings stay visible without stopping delivery. Once the backlog is cleared, move the threshold to <code>warning</code>. <code>--fail-on info</code> is strict enough for teams that want no disclosures at all; <code>--fail-on none</code> turns the run into a report-only step.</p>
+        <p>If your site has multiple surfaces (marketing site, app, docs, API origin), pass several URLs in one run. The summary line aggregates counts across all of them, and the Markdown report gives one table per URL. That report is the artifact to attach to a security questionnaire response.</p>
+        <p>The same audit is available to coding agents through <a href="../projects/auditkit-mcp/">auditkit-mcp</a>, whose <code>check_headers</code> tool wraps <code>headerscheck</code> over stdio, so an agent changing a CDN config or middleware can call the check in the same loop as its edit.</p>
+
+        <h2>Limits, stated plainly</h2>
+        <ul>
+          <li><strong>One response per URL.</strong> Redirects are followed, but intermediate hops are not audited separately. If http jumps through two hosts before https, only the final response is checked.</li>
+          <li><strong>The browser is not run.</strong> A CSP is checked for presence and unsafe directives, not tested against the actual scripts on the page. Combine the scan with a real page load, for example <a href="./vitalscheck-performance-budgets.html">a performance budget run</a>, when you want to know the site still works under the policy.</li>
+          <li><strong>Cookie parsing is line based.</strong> Flags are checked textually on each <code>Set-Cookie</code> line. Signed, partitioned, and prefixed cookies are not evaluated beyond their attributes.</li>
+          <li><strong>Thresholds are defaults.</strong> A 180 day HSTS minimum and a warning on <code>unsafe-inline</code> are reasonable floors; a high-assurance product may want stricter rules and a longer HSTS lifetime.</li>
+          <li><strong>The audit is not a penetration test.</strong> It finds missing or weak instructions to the browser. It cannot tell you whether an XSS vulnerability exists for a policy to contain.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>Run the scan before your next security review and paste the Markdown report into the ticket. The findings are small, concrete, and ordered by severity, and every fix is local to a header, a cookie helper, or a CDN setting.</p>
+        <p>Tool: <code>@logismikolabs/headerscheck</code> (MIT, Node.js 20+, zero runtime dependencies), source and docs at <a href="https://github.com/logismikolabs/headerscheck">github.com/logismikolabs/headerscheck</a>. Agent integration: <a href="../projects/auditkit-mcp/">auditkit-mcp</a>, the <code>check_headers</code> tool.</p>
+
+        <div class="callout">
+          <p><strong>Want the findings and the fixes?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a> and we reply with a ranked fix list, security headers included. Need help rolling out a CSP or fixing the findings? See our <a href="../#services">services</a>.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./ci-supply-chain-hardening.html">CI supply chain hardening without slowing the team</a></li>
+        <li><a href="./api-contract-drift.html">Catching API contract drift from real browser traffic</a></li>
+        <li><a href="./release-readiness-audit.html">The release-readiness audit we run before launch</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://logismikolabs.com/writing/" },
+        { "@type": "ListItem", "position": 3, "name": "Security headers, measured: what production sites miss most", "item": "https://logismikolabs.com/writing/security-headers-measured.html" }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> ·
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

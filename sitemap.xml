@@ -86,7 +86,47 @@
   </url>
   <url>
     <loc>https://logismikolabs.com/writing/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/accessibility-gates.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/api-contract-drift.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/ci-supply-chain-hardening.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/design-tokens-that-stay-honest.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/llm-as-judge-gate.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/localisation-qa.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/release-readiness-audit.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/security-headers-measured.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/tool-design-for-coding-agents.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://logismikolabs.com/writing/vitalscheck-performance-budgets.html</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://logismikolabs.com/writing/battery-and-data-budgets.html</loc>

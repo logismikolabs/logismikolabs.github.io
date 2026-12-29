@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accessibility gates that don't lie: baselines, ignores, and manual checks</title>
+  <meta name="description" content="Using an automated accessibility gate honestly: twelve checks with a11ycheck, baseline diffing keyed by page, rule and selector, rule ignores, contrast measurement limits, and the manual checks automation cannot replace." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/accessibility-gates.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Accessibility gates that don't lie: baselines, ignores, and manual checks" />
+  <meta property="og:description" content="Using an automated accessibility gate honestly: twelve checks, baseline diffing keyed by page, rule and selector, rule ignores, contrast limits, and manual checks." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/accessibility-gates.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="accessibility" />
+  <meta property="article:tag" content="wcag" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Accessibility gates that don't lie: baselines, ignores, and manual checks" />
+  <meta name="twitter:description" content="Using an automated accessibility gate honestly: twelve checks, baseline diffing, rule ignores, contrast limits, and manual checks." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Accessibility gates that don't lie: baselines, ignores, and manual checks","description":"Using an automated accessibility gate honestly: twelve checks with a11ycheck, baseline diffing keyed by page, rule and selector, rule ignores, contrast limits, and manual checks.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/accessibility-gates.html"},"url":"https://logismikolabs.com/writing/accessibility-gates.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"Web engineering","keywords":"accessibility, wcag","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Web Engineering</p>
+        <h1>Accessibility gates that don't lie: baselines, ignores, and manual checks</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          There are two ways an automated accessibility check lies to a team. The first is a green report that misses real problems, because the tool only checks twelve rules and the product's keyboard trap is not one of them. The second is a red report with three hundred legacy violations, which quickly becomes a red report nobody reads. <a href="../projects/a11ycheck/">a11ycheck</a> v0.1.0 is built around solving both.
+        </p>
+
+        <h2>What the twelve rules check</h2>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Checks</th></tr></thead>
+          <tbody>
+            <tr><td><code>image-alt</code></td><td>Every <code>img</code> has an <code>alt</code> attribute; <code>alt=""</code> is accepted for decorative images</td></tr>
+            <tr><td><code>label</code></td><td><code>input</code>, <code>select</code>, and <code>textarea</code> controls have a label, <code>aria-label</code>, <code>aria-labelledby</code>, or <code>title</code></td></tr>
+            <tr><td><code>button-name</code></td><td>Buttons and <code>[role=button]</code> have an accessible name</td></tr>
+            <tr><td><code>link-name</code></td><td>Links have an accessible name from text, <code>aria-label</code>, <code>title</code>, or an image <code>alt</code></td></tr>
+            <tr><td><code>heading-order</code></td><td>Visible headings do not skip a level (for example <code>h1</code> straight to <code>h3</code>)</td></tr>
+            <tr><td><code>duplicate-id</code></td><td><code>id</code> attributes are unique on the page</td></tr>
+            <tr><td><code>html-has-lang</code></td><td>The <code>html</code> element declares <code>lang</code></td></tr>
+            <tr><td><code>document-title</code></td><td>The document has a non-empty title</td></tr>
+            <tr><td><code>iframe-title</code></td><td>Iframes have a <code>title</code> attribute</td></tr>
+            <tr><td><code>positive-tabindex</code></td><td>No <code>tabindex</code> greater than 0</td></tr>
+            <tr><td><code>contrast</code></td><td>Text contrast meets WCAG AA: 4.5:1, or 3:1 for large text (24px, or 18.66px bold)</td></tr>
+            <tr><td><code>target-size</code></td><td>Interactive targets are at least 24 by 24 CSS pixels, except inline links</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Each check runs in the rendered page, after client-side rendering has happened. A React app whose controls appear after hydration is checked in the state users actually see, not against raw HTML. Hidden elements (<code>display: none</code>, zero size) are skipped. The checks run through a same-origin crawler that follows links, up to a page limit, with a viewport and timeout you control. It does not submit forms, click buttons, read authenticated flows, or open sitemaps, and it skips links that look like static files.</p>
+
+        <h2>The baseline: how new versus existing works</h2>
+        <p>The first run against a legacy app is usually noisy. That noise is why most accessibility tools get tried once and abandoned. The baseline file solves it. A violation's identity is page URL plus rule id plus CSS selector. The first run writes that set to a baseline file:</p>
+        <pre><code>a11ycheck audit http://localhost:3000/ --update-baseline --baseline .a11ycheck/baseline.json</code></pre>
+        <p>Later runs compare the current violations against the baseline and classify them three ways: new, existing, and fixed. The command produces terminal output, a Markdown report, a self-contained HTML report, and JSON results. Exit code is <code>1</code> when the chosen failure mode finds violations, <code>0</code> otherwise, <code>2</code> on usage errors.</p>
+        <p>Keying by selector has a consequence worth knowing. A changed contrast ratio on the same element stays "existing" rather than turning into a new violation. That is deliberate: the baseline tracks the presence of an issue on an element, not its exact values, so unrelated CSS refactors do not create noise. It also means a baseline is not a certificate that the existing violations are fine. It is a debt log.</p>
+        <pre><code>- uses: logismikolabs/a11ycheck@v0.1.0
+  with:
+    args: audit http://localhost:3000/ --baseline .a11ycheck/baseline.json --report a11ycheck.md</code></pre>
+        <p>Commit the baseline file and treat edits to it as code review items. A pull request that adds a selector to the baseline is explicitly accepting a new known violation; that is the conversation the gate is designed to create.</p>
+
+        <h2>Ignoring a rule honestly</h2>
+        <p>Some findings are intentional. A dark hero may make a particular automated contrast estimate unreliable, or a legacy widget may have a rule ignored while it is being replaced. The CLI has <code>--ignore-rule &lt;id&gt;</code> (repeatable) for those cases. Two disciplines make ignores honest. First, name the reason in the workflow or the pull request that adds an ignore. Second, count your ignores: if a workflow has four rules ignored, the gate is effectively checking eight. Prefer fixing the page over ignoring the rule for every page because one template is broken; a single broken template is easier to fix than to remember forever.</p>
+        <p><code>--fail-on new</code> is the default for baselines; <code>--fail-on any</code> makes the gate fail when any violation exists, the right mode once a baseline has been driven down to zero. Other flags: <code>--max-pages</code> (default 25), <code>--viewport</code> (default 1280x800), <code>--timeout</code> (default 15000), <code>--report</code>, <code>--html</code>, <code>--json</code>.</p>
+
+        <h2>What automation cannot see</h2>
+        <p>The README says it plainly: this is a focused regression gate, not a full WCAG audit. It implements twelve rules. ARIA role and state validation, keyboard trap detection, form error messaging, live regions, reading order, and media captions are not checked. Some of the most serious accessibility failures in real products are invisible to automated scanning:</p>
+        <ul>
+          <li><strong>Keyboard traps</strong> in custom modal or menu components, where focus cannot leave once it enters.</li>
+          <li><strong>Focus management</strong> on route changes in single-page apps, where focus stays on the previous page's button and a screen reader user lands somewhere unexpected.</li>
+          <li><strong>ARIA misuse</strong> that passes an accessible-name check but exposes the wrong role or state (<code>aria-expanded</code> never toggled, <code>aria-selected</code> on something that is not a tab).</li>
+          <li><strong>Reading order</strong> that jumps columns or repeats content because of CSS positioning.</li>
+          <li><strong>Form error messaging</strong> that shows an error only visually, without connecting it to the field or announcing it.</li>
+          <li><strong>Media alternatives</strong>: captions on video, transcripts on audio.</li>
+        </ul>
+        <p>A complete process adds a manual pass: keyboard-only walkthrough of the core flows, one screen reader spot-check (VoiceOver on Safari or NVDA on Windows), browser zoom to 200 percent, reduced-motion check, and a pass through any interactive widget the product considers critical. Record what you checked and what you found. The automated baseline gate then protects the ground you already covered while release after release goes out.</p>
+
+        <h2>Contrast measurement, precisely</h2>
+        <p>The contrast check computes colours from computed styles and builds the effective background by compositing ancestor <code>background-color</code> values over white. Translucent text is composited over that background. The WCAG ratio is applied with 4.5:1 for normal text and 3:1 for large text (24px, or 18.66px bold).</p>
+        <p>Three known limits are worth internalising. Text over a gradient, a photo, a video, or a translucent overlay is approximated and can produce false passes or false positives. Contrast depends on the viewport and device pixel ratio; the default viewport is 1280x800, which matches a typical desktop but not a phone. If the product has a mobile layout where text sits on a different background, audit at a mobile viewport too (<code>--viewport 390x844</code>). If a page fails contrast in an automated report, look at the selector and the computed colours before changing anything: a false positive from a gradient should be fixed in the check setup, not by lightening text until the number passes.</p>
+
+        <h2>Fitting it into a release pipeline</h2>
+        <ol>
+          <li>Build and serve the app in the pipeline, or point the tool at a preview deployment.</li>
+          <li>Create the baseline once against that preview with <code>--update-baseline</code>, and commit it.</li>
+          <li>On every pull request, run the audit against the preview, write <code>a11ycheck.md</code> and <code>a11ycheck.json</code>, and fail on new violations.</li>
+          <li>Review baseline changes in pull requests; when a baseline entry is removed, that is a fix that can be celebrated. When one is added, that is a tradeoff the team accepted.</li>
+          <li>On a schedule, run without a baseline or with <code>--fail-on any</code> to track total debt over time.</li>
+        </ol>
+        <p>For a mobile viewport pass, add a second workflow step with <code>--viewport 390x844</code> and its own baseline file. Baseline files are per-context; do not share one between desktop and mobile.</p>
+
+        <h2>Where this fits</h2>
+        <p>Accessibility regressions are released one component at a time. A baseline gate catches the new ones, a manual pass catches the structural ones automation cannot see, and a written record of both is how a team answers a customer or procurement questionnaire without scrambling.</p>
+        <p>Tool: <code>@logismikolabs/a11ycheck</code> (MIT, Node.js 20+, one dependency: Playwright), twelve local checks, baseline diffing, terminal, Markdown, HTML, and JSON reports; source and docs at <a href="https://github.com/logismikolabs/a11ycheck">github.com/logismikolabs/a11ycheck</a>. Also available as the Action <code>logismikolabs/a11ycheck@v0.1.0</code>.</p>
+
+        <div class="callout">
+          <p><strong>Want a human pass on top of the automated audit?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a>, or see our <a href="../#services">consulting services</a> for an accessibility review with a ranked fix list.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./release-readiness-audit.html">The release-readiness audit we run before launch</a></li>
+        <li><a href="./design-tokens-that-stay-honest.html">Design tokens that stay honest</a></li>
+        <li><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"Accessibility gates that don't lie: baselines, ignores, and manual checks","item":"https://logismikolabs.com/writing/accessibility-gates.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

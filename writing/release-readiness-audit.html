@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The release-readiness audit we run before launch</title>
+  <meta name="description" content="The pre-launch audit we run with open-source gates: security headers, performance budgets, accessibility baselines, design tokens, locales, API contracts, visual QA, and the written report that comes back." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/release-readiness-audit.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="The release-readiness audit we run before launch" />
+  <meta property="og:description" content="The pre-launch audit we run with open-source gates: security headers, performance, accessibility, tokens, locales, API contracts, visual QA, and the written report." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/release-readiness-audit.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Consulting" />
+  <meta property="article:tag" content="launch" />
+  <meta property="article:tag" content="audit" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The release-readiness audit we run before launch" />
+  <meta name="twitter:description" content="The pre-launch audit we run with open-source gates: security headers, performance, accessibility, tokens, locales, API contracts, visual QA, and the written report." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The release-readiness audit we run before launch","description":"The pre-launch audit we run with open-source gates: security headers, performance budgets, accessibility baselines, design tokens, locales, API contracts, visual QA, and the written report.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/release-readiness-audit.html"},"url":"https://logismikolabs.com/writing/release-readiness-audit.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"Consulting","keywords":"launch, audit","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Consulting</p>
+        <h1>The release-readiness audit we run before launch</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Most pre-launch checklists are written by the people who built the product, for the people who built the product. That is how teams work, and it is why the failures that hurt at launch are usually the ones nobody thought to ask about. This is the structure of the audit we run before a release, built on the open-source tools this studio ships.
+        </p>
+
+        <h2>What the audit covers, and in what order</h2>
+        <p>The audit runs cheapest checks first, because cost per finding should rise as you go deeper.</p>
+        <ol>
+          <li><strong>Security headers and cookies</strong> (seconds). One scan per public origin using <a href="../projects/headerscheck/">headerscheck</a>. Missing HSTS, CSP without a frame guard, cookies without flags, version disclosure. Fixes are small and local to the edge or the app.</li>
+          <li><strong>Performance budgets</strong> (a minute per page). Headless Chromium loads with <a href="../projects/vitalscheck/">vitalscheck</a>: LCP, CLS, TTFB, transfer size, request count. Catches the heavier hero image or the script that landed last week.</li>
+          <li><strong>Accessibility</strong> (a few minutes per site). <a href="../projects/a11ycheck/">a11ycheck</a> crawls same-origin pages with Playwright and runs twelve local checks, diffed against a baseline. The first run produces a baseline; the gate matters for every release after it.</li>
+          <li><strong>Design tokens and contrast pairs</strong> (seconds, when tokens exist). <a href="../projects/tokencheck/">tokencheck</a> validates token files, resolves aliases, checks CSS custom property drift, and measures WCAG contrast for the pairs the team cares about.</li>
+          <li><strong>Translation catalogs</strong> (seconds). <a href="../projects/localecheck/">localecheck</a> compares every target locale against the base catalog: missing keys, empty values, placeholder mismatches, untranslated strings.</li>
+          <li><strong>API contracts</strong> (a recording session, then seconds). <a href="../projects/contractcheck/">contractcheck</a> records real browser traffic and checks it against the OpenAPI document: undocumented endpoints, undeclared status codes, response schema drift.</li>
+          <li><strong>Visual QA</strong> (a few minutes). <a href="../projects/screencap/">screencap</a> captures every page, <a href="../projects/screencheck/">screencheck</a> runs zero-key heuristics (blank pages, near duplicates, HTTP errors, baseline pixel diffs), and optionally a vision model review when an API key is available.</li>
+          <li><strong>Mobile budgets</strong> (when the product has an app). <a href="../projects/mobile-engineering-standards/">Mobile Engineering Standards</a> and its doctor CLI check store delivery size, dependency policy, permissions, asset manifests, and build hygiene against the published budgets.</li>
+        </ol>
+        <p>Everything is MIT licensed, runs from <code>npx</code>, and needs no paid service for the automated part. The full pass on a typical marketing site with ten pages takes well under an hour. An authenticated product with a real API takes longer, mostly because recording traffic and reviewing findings is manual.</p>
+
+        <h2>Scoping the audit honestly</h2>
+        <p>Three scoping questions decide what the automated scan can prove.</p>
+        <ul>
+          <li><strong>Public pages or authenticated product?</strong> The default suite starts from a URL and crawls same-origin links. It does not sign in. For the public site, run everything from CI or a laptop against staging. For the signed-in product, use the library entry points and your own Playwright session (<code>a11ycheck</code> and <code>screencap</code> both expose a library API), or audit a seeded staging account with a dedicated script.</li>
+          <li><strong>Production or staging?</strong> Security headers and performance should be checked on production, because that is the path users take. Accessibility and contract checks run better against staging, where you can reset data and record traffic without touching real customers. If production is the only environment with representative data, record traffic with a test account.</li>
+          <li><strong>What does the team already know?</strong> An audit that reports thirty things the team already fixed on a branch wastes trust. Ask for the last review notes, the open accessibility issues, and any known exceptions. The report should separate new findings from acknowledged ones.</li>
+        </ul>
+
+        <h2>What comes back: the report</h2>
+        <p>The deliverable is a short written report, not a dump of terminal output. Findings sorted by severity, each with the page or URL, the rule, what it means in practice, and a concrete fix. Then the things automation cannot check, and then the suggested order of work. Here is the skeleton, trimmed:</p>
+        <pre><code># Release readiness audit: example.com
+Prepared: 2026-12-28 · Branch: main · Staging URL: staging.example.com
+
+## Summary
+- 3 blockers, 9 high-impact findings, 4 polish items
+- Automated gates: headers (13 rules), accessibility (12 rules), performance (5 metrics)
+- Manual review: 2 pages walked with keyboard and screen reader
+
+## Blockers
+1. staging and production serve plain http for /checkout before redirecting
+   Rule: headerscheck no-https. Fix: enforce https redirect at the CDN.
+2. Session cookie set without Secure on staging payment path
+   Rule: headerscheck cookie-flags. Fix: set Secure and SameSite=Lax in the cookie helper.
+
+## High impact
+- /pricing: muted grey label fails WCAG AA contrast in dark theme (a11ycheck contrast, ratio 3.4:1, minimum 4.5:1)
+- /pricing: LCP 3100 ms on staging (vitalscheck, budget 2500 ms); hero image is 420 KB without width/height
+- Home page: CSP allows 'unsafe-inline'; inline analytics snippet should move to a file or nonce
+
+## Not covered by automation
+- Keyboard trap in the mobile navigation drawer needs a manual fix
+- API rate limiting on /v1/search was not load-tested
+
+## What we would fix first
+1. Redirect http to https and set cookie flags (hours)
+2. Fix hero image dimensions and weight on /pricing (hours)
+3. Tighten CSP in report-only, collect a week of violations, then enforce (days)</code></pre>
+        <p>That is the shape. Every line traces to a tool run or a named manual check, which is the house rule: no finding without a method. The numbers in the example are illustrative; a real report carries captures from the run, with the tool versions and environment named.</p>
+
+        <h2>The failures we see most</h2>
+        <ul>
+          <li><strong>Headers at the edge.</strong> The app sets <code>Strict-Transport-Security</code>; the CDN serves the request before it reaches the app and strips it, or a redirect chain drops it. The fix is in the edge config, not the app. <code>curl -I https://your-site.com</code> is the first command of the audit for a reason.</li>
+          <li><strong>Dark mode contrast.</strong> A site that passes contrast in light mode ships a dark theme where a muted label drops below 4.5:1. If the theme is implemented with CSS custom properties, <code>tokencheck</code> catches it statically through a contrast pair. If it is a hardcoded override, <code>a11ycheck</code> catches it by crawling pages with <code>colorScheme: 'dark'</code>.</li>
+          <li><strong>Hero images without dimensions.</strong> The same change fixes LCP variance and a good chunk of CLS: serve the right size with <code>srcset</code>, set width and height or an aspect ratio, and avoid lazy-loading the hero. <code>vitalscheck</code> reports the budget miss; <code>screencheck</code>'s layout heuristics explain the user-visible symptom.</li>
+          <li><strong>Inline scripts blocking a real CSP.</strong> Marketing pages collect tracking snippets over time. A CSP with <code>unsafe-inline</code> exists on paper; the audit flags it as <code>csp-unsafe</code> and names the rollout path: report-only, classify, enforce.</li>
+          <li><strong>API drift in the boring endpoints.</strong> The spec declares the happy path; production also serves <code>/v1/search</code> with an undocumented <code>limit</code> parameter, a <code>429</code> response nobody documented, and an error body shaped differently from the schema. <code>contractcheck</code> flags all three from a single recorded browser session.</li>
+          <li><strong>Missing locale keys replayed as English.</strong> A new feature ships with English strings only; the French catalog falls back silently. <code>localecheck</code> reports the missing keys before a user in Paris sees a mixed-language screen.</li>
+          <li><strong>Unflagged cookies on a subdomain.</strong> A login cookie set by an API host without <code>SameSite</code> breaks embedded flows. The header scan catches the flag; the fix is coordinated between the auth service and the frontend.</li>
+        </ul>
+
+        <h2>Running the gates after launch</h2>
+        <p>An audit that is not turned into a gate will be repeated next quarter. Each tool is built to live in CI after the first pass:</p>
+        <pre><code># Security headers on every deploy
+- uses: logismikolabs/headerscheck@v0.1.0
+  with:
+    args: https://staging.example.com --report headers.md --fail-on warning
+
+# Accessibility baseline: create once, then fail only on new violations
+- uses: logismikolabs/a11ycheck@v0.1.0
+  with:
+    args: audit https://staging.example.com --baseline .a11ycheck/baseline.json --report a11ycheck.md</code></pre>
+        <p><code>a11ycheck</code> uses a baseline keyed by page, rule, and selector, so an existing violation with a changed contrast ratio stays "existing". That is what makes the gate usable on a codebase with a backlog: the build fails on new regressions, not on history. The other checks follow the same pattern: <code>--fail-on</code> with severity levels, exit codes 0 and 1, and Markdown and JSON reports as artifacts.</p>
+        <p>For the checks that need a baseline, commit the baseline file and treat changes to it as a review item, the same way you review a snapshot test update. A baseline change in a pull request is a visible statement that the set of known issues changed, which is often the most useful part of the conversation.</p>
+
+        <h2>What automation cannot do</h2>
+        <ul>
+          <li><strong>Manual accessibility.</strong> Keyboard-only walkthroughs, focus order in complex widgets, screen reader pronunciation, zoom to 200% text, reduced motion. Automation covers a slice.</li>
+          <li><strong>Security review.</strong> Header findings are configuration hygiene. Threat modelling, authn/authz testing, dependency audit, and penetration testing are separate engagements.</li>
+          <li><strong>Product and data correctness.</strong> A scan will not tell you that the pricing table contradicts the checkout totals.</li>
+          <li><strong>Load and failure behaviour.</strong> Performance budgets measure one page on one run; capacity under traffic and graceful degradation are load tests.</li>
+          <li><strong>Legal and policy.</strong> Cookie banners, consent, data residency, and accessibility compliance statements live outside tool output.</li>
+        </ul>
+        <p>Naming the gaps protects the team from over-trusting a green pipeline, and makes clear which of them need an engagement with a specialist.</p>
+
+        <h2>Where this fits</h2>
+        <p>A release-readiness audit is a small, bounded version of the work we do on client engagements: pick the biggest risks, measure them with tools that give the same answer twice, fix what matters first, and leave a gate behind so the fix stays fixed.</p>
+
+        <div class="callout">
+          <p><strong>Launching soon?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a>; the self-serve commands are listed there and the written review adds a ranked fix list and a human pass. If you want the fixes done with you, or a pre-launch audit as part of an engagement, see our <a href="../#services">services</a>.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./security-headers-measured.html">Security headers, measured: what production sites miss most</a></li>
+        <li><a href="./vitalscheck-performance-budgets.html">Performance budgets in CI with headless Chromium</a></li>
+        <li><a href="./accessibility-gates.html">Accessibility gates that don't lie: baselines, ignores, and manual checks</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"The release-readiness audit we run before launch","item":"https://logismikolabs.com/writing/release-readiness-audit.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

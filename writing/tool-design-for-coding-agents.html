@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool design for coding agents: lessons from two MCP servers</title>
+  <meta name="description" content="Practical lessons from building two stdio MCP servers: small tools, schema design, error surfaces, boundaries, annotations, testing, and npm plus registry distribution." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/tool-design-for-coding-agents.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Tool design for coding agents: lessons from two MCP servers" />
+  <meta property="og:description" content="Practical lessons from building two stdio MCP servers: small tools, schema design, error surfaces, boundaries, annotations, testing, and distribution." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/tool-design-for-coding-agents.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="AI engineering" />
+  <meta property="article:tag" content="mcp" />
+  <meta property="article:tag" content="agents" />
+  <meta property="article:tag" content="tool design" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tool design for coding agents: lessons from two MCP servers" />
+  <meta name="twitter:description" content="Practical lessons from building two stdio MCP servers: small tools, schema design, error surfaces, boundaries, annotations, testing, and distribution." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tool design for coding agents: lessons from two MCP servers","description":"Practical lessons from building two stdio MCP servers: small tools, schema design, error surfaces, boundaries, annotations, testing, and distribution.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/tool-design-for-coding-agents.html"},"url":"https://logismikolabs.com/writing/tool-design-for-coding-agents.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"AI engineering","keywords":"mcp, agents, tool design","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">AI Engineering</p>
+        <h1>Tool design for coding agents: lessons from two MCP servers</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Coding agents changed the economics of small code changes. An agent can wire a header, rename a token, or convert a string to a catalog key faster than a person can review the diff. What it usually cannot do is know whether the result satisfies the constraints the team actually cares about. Building two stdio MCP servers for that gap taught us lessons the tutorials leave out.
+        </p>
+        <p>The studio maintains <a href="../projects/visualqa-mcp/">visualqa-mcp</a> for visual verification and <a href="../projects/auditkit-mcp/">auditkit-mcp</a> for header, token, and locale audits, both at version 0.1.0.</p>
+
+        <h2>What the protocol actually needs</h2>
+        <p>Both servers implement the same minimal surface over newline-delimited JSON-RPC on stdin and stdout:</p>
+        <ul>
+          <li><code>initialize</code> with protocol version negotiation. The servers accept <code>2025-06-18</code>, <code>2025-03-26</code>, and <code>2024-11-05</code>, and answer with the requested version when supported or the default otherwise. Answering with a version you both understand matters more than being newest.</li>
+          <li><code>ping</code>, so a client can check liveness.</li>
+          <li><code>tools/list</code>, returning each tool's name, description, JSON input schema, and optional annotations.</li>
+          <li><code>tools/call</code>, which resolves the tool by name, runs it, and wraps the result as MCP content. A handler that throws is returned as <code>isError: true</code> with a text message, not as a protocol-level error, so the agent sees the failure and can react.</li>
+        </ul>
+        <p>Notifications (messages without an <code>id</code>) get no response. The stdio transport processes messages strictly in order through a promise chain, and swallows failures in the transport loop so one bad line does not kill the server. That is the whole protocol for a local audit server. There is no streaming, no resources, no prompts. Avoiding the parts you do not need keeps the implementation auditable and the behaviour predictable.</p>
+
+        <h2>Lesson 1: small tools, single purpose</h2>
+        <p><code>auditkit-mcp</code> exposes three tools, one per sibling library:</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Library</th><th>Input</th></tr></thead>
+          <tbody>
+            <tr><td><code>check_headers</code></td><td><code>@logismikolabs/headerscheck</code></td><td>a URL</td></tr>
+            <tr><td><code>check_tokens</code></td><td><code>@logismikolabs/tokencheck</code></td><td>token JSON, optional contrast pairs, optional CSS</td></tr>
+            <tr><td><code>check_locales</code></td><td><code>@logismikolabs/localecheck</code></td><td>a base catalog and target catalogs as JSON strings</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p><code>visualqa-mcp</code> follows the same shape with three browser tools: <code>capture_page</code> saves a screenshot and reports layout heuristics, <code>verify_page</code> compares a capture against a baseline and returns PASS or FAIL with the diff ratio and image, and <code>diff_images</code> compares two existing PNGs.</p>
+        <p>None of these is a general-purpose "audit the project" tool. Each takes the smallest input that defines the check, returns a self-contained report, and fails with a message that names what went wrong. Small tools are easier to describe, easier for a model to choose between, and easier to test in isolation. A wide tool with ten options and five modes ends up with a description longer than the useful output.</p>
+
+        <h2>Lesson 2: facts in, findings out</h2>
+        <p>An agent cannot do much with a raw dump of response headers, and giving it one pushes the interpretation back into the prompt. The tools do the interpretation and return findings with a rule id, a severity, and one sentence that says what is wrong. <code>check_headers</code> returns the same compact text report a person gets from the CLI. <code>check_tokens</code> returns the tokencheck summary with rule ids like <code>contrast-failure</code>. <code>check_locales</code> returns localecheck's findings, including the key name that is missing.</p>
+        <p>This matters for the agent loop. After the call, the model has a short list it can map to edits: add the missing header in the edge config, change the token value in the JSON file, add the missing key to the locale catalog. The visual tools make the same trade in the other direction. <code>verify_page</code> returns a verdict, a changed-pixel ratio, a diff image path, and the diff image itself when it is under the inline limit.</p>
+
+        <h2>Lesson 3: schemas are prompts</h2>
+        <p>The JSON schema for each tool is read by the model as part of <code>tools/list</code>. Descriptions on properties are not documentation for humans; they are instructions the agent uses to build the call. <code>auditkit-mcp</code> marks <code>url</code>, <code>tokensJson</code>, <code>baseJson</code>, and the <code>targets</code> array as required, and describes <code>pairsJson</code> and <code>css</code> as optional. The descriptions say what format the strings expect, and the handlers validate before doing any work.</p>
+        <p>The failure mode to avoid is a schema that accepts everything. A tool named <code>audit</code> with a free-form string argument forces the model to guess. Required fields with explicit descriptions cut the guessing. When an argument is invalid, the handler throws before the expensive work starts, which gives the agent a clear message quickly instead of a deep stack trace after a browser launch.</p>
+
+        <h2>Lesson 4: errors are part of the interface</h2>
+        <p>Both servers catch handler errors and return them as a successful JSON-RPC response whose content is the error text and whose <code>isError</code> flag is true. That split matters: protocol errors are for broken clients, tool errors are for expected operational failures like "argument url must be a non-empty string" or "Cannot parse tokensJson as JSON: ...". The agent sees the message in the same content channel it reads normal output from, and most agent loops handle <code>isError</code> by reasoning about the message and retrying with a fix.</p>
+        <p>Write those messages for a reader who cannot see your source. Name the argument, name the file or label, include the underlying parse error. "Invalid input" tells the model nothing; "Argument \"targets\" must be a non-empty array of {locale, json}" tells it exactly what to change.</p>
+
+        <h2>Lesson 5: boundaries are the feature</h2>
+        <p>A local tool that opens URLs or writes files is a small piece of infrastructure with a real attack surface. The two servers draw their boundaries in different places because their jobs differ.</p>
+        <p><code>visualqa-mcp</code> runs a browser and writes screenshots, so it confines every file path to a workspace root (<code>VISUALQA_WORKSPACE</code>, defaulting to the current directory), rejects paths that resolve outside it, caps screenshot size (10 MB by default), caps viewport dimensions, and supports an optional host allowlist (<code>VISUALQA_ALLOWED_HOSTS</code>) so an agent can only reach a dev server. Images above the inline limit are returned as paths rather than base64. Its README is explicit about the residual limitation: symlinks inside the workspace are not resolved, so a symlink can still point elsewhere.</p>
+        <p><code>auditkit-mcp</code> only fetches the URL passed to <code>check_headers</code> and takes token and locale documents inline as JSON strings. It never reads files. <code>check_headers</code> accepts an injected <code>fetch</code> in the library API, which is how tests stay offline and how a host can add its own egress policy.</p>
+        <p>Decide the boundary before writing the tool. For a browser tool that is path confinement, size caps, and an allowlist. For a network tool it is which hosts may be reached and whether credentials ever enter the process. Write the limits into the README next to the install instructions, not in a security appendix nobody reads.</p>
+
+        <h2>Lesson 6: annotations help cautious clients</h2>
+        <p>MCP lets a server describe a tool's behaviour with annotations. Both audit servers mark their read-only checks with <code>readOnlyHint: true</code>; <code>visualqa-mcp</code> adds <code>openWorldHint</code> on tools that touch the network. A cautious client can use those hints to decide whether to ask for confirmation before a call. They are hints, not enforcement, but they cost one line and remove a class of "will this change my files?" hesitation.</p>
+
+        <h2>Lesson 7: test the protocol without the network</h2>
+        <p>The most valuable test for an MCP server is not an end-to-end agent run. It is a direct call to <code>handleLine</code> or <code>handleMessage</code> with a JSON-RPC payload, asserting on the parsed response. Both servers are tested that way. <code>auditkit-mcp</code> passes a fake <code>fetch</code> implementation into <code>createTools</code>, so <code>check_headers</code> is tested with a constructed <code>Response</code> and real <code>Headers</code>, offline. Token and locale tools run against small inline documents. A protocol test checks that <code>initialize</code> returns the expected <code>serverInfo</code>, <code>tools/list</code> returns the expected tool names, and a malformed line produces a parse error with code <code>-32700</code>.</p>
+        <p>The browser tools are harder because they launch Chromium, but the same shape holds: pure helpers (<code>evaluateDiff</code>, <code>formatHeuristics</code>, path resolution, URL validation) are unit tested without a browser, and one integration test covers the launch path.</p>
+
+        <h2>Lesson 8: distribution is separate from the code</h2>
+        <p>A stdio server is useful only if an agent can install and launch it. Both packages publish a <code>bin</code> so <code>npx -y @logismikolabs/auditkit-mcp</code> works as a client command, and both ship a <code>server.json</code> plus an <code>mcpName</code> field in <code>package.json</code> for the official MCP Registry. The registry publish runs through GitHub OIDC (<code>mcp-publisher login github-oidc</code>), verifies ownership through the npm package's <code>mcpName</code>, and requires no long-lived token.</p>
+        <p>Two small details bit during setup and are worth recording for anyone doing the same. The registry validates <code>server.json</code> field lengths, including a 100 character cap on the description, so a long description fails with a 422 after the npm publish has already succeeded. And npm staged publishing applies to brand-new packages: the first publish creates a <code>0.0.0-stage</code> holding version while the real version goes through review, so a registry workflow that waits for the exact npm version should poll with a timeout before running the publisher.</p>
+
+        <h2>What these servers deliberately do not do</h2>
+        <ul>
+          <li><strong>No shell access.</strong> Neither tool runs commands or edits files. The agent does the editing; the tools observe and report.</li>
+          <li><strong>No cross-tool orchestration.</strong> <code>auditkit-mcp</code> does not call a browser, and <code>visualqa-mcp</code> does not call the audit tools. Compose at the agent level or with a CI workflow.</li>
+          <li><strong>No secrets in output.</strong> Configuration is limited to workspace path, size limits, host allowlist, and viewport caps. API keys for vision review in <code>visualqa-mcp</code> are optional and stay in the environment of the caller that needs them.</li>
+          <li><strong>One request at a time.</strong> Stdio messages are handled in order, so a slow capture delays the next call. That is fine for interactive use and easy to reason about.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>If you are building an MCP server, start from a CLI or library that already works and wrap it thinly. The protocol surface is small; the work is in small tool shapes, clear findings, honest boundaries, and tests that do not need an agent to run. If you are adopting one for your team, read its README limits section first and check that its boundaries match the machine you will run it on.</p>
+        <p><code>@logismikolabs/auditkit-mcp</code> (<a href="https://github.com/logismikolabs/auditkit-mcp">github.com/logismikolabs/auditkit-mcp</a>) and <code>@logismikolabs/visualqa-mcp</code> (<a href="https://github.com/logismikolabs/visualqa-mcp">github.com/logismikolabs/visualqa-mcp</a>), both MIT licensed and listed on the MCP Registry.</p>
+
+        <div class="callout">
+          <p><strong>Want your product's checks available to your agents?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a>, or see our <a href="../#services">AI engineering services</a> for custom agent tools built around your own stack.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./llm-as-judge-gate.html">An LLM-as-judge gate you can actually trust</a></li>
+        <li><a href="./ai-agent-architecture.html">AI agent architecture: tools, guardrails, and the human in the loop</a></li>
+        <li><a href="./api-contract-drift.html">Catching API contract drift from real browser traffic</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"Tool design for coding agents: lessons from two MCP servers","item":"https://logismikolabs.com/writing/tool-design-for-coding-agents.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

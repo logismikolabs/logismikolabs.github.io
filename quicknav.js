@@ -90,7 +90,17 @@
         { title: 'What belongs in a technical spec', url: '/writing/technical-spec.html', keys: 'consulting spec technical' },
         { title: 'A launch checklist for the month after an MVP ships', url: '/writing/post-launch-checklist.html', keys: 'consulting launch checklist mvp' },
         { title: 'How to read a studio\u2019s estimate', url: '/writing/reading-a-studio-estimate.html', keys: 'consulting estimate pricing' },
-        { title: '180 components, zero dependencies: a framework-free design system', url: '/writing/web-design-system-zero-dependencies.html', keys: 'web design system components zero dependencies' }
+        { title: '180 components, zero dependencies: a framework-free design system', url: '/writing/web-design-system-zero-dependencies.html', keys: 'web design system components zero dependencies' },
+        { title: 'Security headers, measured: what production sites miss most', url: '/writing/security-headers-measured.html', keys: 'web security headers csp hsts headerscheck' },
+        { title: 'Performance budgets in CI with headless Chromium', url: '/writing/vitalscheck-performance-budgets.html', keys: 'web performance core web vitals ci vitalscheck' },
+        { title: 'Catching API contract drift from real browser traffic', url: '/writing/api-contract-drift.html', keys: 'web openapi api testing contractcheck drift' },
+        { title: 'Design tokens that stay honest', url: '/writing/design-tokens-that-stay-honest.html', keys: 'web design tokens contrast tokencheck' },
+        { title: 'Localisation QA before you enter a new market', url: '/writing/localisation-qa.html', keys: 'web localisation i18n localecheck' },
+        { title: 'Accessibility gates that don\u2019t lie: baselines, ignores, and manual checks', url: '/writing/accessibility-gates.html', keys: 'web accessibility wcag a11ycheck baseline' },
+        { title: 'Tool design for coding agents: lessons from two MCP servers', url: '/writing/tool-design-for-coding-agents.html', keys: 'ai mcp agents tool design visualqa auditkit' },
+        { title: 'An LLM-as-judge gate you can actually trust', url: '/writing/llm-as-judge-gate.html', keys: 'ai llm evaluation judge calibration promptcheck' },
+        { title: 'The release-readiness audit we run before launch', url: '/writing/release-readiness-audit.html', keys: 'consulting launch audit release readiness' },
+        { title: 'CI supply chain hardening without slowing the team', url: '/writing/ci-supply-chain-hardening.html', keys: 'consulting github actions supply chain ci-audit' }
       ]
     },
     {

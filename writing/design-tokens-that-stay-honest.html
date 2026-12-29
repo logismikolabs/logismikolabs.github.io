@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design tokens that stay honest</title>
+  <meta name="description" content="Design token formats, alias resolution, CSS custom property drift, WCAG contrast pairs with alpha compositing, and a token check pipeline in CI with tokencheck and web-design-system." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/design-tokens-that-stay-honest.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Design tokens that stay honest" />
+  <meta property="og:description" content="Design token formats, alias resolution, CSS drift, WCAG contrast pairs with alpha compositing, and a token check pipeline in CI with tokencheck and web-design-system." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/design-tokens-that-stay-honest.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="design tokens" />
+  <meta property="article:tag" content="contrast" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Design tokens that stay honest" />
+  <meta name="twitter:description" content="Design token formats, alias resolution, CSS drift, WCAG contrast pairs with alpha compositing, and a token check pipeline in CI." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Design tokens that stay honest","description":"Design token formats, alias resolution, CSS custom property drift, WCAG contrast pairs with alpha compositing, and a token check pipeline in CI.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/design-tokens-that-stay-honest.html"},"url":"https://logismikolabs.com/writing/design-tokens-that-stay-honest.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"Web engineering","keywords":"design tokens, contrast","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Web Engineering</p>
+        <h1>Design tokens that stay honest</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Design tokens are the interface between design and code. That is the theory. In practice a token system grows a second life as a pile of aliases, CSS custom properties, theme overrides, and dead entries nobody dares remove. This is how tokencheck v0.1.0 and web-design-system keep the contract enforced: aliases, CSS drift, and contrast measured before users do.
+        </p>
+
+        <h2>Two token formats, one model</h2>
+        <p><code>tokencheck</code> reads two shapes of JSON. The first is the W3C Design Tokens community format, where each leaf is an object with <code>$value</code> and optionally <code>$type</code>:</p>
+        <pre><code>{
+  "color": {
+    "bg": { "$type": "color", "$value": "#080d17" },
+    "text": { "$type": "color", "$value": "#f8fafc" },
+    "muted": { "$value": "{color.text}" }
+  }
+}</code></pre>
+        <p>The second is plain nested JSON whose leaves are strings or numbers. Both are flattened into the same internal model: a list of tokens with a dot-separated path, a value, an optional type, and a source label. Arrays are skipped, because a font stack or a shadow list has no single scalar value to compare or measure. The W3C format carries type information, which lets the tool validate colour values specifically; the plain format is easier to generate from a script or spread sheet.</p>
+
+        <h2>Aliases are where systems rot first</h2>
+        <p>An alias is a token whose value is another token's path in braces, like <code>{color.text.primary}</code>. A semantic layer (<code>color.action.primary</code>) can point at a brand layer (<code>color.brand.teal</code>) so a rebrand changes one primitive and every semantic consumer follows.</p>
+        <p>The failure modes are predictable. An alias points at a token someone deleted. Two aliases point at each other. A chain runs five levels deep and nobody can say what the final value is. A typo turns <code>{color.text}</code> into a literal string that happens to render as text. The tool resolves every alias to its final value, records the chain it followed, and reports <code>broken-alias</code> as an error when a target is missing or the chain cycles. That error is the single most valuable check in the suite, because a broken alias is a production bug waiting for a component to render a raw <code>{color.text}</code> on screen.</p>
+        <p>A practical rule that falls out of this: keep alias chains to one hop where possible, semantic to primitive, and do not alias a component-specific token to another component-specific token.</p>
+
+        <h2>From token paths to CSS custom properties</h2>
+        <p>The component layer consumes tokens through CSS custom properties. The mapping is mechanical: a token path becomes a custom property name by kebab-casing every segment and joining with a hyphen. <code>color.text.primary</code> maps to <code>--color-text-primary</code>; <code>color.brandAccent</code> maps to <code>--color-brand-accent</code>.</p>
+        <p>When you pass a stylesheet to <code>tokencheck</code> with <code>--css</code>, it parses the declarations and checks both directions: every token has a matching custom property, and every custom property declared in the stylesheet comes from a token. Mismatches are warnings, <code>css-missing</code> and <code>css-extra</code>. If a stylesheet is generated from the token file, a drift warning usually means the generator was not rerun. One documented limit: the CSS scan is textual. Comments are not stripped, and custom properties declared inside <code>@media</code> blocks are read like any other declaration.</p>
+
+        <h2>Measuring contrast before users do</h2>
+        <p>A token system knows the exact colours. That makes contrast a calculation, not a review. <code>tokencheck</code> takes a list of contrast pairs:</p>
+        <pre><code>{
+  "pairs": [
+    { "fg": "color.text", "bg": "color.bg", "min": 4.5, "label": "Body text on page" },
+    { "fg": "color.muted", "bg": "color.bg", "min": 4.5, "label": "Muted text" }
+  ]
+}</code></pre>
+        <p>Each pair resolves both tokens, measures the WCAG 2.x contrast ratio, and compares it against <code>min</code>, which defaults to 4.5. Two rules are possible: <code>contrast-error</code> when a pair references an unknown token or an unparseable colour, and <code>contrast-failure</code> when a measured pair drops below its minimum. This catches the most common accessibility regression in design systems: a theme tweak or a muted colour chosen by eye drops a label from 4.6:1 to 4.2:1, and the failure surfaces in an audit much later.</p>
+        <p>The supported colour syntax is deliberately explicit: <code>#rgb</code>, <code>#rgba</code>, <code>#rrggbb</code>, <code>#rrggbbaa</code>, <code>rgb()</code> and <code>rgba()</code>, and <code>hsl()</code> and <code>hsla()</code> with comma or space syntax. Named colours, <code>color-mix()</code>, gradients, and <code>oklch()</code> are reported as unsupported rather than guessed at; a wrong ratio is worse than a clear "cannot measure this".</p>
+        <p>Alpha handling is worth stating plainly. A translucent background is composited over white before measuring, and a translucent foreground over that background. That matches a light page with no image behind the text. A card sitting over a photograph or a gradient cannot be measured statically; the tool's estimate applies the same white composite, so treat pairs over imagery as approximations.</p>
+
+        <h2>The workflow that keeps it working</h2>
+        <ul>
+          <li><strong>Keep one source of truth.</strong> Tokens live in a JSON file (or files) in the repository. The CSS custom property stylesheet is generated from it or verified against it. Never hand-edit both.</li>
+          <li><strong>Add the check to CI.</strong> A <code>tokencheck check</code> step in the token package or design-system pipeline runs in milliseconds and fails on errors. There is a composite Action for repositories that prefer it: <code>logismikolabs/tokencheck@v0.1.0</code> with <code>args: check --tokens tokens.json --css styles.css --pairs pairs.json --report tokencheck-report.md</code>.</li>
+          <li><strong>Gate unused tokens only when you mean to.</strong> <code>--usage</code> takes source files and flags tokens no rule references through <code>var(--...)</code> and no other token aliases. Start it as a report, not a gate; some tokens are consumed by generated code or external consumers.</li>
+          <li><strong>Review contrast pairs like tests.</strong> A pull request that changes a pair's <code>min</code> or a token value changes the guarantee. Pair mutations in the diff are the moment to ask whether the change was intentional.</li>
+        </ul>
+
+        <h2>How this pairs with web-design-system</h2>
+        <p><a href="../projects/web-design-system/">web-design-system</a> components reference semantic custom properties such as <code>--color-teal</code>, <code>--color-ink</code>, <code>--color-line</code>, <code>--space-4</code>, and <code>--font-sans</code>, each with a literal brand fallback, so components render correctly even before the token stylesheet loads. That fallback is a resilience feature and a small hazard: if the tokens drift badly, the page still renders with the built-in palette, and nobody notices the drift until a theme switch. Running <code>tokencheck</code> over the token file, the generated stylesheet, and the pairs the design system exposes catches the drift without relying on the fallback.</p>
+        <p>The same structure supports dark themes. The design system flips tokens under <code>data-theme="dark"</code> and <code>prefers-color-scheme</code>. Contrast pairs should be declared for both themes, because a ratio that passes in light mode can fail in dark mode and the static check is the cheapest place to catch it.</p>
+
+        <h2>Limits, stated plainly</h2>
+        <ul>
+          <li><strong>Supported colour syntax only.</strong> Named colours, <code>color-mix()</code>, gradients, and <code>oklch()</code> are reported as unsupported rather than interpreted.</li>
+          <li><strong>Composite over white.</strong> Translucent backgrounds are assumed to sit over white. Text over photos, video, or gradients is approximated.</li>
+          <li><strong>Textual CSS scan.</strong> Comments are not stripped, and declarations inside media queries are read like any other. Media-query-specific overrides should be modelled as separate token groups if they matter.</li>
+          <li><strong>Reference-based unused detection.</strong> The <code>--usage</code> scan follows <code>var(--...)</code> references and token aliases. Tokens imported in TypeScript or generated at build time are invisible to it.</li>
+          <li><strong>No plural or layout validation.</strong> Token checks are about consistency and contrast. They do not check type-scale rhythm, spacing progression, or visual hierarchy. Those remain design review work.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>A token system is worth building when it prevents drift, and it prevents drift when the contract is checked. The tool is small on purpose: resolve aliases, map to CSS custom properties, compare both directions, measure contrast, report, exit non-zero. Everything else is design judgement and belongs in review.</p>
+        <p>Tool: <code>@logismikolabs/tokencheck</code> (MIT, zero runtime dependencies), CLI and library with <code>loadTokens</code>, <code>runChecks</code>, <code>checkContrastPairs</code>, <code>contrastRatio</code>, and report formatters; source and docs at <a href="https://github.com/logismikolabs/tokencheck">github.com/logismikolabs/tokencheck</a>. Component side: <a href="../projects/web-design-system/">web-design-system</a>, 180 framework-free Custom Elements on the same token layer.</p>
+
+        <div class="callout">
+          <p><strong>Design system drifting from its tokens?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a> for a ranked list including real rendered contrast findings, or see our <a href="../#services">web engineering services</a>.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./web-design-system-zero-dependencies.html">180 components, zero dependencies: a framework-free design system</a></li>
+        <li><a href="./visual-testing-dark-mode.html">Testing dark mode and theming visually</a></li>
+        <li><a href="./accessibility-gates.html">Accessibility gates that don't lie</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"Design tokens that stay honest","item":"https://logismikolabs.com/writing/design-tokens-that-stay-honest.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

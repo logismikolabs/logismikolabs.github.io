@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Performance budgets in CI with headless Chromium</title>
+  <meta name="description" content="Measure LCP, CLS, TTFB, transfer size, and request count in headless Chromium, set budgets that catch regressions without flaking, and gate performance in CI." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/vitalscheck-performance-budgets.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Performance budgets in CI with headless Chromium" />
+  <meta property="og:description" content="Measure LCP, CLS, TTFB, transfer size, and request count in headless Chromium, set budgets that catch regressions without flaking, and gate performance in CI." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/vitalscheck-performance-budgets.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="performance" />
+  <meta property="article:tag" content="core web vitals" />
+  <meta property="article:tag" content="ci" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Performance budgets in CI with headless Chromium" />
+  <meta name="twitter:description" content="Measure LCP, CLS, TTFB, transfer size, and request count in headless Chromium, set budgets that catch regressions without flaking, and gate performance in CI." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Performance budgets in CI with headless Chromium",
+    "description": "Measure LCP, CLS, TTFB, transfer size, and request count in headless Chromium, set budgets that catch regressions without flaking, and gate performance in CI.",
+    "datePublished": "2026-12-28",
+    "dateModified": "2026-12-28",
+    "author": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/" },
+    "publisher": { "@type": "Organization", "name": "Logismiko Labs", "url": "https://logismikolabs.com/", "logo": { "@type": "ImageObject", "url": "https://logismikolabs.com/favicon.svg" } },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "https://logismikolabs.com/writing/vitalscheck-performance-budgets.html" },
+    "url": "https://logismikolabs.com/writing/vitalscheck-performance-budgets.html",
+    "image": "https://logismikolabs.com/assets/banner.jpg",
+    "articleSection": "Web engineering",
+    "keywords": "performance, core web vitals, ci",
+    "inLanguage": "en-US"
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../">
+        <img src="../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../#process">Process</a>
+        <a href="./">Writing</a>
+        <a href="/faq/">FAQ</a>
+        <a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Web Engineering</p>
+        <h1>Performance budgets in CI with headless Chromium</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Performance work has a lifecycle problem. Nobody disagrees that a fast page is better, yet the bytes creep back the moment a feature sprint starts. A hero image gets replaced with a larger one, a third-party script is added for a campaign, and a page that loaded in 1.4 seconds at launch now takes 3.2. The fix is not another dashboard; it is a budget enforced in CI.
+        </p>
+
+        <h2>Lab numbers and field numbers are different tools</h2>
+        <p>Field data (Real User Monitoring, the Chrome UX Report, your analytics) is the truth about your users. It reflects their devices, networks, and cache state. It is also slow to move, noisy, and impossible to use as a gate: a single release rarely produces a meaningful shift in a rolling 28-day window.</p>
+        <p>Lab measurement is the opposite. A single run in a controlled headless browser is not the truth about every user, but it is reproducible. If the same page on the same runner suddenly takes 900 ms longer to render, that is signal. Use field data to decide which pages matter and what your users experience; use a lab budget in CI to stop regressions from landing in the first place.</p>
+
+        <h2>The five metrics worth budgeting</h2>
+        <p>The studio's <code>vitalscheck</code> v0.1.0 measures five numbers from one headless Chromium load:</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>What it captures</th><th>Default budget</th></tr></thead>
+          <tbody>
+            <tr><td>Largest Contentful Paint (LCP)</td><td>When the largest text or image block finishes rendering</td><td>2500 ms</td></tr>
+            <tr><td>Cumulative Layout Shift (CLS)</td><td>Layout instability, excluding shifts caused by recent input</td><td>0.1</td></tr>
+            <tr><td>Time to First Byte (TTFB)</td><td>From navigation start to the first byte of the response</td><td>800 ms</td></tr>
+            <tr><td>Transfer size</td><td>Encoded bytes sent over the wire, from the DevTools protocol</td><td>1500000 bytes</td></tr>
+            <tr><td>Request count</td><td>Requests the browser made during the run</td><td>60</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The defaults align with the common Core Web Vitals thresholds: LCP at or under 2.5 seconds is "good", CLS at or under 0.1 is "good", and a sub-second TTFB is a healthy origin. They are starting points, not universal truth. A B2B analytics dashboard and a public marketing page should not have the same budget, and neither should a checkout flow.</p>
+
+        <h2>How the measurement works</h2>
+        <p><code>vitalscheck</code> launches headless Chromium through Playwright, opens a 1280x800 viewport by default, and injects a small script before navigation that installs two <code>PerformanceObserver</code>s. One records the latest <code>largest-contentful-paint</code> candidate as LCP. The other sums <code>layout-shift</code> entries where <code>hadRecentInput</code> is false, giving CLS.</p>
+        <p>TTFB comes from the navigation timing entry (<code>responseStart</code> minus <code>startTime</code>). Transfer size does not come from summing <code>Content-Length</code> headers, which lie whenever compression or chunked transfer is in play. The tool opens a DevTools protocol session and adds <code>encodedDataLength</code> from <code>Network.loadingFinished</code> events, which is what the wire actually sent during the run. Request count comes from Playwright's request events.</p>
+        <p>After the page reaches <code>load</code>, the tool waits for network idle (with a five second cap), adds a 300 ms settle window, and reads the observer state. The CLI compares the metrics against budgets and exits <code>0</code> within budget, <code>1</code> when any budget is exceeded, and <code>2</code> on usage or navigation errors.</p>
+        <pre><code>vitalscheck https://staging.example.com/ --lcp 2000 --report vitals.md --json vitals.json</code></pre>
+        <p>Every budget has a flag (<code>--lcp</code>, <code>--cls</code>, <code>--ttfb</code>, <code>--transfer</code>, <code>--requests</code>), so a team can tune thresholds per route without editing code. The library exports <code>collectMetrics</code> and <code>evaluateBudgets</code> for custom pipelines.</p>
+
+        <h2>Choosing budgets that catch regressions without flaking</h2>
+        <p>Three rules keep a budget useful instead of annoying.</p>
+        <ul>
+          <li><strong>Start from a measured baseline, not a wish.</strong> Run the tool against production and staging several times on a quiet machine. Take the median. Set the initial budget at roughly baseline plus ten percent. That catches real regressions immediately, while allowing normal run-to-run variance. If the baseline LCP is 3200 ms, setting the budget to 2500 ms on day one produces a permanently red pipeline that your team learns to ignore. Set 3500, fix the page, then ratchet down.</li>
+          <li><strong>Never gate on a single sample in a noisy environment.</strong> A single run is a sample. Runner CPU contention, cold DNS, and third-party timing can move numbers by ten to twenty percent. If you gate on a busy self-hosted runner, run the page three times and gate on the median, or gate on a larger route set. A single page on a shared runner is a smoke test; a set of key pages with a margin is a gate.</li>
+          <li><strong>Split budgets by page class.</strong> The largest contentful paint of an image-heavy listing page is not comparable to a text-only documentation page. Give the marketing home page an LCP budget of 2500 ms. Give an internal tool a TTFB budget and a transfer budget with a looser LCP. Store the per-route flags in your workflow matrix or a small script that calls the library for each route.</li>
+        </ul>
+
+        <h2>Wiring it into CI</h2>
+        <p>The cleanest pattern is an after-deploy job against staging, plus a second job on a schedule against production for drift. The one against staging runs on every merge to the main branch, after the deploy step succeeds:</p>
+        <pre><code>- name: Install browser
+  run: npx playwright install --with-deps chromium
+
+- name: Performance budgets
+  run: |
+    npx @logismikolabs/vitalscheck https://staging.example.com/ \
+      --lcp 2500 --cls 0.1 \
+      --report performance.md --json performance.json</code></pre>
+        <p>Attach <code>performance.md</code> and <code>performance.json</code> as workflow artifacts so a failing job links straight to what changed. For several routes, write a small Node script that imports <code>collectMetrics</code> and <code>evaluateBudgets</code>, reports all of them, and exits non-zero if any exceeded its budget:</p>
+        <pre><code>import { collectMetrics, evaluateBudgets } from '@logismikolabs/vitalscheck';
+
+const routes = [
+  { url: 'https://staging.example.com/', budgets: { lcpMs: 2500, cls: 0.1 } },
+  { url: 'https://staging.example.com/pricing', budgets: { lcpMs: 2500, cls: 0.1 } },
+  { url: 'https://staging.example.com/docs', budgets: { lcpMs: 1800, cls: 0.05, transferBytes: 600000 } },
+];
+
+let failed = false;
+for (const route of routes) {
+  const metrics = await collectMetrics(route.url);
+  const findings = evaluateBudgets(metrics, route.budgets);
+  console.log(route.url, metrics.lcpMs, metrics.cls, metrics.transferBytes);
+  if (findings.length > 0) {
+    failed = true;
+    for (const finding of findings) console.error(' ', finding.message);
+  }
+}
+process.exitCode = failed ? 1 : 0;</code></pre>
+        <p>The exit code convention (0 pass, 1 fail, 2 error) is the same one the rest of the studio suite uses, so a workflow can treat usage errors differently from budget failures.</p>
+
+        <h2>Common sources of noise and false failures</h2>
+        <ul>
+          <li><strong>What the page loads from the network.</strong> Third-party embeds, ads, chat widgets, and A/B testing tools come and go. If a page depends on a vendor whose latency varies, exclude that widget from the gated route or give the route a wider margin.</li>
+          <li><strong>Cache and cookies.</strong> A fresh browser context is always a cold cache. That is usually what you want to measure, but keep in mind returning users are faster. Gate the experience a first-time visitor gets.</li>
+          <li><strong>LCP and animations.</strong> An animated entry can produce multiple LCP candidates. The tool records the latest candidate, which matches what users see settle. If a page has an infinite spinner where the hero should be, LCP will look worse than the design intends; that is useful signal.</li>
+          <li><strong>Authenticated pages.</strong> The tool does not sign in. Gate the public entry page in CI, and use the library with your own Playwright context when you need to measure a signed-in route.</li>
+          <li><strong>Animations that shift layout.</strong> CLS excludes shifts within 500 ms of user input. Entrance animations triggered on load still count. If a skeleton screen swaps to content without reserved dimensions, CLS will find it.</li>
+        </ul>
+
+        <h2>Limits, stated plainly</h2>
+        <ul>
+          <li><strong>One run, one page, one viewport.</strong> The tool measures a single load at 1280x800. It does not emulate slow networks or low-end CPUs unless you extend <code>collectMetrics</code> with your own CDP throttling; do that when your users are mostly on mobile.</li>
+          <li><strong>A settle window, not forever.</strong> Layout shifts after the 300 ms settle window are not counted. Long after-load animations or lazy sections below the fold are outside the measurement.</li>
+          <li><strong>No user flows.</strong> The tool opens a URL and waits. It does not scroll, click, open menus, or test interactions. Interaction-to-next-paint needs a scripted Playwright flow, which is a different tool.</li>
+          <li><strong>Lab budgets are regression gates.</strong> A passing run is not a Core Web Vitals field certificate. It means this headless Chromium, on this machine, saw the page arrive within the budgets you set.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>Performance work becomes durable when the number is enforced where changes land. A budget in CI turns "we should keep the site fast" into a check with an owner, a threshold, and an artifact to look at when it fails.</p>
+        <p>Tool: <code>@logismikolabs/vitalscheck</code> (MIT, Node.js 20+, one dependency: Playwright), source and docs at <a href="https://github.com/logismikolabs/vitalscheck">github.com/logismikolabs/vitalscheck</a>. Pair it with <a href="../projects/screencap/">screencap</a> and <a href="../projects/screencheck/">screencheck</a> for visual evidence on the same routes.</p>
+
+        <div class="callout">
+          <p><strong>Page slower than it should be?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a> for a ranked list of performance, accessibility, and security findings. Need help making a slow product fast? See our <a href="../#services">web development and consulting services</a>.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./release-readiness-audit.html">The release-readiness audit we run before launch</a></li>
+        <li><a href="./26-pages-in-7-69-seconds.html">26 pages in 7.69 seconds</a></li>
+        <li><a href="./design-tokens-that-stay-honest.html">Design tokens that stay honest</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Writing", "item": "https://logismikolabs.com/writing/" },
+        { "@type": "ListItem", "position": 3, "name": "Performance budgets in CI with headless Chromium", "item": "https://logismikolabs.com/writing/vitalscheck-performance-budgets.html" }
+      ]
+    }
+  ]
+}
+</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> ·
+        <a href="https://github.com/logismikolabs">GitHub</a> ·
+        <a href="https://www.instagram.com/logismikolabs/">Instagram</a> ·
+        <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> ·
+        <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

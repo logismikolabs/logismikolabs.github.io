@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Localisation QA before you enter a new market</title>
+  <meta name="description" content="Localisation QA for translation catalogs: missing keys, placeholder mismatches, source key scans, pseudo-localisation for layout tests, and a CI gate with localecheck." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/localisation-qa.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Localisation QA before you enter a new market" />
+  <meta property="og:description" content="Localisation QA for translation catalogs: missing keys, placeholder mismatches, source key scans, pseudo-localisation, and a CI gate with localecheck." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/localisation-qa.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="localisation" />
+  <meta property="article:tag" content="i18n" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Localisation QA before you enter a new market" />
+  <meta name="twitter:description" content="Localisation QA for translation catalogs: missing keys, placeholder mismatches, source key scans, pseudo-localisation, and a CI gate with localecheck." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Localisation QA before you enter a new market","description":"Localisation QA for translation catalogs: missing keys, placeholder mismatches, source key scans, pseudo-localisation, and a CI gate with localecheck.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/localisation-qa.html"},"url":"https://logismikolabs.com/writing/localisation-qa.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"Web engineering","keywords":"localisation, i18n","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Web Engineering</p>
+        <h1>Localisation QA before you enter a new market</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Localisation has a failure mode that is worse than a typo: it is silent. A key is added to the English catalog during a sprint, nobody copies it to French or German, and the product ships with one English button in the middle of a translated checkout. The build passes, the tests pass, the page renders. Only a customer in Lyon sees the mixture.
+        </p>
+
+        <h2>Catalogs, flattened</h2>
+        <p>The input to <a href="../projects/localecheck/">localecheck</a> v0.1.0 is a directory of <code>&lt;locale&gt;.json</code> files plus a base locale name, defaulting to <code>en</code>. Catalogs can be flat or nested JSON:</p>
+        <pre><code>{
+  "nav": { "home": "Home", "signIn": "Sign in" },
+  "cart": { "items": "You have {count} items" }
+}</code></pre>
+        <p>Nested objects and arrays are flattened to dot-separated keys (<code>nav.home</code>, <code>cart.items</code>, <code>steps.0</code>) for comparison, and the library can unflatten them again in sorted order when you need to write a catalog back. The base locale defines the reference key set. Every other <code>&lt;locale&gt;.json</code> in the directory is compared against it, and a missing file is an empty target, so a locale list that has drifted is visible immediately.</p>
+
+        <h2>The seven rules</h2>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Severity</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>missing-key</code></td><td>error</td><td>A key in the base locale is absent from a target catalog</td></tr>
+            <tr><td><code>empty-value</code></td><td>error</td><td>A catalog value is an empty or whitespace-only string</td></tr>
+            <tr><td><code>placeholder-mismatch</code></td><td>error</td><td>A translation uses different placeholders than the base string</td></tr>
+            <tr><td><code>unknown-key</code></td><td>error</td><td>Source calls <code>t('key')</code> with a key not in the base catalog</td></tr>
+            <tr><td><code>extra-key</code></td><td>warning</td><td>A target catalog has a key the base locale does not</td></tr>
+            <tr><td><code>untranslated</code></td><td>warning</td><td>A target value is identical to the base value</td></tr>
+            <tr><td><code>unused-key</code></td><td>warning</td><td>With <code>--unused</code>, a base key is not found in the scanned source</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Severity matters for adoption. The errors are breakage: missing translated content, a broken interpolation, a call to a key that does not exist. The warnings are hygiene or judgement: an identical string might be a brand name that is intentionally not translated, and an unused key may be referenced through a dynamic key the scanner cannot see. The CLI exits <code>1</code> when any error-level finding exists by default, and <code>--fail-on warning</code> makes warnings fail too when the team is ready.</p>
+        <pre><code>localecheck check --locales ./locales --base en --report localecheck-report.md
+
+localecheck check --locales ./locales --base en --source src/app.ts --source src/cart.ts --unused</code></pre>
+
+        <h2>Placeholders: the three syntaxes that bite</h2>
+        <p>Interpolation mismatches are the most disruptive catalog bug because the page still renders, just wrong. The tool extracts placeholder names from both the base and the target string and compares them as sets. Three styles are recognised:</p>
+        <ul>
+          <li><code>{{name}}</code> (mustache).</li>
+          <li><code>{name}</code> (single braces that start with a letter or underscore).</li>
+          <li><code>%s</code>, <code>%d</code>, <code>%i</code>, <code>%f</code>, with optional flags and width, and positional forms such as <code>%1$s</code>.</li>
+        </ul>
+        <p>If the base string says <code>You have {count} items</code> and the translation says <code>Vous avez {nombre} éléments</code>, the tool reports <code>placeholder-mismatch</code> and names the key. The comparison is set-based, so reordering is allowed (and necessary, since word order differs by language), and repeated placeholders are deduplicated. What the check cannot catch is a translation that keeps the right placeholder but puts it in a sentence where it means something else; that is a review problem. The practical advice: do not rename placeholders between base and target strings, and do not translate the name inside the braces.</p>
+
+        <h2>Pseudo-localisation as a layout test</h2>
+        <p>Translation changes string length. A button that fits in English overflows in German, a two-line error collapses into four in Finnish, and a Chinese label in a narrow sidebar can push a badge off screen. Pseudo-localisation lets you see those layouts before a single translation is written.</p>
+        <pre><code>localecheck pseudo --locales ./locales --base en --out ./locales/pseudo.json</code></pre>
+        <p>The transformation accents every letter, expands vowels, wraps each string in <code>⟦ ... ⟧</code>, and preserves placeholders so the pseudo catalog still interpolates. Point the application at the pseudo locale and your existing screenshot or visual QA pass shows which layouts break under longer, wider strings. Because placeholders stay intact, the pages still render rather than blanking out, which makes the output usable in an automated screenshot crawl.</p>
+        <p>Two cautions. Pseudo-localised text is for layout checks, not for human reading; do not ship it as a real locale. And expansion is not uniform: if a layout survives the pseudo locale but breaks in a real German translation, look at the actual translated string before blaming the tool.</p>
+
+        <h2>Scanning source for key usage</h2>
+        <p>If the product source contains literal calls such as <code>t('key')</code>, <code>t("key")</code>, <code>t(`key`)</code>, or member calls like <code>i18n.t('key')</code>, the tool can extract the keys and compare them with the catalog in both directions. Forward: a call to a key that is not in the base catalog is <code>unknown-key</code>, an error. These are the silent blank labels at runtime, invisible to catalog-only comparison because the key was never added anywhere. Backward: with <code>--unused</code>, a base key that no scanned source file references is a warning, the cleanup pass that finds the keys left behind by deleted features.</p>
+        <p>Be deliberate about false positives: dynamic keys built by concatenation, keys routed through constants, and keys used by other repositories or runtime configuration are invisible to a literal scan. An allowlist or a <code>--fail-on error</code> policy keeps the warning useful instead of noisy.</p>
+
+        <h2>Fitting it into CI before a market launch</h2>
+        <ol>
+          <li><strong>Commit the catalogs.</strong> Locale JSON files live in the repository with the code, reviewed in pull requests like any other change.</li>
+          <li><strong>Gate errors on every pull request.</strong> Run <code>localecheck check</code> with the default <code>--fail-on error</code> in the CI workflow. Missing keys and placeholder mismatches cannot merge.</li>
+          <li><strong>Report warnings as artifacts.</strong> Write <code>--report localecheck-report.md</code> and <code>--json</code> to an artifact so the localisation lead can see untranslated and extra keys without blocking unrelated work.</li>
+          <li><strong>Scan a pseudo locale through visual QA.</strong> Generate <code>pseudo.json</code> in the workflow and run the screenshot or screencheck pass against a preview built with it. Layout failures surface as visual findings, not as customer emails after launch.</li>
+          <li><strong>Tighten to warnings.</strong> Once the catalog is clean and dynamic-key exceptions are understood, move the gate to <code>--fail-on warning</code>.</li>
+        </ol>
+        <p>The same gate is available as a composite Action in CI: <code>logismikolabs/localecheck@v0.1.0</code> with <code>args: check --locales ./locales --base en --report localecheck-report.md</code>.</p>
+
+        <h2>Limits, stated plainly</h2>
+        <ul>
+          <li><strong>JSON catalogs only.</strong> YAML, <code>.po</code>, <code>.xliff</code>, and ICU MessageFormat files are not parsed. Teams using those formats need a conversion step or a different tool.</li>
+          <li><strong>Source scanning is literal.</strong> Dynamic keys, concatenated keys, constants, and other translation APIs are not traced. <code>unused-key</code> warnings can be false positives for those cases.</li>
+          <li><strong>Placeholders compare as sets.</strong> Reordering passes; meaning is not checked.</li>
+          <li><strong>Plural categories are not validated.</strong> The tool does not know that a language has different plural forms or that <code>one</code>/<code>other</code> keys are missing.</li>
+          <li><strong>Pseudo-localisation is not a translation.</strong> It exercises layout and interpolation, not grammar, tone, or cultural fit.</li>
+          <li><strong>Translation quality is out of scope.</strong> Native review remains part of the process.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>Localisation QA is one of the cheapest quality gates available: dependencies zero, runtime milliseconds, and failures that are otherwise invisible until a customer sees a mixed-language screen. Before a market launch, the catalog check belongs next to the security headers scan, the accessibility crawl, and the performance budget.</p>
+        <p>Tool: <code>@logismikolabs/localecheck</code> (MIT, zero runtime dependencies), CLI and library with catalog flattening, placeholder comparison, source key scanning, pseudo-localisation, terminal and Markdown reports; source and docs at <a href="https://github.com/logismikolabs/localecheck">github.com/logismikolabs/localecheck</a>. Also available as the Action <code>logismikolabs/localecheck@v0.1.0</code>.</p>
+
+        <div class="callout">
+          <p><strong>Planning a launch in a new market?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a>, or see our <a href="../#services">web and product engineering services</a>.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./release-readiness-audit.html">The release-readiness audit we run before launch</a></li>
+        <li><a href="./design-tokens-that-stay-honest.html">Design tokens that stay honest</a></li>
+        <li><a href="./accessibility-gates.html">Accessibility gates that don't lie</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"Localisation QA before you enter a new market","item":"https://logismikolabs.com/writing/localisation-qa.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

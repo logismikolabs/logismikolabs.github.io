@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Web engineering notes | Logismiko Labs</title>
-  <meta name="description" content="Engineering notes on a framework-free web design system: Custom Elements on shared brand tokens, zero dependencies, and component size budgets." />
+  <meta name="description" content="Engineering notes on security headers, performance budgets, API contracts, design tokens, localisation QA, accessibility gates, and a framework-free web design system." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/topics/web/" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="Web engineering notes | Logismiko Labs" />
-  <meta property="og:description" content="Engineering notes on a framework-free web design system: Custom Elements on shared brand tokens, zero dependencies, and component size budgets." />
+  <meta property="og:description" content="Engineering notes on security headers, performance budgets, API contracts, design tokens, localisation QA, accessibility gates, and a framework-free web design system." />
   <meta property="og:url" content="https://logismikolabs.com/writing/topics/web/" />
   <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta property="og:image:width" content="1600" />
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Logismiko Labs: measured tools for shipping software" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Web engineering notes | Logismiko Labs" />
-  <meta name="twitter:description" content="Engineering notes on a framework-free web design system: Custom Elements on shared brand tokens, zero dependencies, and component size budgets." />
+  <meta name="twitter:description" content="Engineering notes on security headers, performance budgets, API contracts, design tokens, localisation QA, accessibility gates, and a framework-free web design system." />
   <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta name="twitter:image:alt" content="Logismiko Labs: measured tools for shipping software" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -79,8 +79,8 @@
         <header class="archive-hero">
           <p class="post-context">Logismiko Labs · Writing · Topic</p>
           <h1>Web engineering</h1>
-          <p class="lede">Framework-free custom elements on shared brand tokens, measured against a size budget per component.</p>
-          <p class="archive-meta"><span>1 note</span></p>
+          <p class="lede">Security headers, performance budgets, API contracts, design tokens, localisation QA, accessibility gates, and framework-free custom elements on shared brand tokens.</p>
+          <p class="archive-meta"><span>7 notes</span></p>
         </header>
 
         <ol class="topic-list">
@@ -88,6 +88,36 @@
             <h2><a href="/writing/web-design-system-zero-dependencies.html">180 components, zero dependencies: a framework-free design system</a></h2>
             <p class="topic-meta"><time datetime="2026-12-23">December 23, 2026</time><span>5 min read</span></p>
             <p class="topic-summary">Framework-free Custom Elements on brand tokens, the size budget per component, and why zero dependencies held up.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/security-headers-measured.html">Security headers, measured: what production sites miss most</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>8 min read</span></p>
+            <p class="topic-summary">What each header buys, the failures that show up most, a safe Content-Security-Policy rollout, and a header gate in CI.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/vitalscheck-performance-budgets.html">Performance budgets in CI with headless Chromium</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>9 min read</span></p>
+            <p class="topic-summary">Measuring LCP, CLS, TTFB, transfer size, and request count in headless Chromium, choosing budgets that do not flake, and gating them in CI.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/api-contract-drift.html">Catching API contract drift from real browser traffic</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>7 min read</span></p>
+            <p class="topic-summary">Recording real browser traffic with contractcheck and flagging undocumented endpoints, undeclared status codes, and schema drift against OpenAPI.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/design-tokens-that-stay-honest.html">Design tokens that stay honest</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>6 min read</span></p>
+            <p class="topic-summary">Alias resolution, CSS custom property drift, WCAG contrast pairs with alpha compositing, and a token check pipeline in CI.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/localisation-qa.html">Localisation QA before you enter a new market</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>6 min read</span></p>
+            <p class="topic-summary">Missing keys, placeholder mismatches, source key scans, pseudo-localisation for layout tests, and a CI gate with localecheck.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/accessibility-gates.html">Accessibility gates that don't lie: baselines, ignores, and manual checks</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>6 min read</span></p>
+            <p class="topic-summary">A baseline gate that fails only on new violations, honest rule ignores, the twelve checks a11ycheck runs, and the manual pass automation cannot replace.</p>
           </li>
         </ol>
 

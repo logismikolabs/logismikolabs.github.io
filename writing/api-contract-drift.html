@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catching API contract drift from real browser traffic</title>
+  <meta name="description" content="API contract drift between the OpenAPI document and real responses, and how contractcheck records browser traffic and flags undocumented endpoints, undeclared statuses, and schema drift." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/api-contract-drift.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="Catching API contract drift from real browser traffic" />
+  <meta property="og:description" content="How contractcheck records real browser traffic and flags undocumented endpoints, undeclared status codes, and schema drift against an OpenAPI document." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/api-contract-drift.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Web engineering" />
+  <meta property="article:tag" content="openapi" />
+  <meta property="article:tag" content="api testing" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Catching API contract drift from real browser traffic" />
+  <meta name="twitter:description" content="How contractcheck records real browser traffic and flags undocumented endpoints, undeclared status codes, and schema drift against an OpenAPI document." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Catching API contract drift from real browser traffic","description":"How contractcheck records real browser traffic and flags undocumented endpoints, undeclared status codes, and schema drift against an OpenAPI document.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/api-contract-drift.html"},"url":"https://logismikolabs.com/writing/api-contract-drift.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"Web engineering","keywords":"openapi, api testing","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Web Engineering</p>
+        <h1>Catching API contract drift from real browser traffic</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          Every API has two contracts. The first is the OpenAPI document, the thing you publish and point partners at. The second is what the server actually returns on a Tuesday afternoon, including the extra field product added for a launch page, the error body that never matched the schema, and the admin endpoint that is not in the spec because nobody had time to write it down. The gap between the two is contract drift, and it stays invisible until an integration breaks.
+        </p>
+
+        <h2>Why traffic-based checks</h2>
+        <p>There are three common ways to test an API contract. Each has a role.</p>
+        <ul>
+          <li><strong>Hand-written contract tests</strong> encode assumptions about requests. They are precise and valuable, and they only cover the requests someone remembered to write. If the frontend starts calling an endpoint with a new query parameter, the hand-written suite never notices.</li>
+          <li><strong>Schema-first validation in the handler</strong> checks responses as they are produced. Useful, but it requires touching every handler and it cannot compare against what the browser consumes on the other side of a CDN, a gateway, or a BFF.</li>
+          <li><strong>Traffic-based checking</strong> records the requests a browser actually makes while you use the pages that matter, then replays the responses against the spec. It finds the endpoints, statuses, and shapes real users trigger, including ones nobody wrote a fixture for.</li>
+        </ul>
+        <p>It is not a fuzzer and it is not a penetration test; it is a regression gate over the actual surface your product exposes. <a href="../projects/contractcheck/">contractcheck</a> v0.1.0 takes this approach.</p>
+
+        <h2>How contractcheck works</h2>
+        <p>The tool has two commands and two inputs. <code>record</code> opens pages in headless Chromium, captures XHR, fetch, and document responses whose content type includes JSON, and writes them to a traffic file. You can point it at a stubbed account or a demo tenant in staging and click through the flows you care about. Headers such as an <code>Authorization</code> token can be passed in for flows that need them.</p>
+        <pre><code>contractcheck record https://staging.example.com/checkout \
+  --header "Authorization: Bearer $TOKEN" \
+  --out traffic.json</code></pre>
+        <p>Alternatively, export a HAR 1.2 file from your browser's developer tools. <code>loadTraffic</code> accepts both HAR 1.2 (<code>log.entries</code>) and contractcheck's own <code>{ "version": 1, "entries": [...] }</code> format, and extracts JSON response bodies from either.</p>
+        <p><code>check</code> compares the recorded entries with an OpenAPI 3.x document:</p>
+        <pre><code>contractcheck check \
+  --spec openapi.yaml \
+  --traffic traffic.json \
+  --ignore '^/health$' \
+  --report contractcheck-report.md</code></pre>
+        <p>Exit codes follow the studio convention: <code>1</code> when violations exist, <code>0</code> when the traffic matches the spec, <code>2</code> on usage or file errors. <code>--fail-on warning</code> or <code>--fail-on info</code> tighten the gate if warning-level rules are added later. The command also writes Markdown, and JSON results can be requested for a pipeline.</p>
+
+        <h2>How matching and validation work</h2>
+        <p>The details matter more than the sales pitch, so here is exactly what happens to each recorded entry.</p>
+        <ul>
+          <li><strong>Path normalisation.</strong> The request URL is reduced to its pathname. Query strings and fragments are ignored. Trailing slashes are normalised away. That means <code>?page=2</code> does not create a new endpoint, and query parameters are not validated at all.</li>
+          <li><strong>Template matching.</strong> Every path template in the spec is tested segment by segment against the normalised path. A <code>{param}</code> segment matches any single non-empty segment. Exact templates are preferred over templated ones, and a template with fewer parameters wins against one with more.</li>
+          <li><strong>Status lookup.</strong> The recorded status is looked up as an exact code first, then an <code>NXX</code> range (for example <code>2XX</code>), then <code>default</code>.</li>
+          <li><strong>Schema validation.</strong> When the recorded response body is JSON and the matched response declares a JSON content schema (<code>application/json</code> or the first <code>*json*</code> content type), the body is validated against the schema. <code>validateSchema</code> supports <code>type</code> including arrays of types, <code>nullable</code>, <code>enum</code>, <code>required</code>, <code>properties</code>, <code>additionalProperties: false</code>, <code>items</code>, <code>minLength</code>, <code>maxLength</code>, <code>minimum</code>, <code>maximum</code>, <code>minItems</code>, <code>maxItems</code>, <code>allOf</code>, <code>anyOf</code>, <code>oneOf</code>, and local <code>$ref</code> values (<code>#/components/...</code>, including the <code>~0</code> and <code>~1</code> escapes).</li>
+        </ul>
+        <p>Three rules come out of that: <code>undocumented-endpoint</code>, <code>undocumented-status</code>, and <code>response-schema</code>. Violations are deduplicated by rule, method, path, status, and message, so one bad response shape hit by three page loads shows up once in the report.</p>
+
+        <h2>The drift we see most</h2>
+        <ul>
+          <li><strong>Undocumented endpoints.</strong> The usual suspects are <code>/v1/search</code>, internal helper routes called by the frontend, preview endpoints, and health or debug routes. Some are intentional (the spec is stale) and some are a product decision (the route exists but is unsupported). Either way the report forces the conversation: document it, version it, or stop calling it.</li>
+          <li><strong>Undeclared statuses.</strong> A spec that declares only <code>200</code> for an endpoint that returns <code>400</code>, <code>404</code>, <code>409</code>, or <code>429</code> is a spec that will mislead every client generator built from it. The most common case is error responses with a shared <code>{ "error": { ... } }</code> envelope that exists in the code but not in the document.</li>
+          <li><strong>Schema drift in the happy path.</strong> An endpoint adds a field (harmless unless the spec uses <code>additionalProperties: false</code>), changes a nullable field to a non-nullable one or the reverse, or returns a union type in a field declared as a single type. The tool flags exactly which field and path violated which keyword. If a real server adds fields on purpose, remove <code>additionalProperties: false</code> from the spec instead of teaching the tool to ignore it.</li>
+          <li><strong>Response bodies that are not JSON when expected.</strong> A CDN returning an HTML error page for an API call often shows up as <code>response-schema</code> because the body is not valid JSON while a JSON schema is expected. This is a real failure mode, especially around gateway timeouts.</li>
+          <li><strong>Traffic that never reaches the API.</strong> Recorded traffic includes analytics and third-party calls. Filter with <code>--ignore</code> on paths you do not own rather than adding fake entries to your spec.</li>
+        </ul>
+
+        <h2>Fitting it into a workflow</h2>
+        <p>The tool is most useful in three places.</p>
+        <ol>
+          <li><strong>Before merging a spec change.</strong> Keep the recording as a committed fixture (re-record when flows change). A pull request that edits <code>openapi.yaml</code> can run <code>check</code> against the committed traffic in seconds without a staging deploy. This catches tightening a schema that production does not actually satisfy.</li>
+          <li><strong>After a release against staging.</strong> Re-record traffic against staging after deployment and check it against the spec. This is the drift detector.</li>
+          <li><strong>In the review of a feature.</strong> A feature that needs a new endpoint should land with the spec entry in the same pull request. Running the recorder once against the staging preview, then checking, makes a missing spec entry visible in review instead of six months later.</li>
+        </ol>
+        <pre><code>- name: API contract check
+  run: |
+    npx --yes @logismikolabs/contractcheck check \
+      --spec openapi.yaml \
+      --traffic fixtures/traffic.json \
+      --ignore '^/health$' \
+      --report contractcheck-report.md</code></pre>
+        <p>The check runs in Node with no browser. Only <code>record</code> needs Playwright's Chromium.</p>
+
+        <h2>Limits, stated plainly</h2>
+        <ul>
+          <li><strong>OpenAPI 3.x only.</strong> Swagger 2.0 documents are rejected with a clear message instead of being partially parsed.</li>
+          <li><strong>Responses only.</strong> Request bodies are recorded but not validated; query parameters are ignored for matching and validation.</li>
+          <li><strong>JSON responses only.</strong> Bodies are validated when the content type includes <code>json</code>, or when the body starts with <code>{</code> or <code>[</code>. XML, form data, and binary responses are checked for endpoint and status only.</li>
+          <li><strong>A schema subset.</strong> <code>format</code>, <code>pattern</code>, <code>multipleOf</code>, discriminators, <code>not</code>, and <code>if</code>/<code>then</code>/<code>else</code> are not evaluated. Unknown keywords are ignored rather than guessed at.</li>
+          <li><strong>Recording is shallow.</strong> <code>record</code> captures XHR, fetch, and document responses whose content type includes <code>json</code>, for the URLs you give it. It does not record WebSocket frames, server-sent events, or request timing. Flows that need clicks are limited to what the given URLs render.</li>
+          <li><strong>No opinion on spec quality.</strong> The tool checks traffic against the spec you give it. It cannot tell you that the spec describes the API the product needs.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>Contract drift is not a security bug or a crash. It is a slow leak in the trust between teams, generated clients, and the running system. Traffic-based checking is the cheapest reliable detector for the surface that already exists, and it pairs naturally with the rest of the release-readiness suite: record once, commit the fixture, gate the spec forever.</p>
+        <p>Tool: <code>@logismikolabs/contractcheck</code> (MIT, Node.js 20+), record from a real browser session or import a HAR file, check against OpenAPI 3.x, with Markdown and JSON reports; source and docs at <a href="https://github.com/logismikolabs/contractcheck">github.com/logismikolabs/contractcheck</a>. There is a composite Action for CI: <code>logismikolabs/contractcheck@v0.1.0</code>.</p>
+
+        <div class="callout">
+          <p><strong>API docs drifting from the API?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a> for a ranked list of API and front-end findings, or see our <a href="../#services">web development services</a> for API design and contract work done with you.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./release-readiness-audit.html">The release-readiness audit we run before launch</a></li>
+        <li><a href="./ci-supply-chain-hardening.html">CI supply chain hardening without slowing the team</a></li>
+        <li><a href="./security-headers-measured.html">Security headers, measured: what production sites miss most</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"Catching API contract drift from real browser traffic","item":"https://logismikolabs.com/writing/api-contract-drift.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

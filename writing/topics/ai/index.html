@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI engineering notes | Logismiko Labs</title>
-  <meta name="description" content="Engineering notes on RAG in production, AI feature evaluation, agent architecture, LLM cost guardrails, and prompt pipelines." />
+  <meta name="description" content="Engineering notes on RAG in production, AI feature evaluation, agent architecture, LLM cost guardrails, prompt pipelines, LLM-as-judge gates, and MCP tool design." />
   <meta name="author" content="Logismiko Labs" />
   <meta name="theme-color" content="#080d17" />
   <link rel="canonical" href="https://logismikolabs.com/writing/topics/ai/" />
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Logismiko Labs" />
   <meta property="og:title" content="AI engineering notes | Logismiko Labs" />
-  <meta property="og:description" content="Engineering notes on RAG in production, AI feature evaluation, agent architecture, LLM cost guardrails, and prompt pipelines." />
+  <meta property="og:description" content="Engineering notes on RAG in production, AI feature evaluation, agent architecture, LLM cost guardrails, prompt pipelines, LLM-as-judge gates, and MCP tool design." />
   <meta property="og:url" content="https://logismikolabs.com/writing/topics/ai/" />
   <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta property="og:image:width" content="1600" />
@@ -21,7 +21,7 @@
   <meta property="og:image:alt" content="Logismiko Labs: measured tools for shipping software" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="AI engineering notes | Logismiko Labs" />
-  <meta name="twitter:description" content="Engineering notes on RAG in production, AI feature evaluation, agent architecture, LLM cost guardrails, and prompt pipelines." />
+  <meta name="twitter:description" content="Engineering notes on RAG in production, AI feature evaluation, agent architecture, LLM cost guardrails, prompt pipelines, LLM-as-judge gates, and MCP tool design." />
   <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
   <meta name="twitter:image:alt" content="Logismiko Labs: measured tools for shipping software" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -79,8 +79,8 @@
         <header class="archive-hero">
           <p class="post-context">Logismiko Labs · Writing · Topic</p>
           <h1>AI engineering</h1>
-          <p class="lede">Retrieval, evaluation, agent architecture, prompt pipelines, and cost guardrails for AI features in production.</p>
-          <p class="archive-meta"><span>5 notes</span></p>
+          <p class="lede">Retrieval, evaluation, agent architecture, prompt pipelines, LLM-as-judge gates, MCP tool design, and cost guardrails for AI features in production.</p>
+          <p class="archive-meta"><span>7 notes</span></p>
         </header>
 
         <ol class="topic-list">
@@ -108,6 +108,16 @@
             <h2><a href="/writing/prompt-pipeline.html">From prototype to prompt pipeline</a></h2>
             <p class="topic-meta"><time datetime="2026-12-23">December 23, 2026</time><span>5 min read</span></p>
             <p class="topic-summary">Versioned templates, golden-set regressions in CI, staged rollouts, and the review loop a production prompt needs.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/tool-design-for-coding-agents.html">Tool design for coding agents: lessons from two MCP servers</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>7 min read</span></p>
+            <p class="topic-summary">Small tools, schema design, error surfaces, boundaries, annotations, offline protocol tests, and npm plus registry distribution from two stdio MCP servers.</p>
+          </li>
+          <li class="topic-item">
+            <h2><a href="/writing/llm-as-judge-gate.html">An LLM-as-judge gate you can actually trust</a></h2>
+            <p class="topic-meta"><time datetime="2026-12-28">December 28, 2026</time><span>8 min read</span></p>
+            <p class="topic-summary">Deterministic checks first, anchored rubrics, calibration and agreement, bias hedges, cost sampling, and wiring the judge into CI with promptcheck.</p>
           </li>
         </ol>
 

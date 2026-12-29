@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CI supply chain hardening without slowing the team</title>
+  <meta name="description" content="GitHub Actions supply chain hardening: pinned actions, least-privilege permissions, script injection, pull_request_target risks, and a gradual ci-audit rollout that does not stall delivery." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/writing/ci-supply-chain-hardening.html" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="Logismiko Labs · Writing" href="/writing/feed.xml" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Logismiko Labs" />
+  <meta property="og:title" content="CI supply chain hardening without slowing the team" />
+  <meta property="og:description" content="GitHub Actions supply chain hardening: pinned actions, least-privilege permissions, script injection, pull_request_target risks, and a gradual ci-audit rollout." />
+  <meta property="og:url" content="https://logismikolabs.com/writing/ci-supply-chain-hardening.html" />
+  <meta property="og:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta property="og:image:width" content="1600" />
+  <meta property="og:image:height" content="900" />
+  <meta property="og:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <meta property="article:published_time" content="2026-12-28" />
+  <meta property="article:modified_time" content="2026-12-28" />
+  <meta property="article:author" content="https://logismikolabs.com/" />
+  <meta property="article:publisher" content="https://logismikolabs.com/" />
+  <meta property="article:section" content="Consulting" />
+  <meta property="article:tag" content="github actions" />
+  <meta property="article:tag" content="supply chain" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:creator" content="@logismikolabs" />
+  <meta name="twitter:site" content="@logismikolabs" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CI supply chain hardening without slowing the team" />
+  <meta name="twitter:description" content="Pinned actions, least-privilege permissions, script injection, pull_request_target risks, and a gradual ci-audit rollout that does not stall delivery." />
+  <meta name="twitter:image" content="https://logismikolabs.com/assets/banner.jpg" />
+  <meta name="twitter:image:alt" content="Logismiko Labs: software studio for AI, web, and mobile" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"CI supply chain hardening without slowing the team","description":"GitHub Actions supply chain hardening: pinned actions, least-privilege permissions, script injection, pull_request_target risks, and a gradual ci-audit rollout.","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/"},"publisher":{"@type":"Organization","name":"Logismiko Labs","url":"https://logismikolabs.com/","logo":{"@type":"ImageObject","url":"https://logismikolabs.com/favicon.svg"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://logismikolabs.com/writing/ci-supply-chain-hardening.html"},"url":"https://logismikolabs.com/writing/ci-supply-chain-hardening.html","image":"https://logismikolabs.com/assets/banner.jpg","articleSection":"Consulting","keywords":"github actions, supply chain","inLanguage":"en-US"}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container container-wide nav">
+      <a class="brand" href="../"><img src="../favicon.svg" alt="" width="26" height="26" /><span>Logismiko Labs</span></a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span><kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn"><span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span><span class="visually-hidden">Toggle navigation menu</span></label>
+      <nav class="nav-links">
+        <a href="../#projects">Work</a><a href="/services/">Services</a><a href="../#process">Process</a><a href="./">Writing</a><a href="/faq/">FAQ</a><a class="nav-cta" href="../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article>
+      <div class="container">
+        <p class="post-context">Consulting</p>
+        <h1>CI supply chain hardening without slowing the team</h1>
+        <p class="meta"><time datetime="2026-12-28">December 28, 2026</time> · Logismiko Labs</p>
+        <p class="lede">
+          A GitHub Actions workflow is executable code that runs with a token, on every pull request, in a repository everyone on the team can edit. Most repositories leave it unexamined for years. This is the threat model, the 18 checks in ci-audit v0.1.0, a rollout order that does not stall delivery, and the limits of static analysis.
+        </p>
+
+        <h2>What actually goes wrong</h2>
+        <p>Four failure modes account for most CI incidents in small and mid-sized teams.</p>
+        <ul>
+          <li><strong>A moving action reference.</strong> <code>uses: some-org/some-action@v2</code> resolves to a mutable tag. Whoever controls the action's repository can point the tag at new code at any time. Pinning a full 40 character commit SHA freezes the code, and Dependabot can open pull requests when a newer commit is available. A tag pin stays a warning rather than a failure in most projects, while a branch ref or a missing <code>@ref</code> is an error.</li>
+          <li><strong>An overprivileged token.</strong> The default <code>GITHUB_TOKEN</code> scope depends on repository settings and org policies, and a workflow without an explicit <code>permissions:</code> block inherits it. <code>permissions: write-all</code> is worse. The correct pattern is a top-level <code>permissions: contents: read</code> and per-job escalations only where a job needs to write, for example <code>pull-requests: write</code> for a comment or <code>packages: write</code> for a publish.</li>
+          <li><strong>Untrusted input interpolated into a shell.</strong> <code>run: echo "${{ github.event.issue.title }}"</code> places attacker-controlled text directly into the shell script. A title containing <code>$(curl ...)</code> executes. The fix is to pass the value through an environment variable (<code>env: TITLE: ${{ github.event.issue.title }}</code> then <code>echo "$TITLE"</code>), where it is data, not code.</li>
+          <li><strong><code>pull_request_target</code> with secrets and a checkout.</strong> <code>pull_request_target</code> runs in the context of the base repository, with repository secrets available, even for forks. If the workflow then checks out the pull request's head and runs <code>npm install</code> or a build, fork code executes with secrets in scope. Mitigate by avoiding untrusted code in the same job, or use <code>pull_request</code> with no secrets plus a separate privileged workflow triggered by <code>workflow_run</code>.</li>
+        </ul>
+        <p>Three more hygiene items matter at the repository settings layer: branch protection on the default branch, required status checks, Dependabot alerts, and secret scanning with push protection. They are one switch each and easy to forget across a growing set of repositories.</p>
+
+        <h2>The 18 rules in ci-audit</h2>
+        <p><a href="../projects/ci-audit/">ci-audit</a> v0.1.0 splits its work into two commands. <code>scan</code> reads a local checkout, parses every workflow under <code>.github/workflows/</code>, and checks repository-level files. <code>audit</code> talks to the GitHub REST API about a named repository and reads its settings. The rules share one severity scale.</p>
+        <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Severity</th><th>Applies to</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><code>unpinned-action</code></td><td>warning / error</td><td>workflow</td><td>Tag ref is a warning; a branch ref or missing ref is an error; a 40 character SHA passes</td></tr>
+            <tr><td><code>missing-permissions</code></td><td>warning</td><td>workflow</td><td>No top-level <code>permissions</code> block</td></tr>
+            <tr><td><code>write-all-permissions</code></td><td>error</td><td>workflow</td><td><code>permissions: write-all</code> grants more than a job usually needs</td></tr>
+            <tr><td><code>missing-timeout</code></td><td>warning</td><td>job</td><td>No <code>timeout-minutes</code>; a hung step can run for hours</td></tr>
+            <tr><td><code>missing-concurrency</code></td><td>info</td><td>workflow</td><td>A <code>push</code> or <code>pull_request</code> workflow with no concurrency group</td></tr>
+            <tr><td><code>script-injection</code></td><td>error</td><td>step</td><td>Untrusted input interpolated into <code>run:</code></td></tr>
+            <tr><td><code>pull-request-target</code></td><td>warning</td><td>workflow</td><td>Uses <code>pull_request_target</code></td></tr>
+            <tr><td><code>invalid-yaml</code></td><td>error</td><td>workflow</td><td>The file does not parse</td></tr>
+            <tr><td><code>missing-ci</code></td><td>info</td><td>repo</td><td>No workflow files</td></tr>
+            <tr><td><code>missing-dependabot</code></td><td>info</td><td>repo</td><td>No <code>.github/dependabot.yml</code></td></tr>
+            <tr><td><code>branch-protection</code></td><td>warning</td><td>repo</td><td>Default branch is not protected</td></tr>
+            <tr><td><code>required-status-checks</code></td><td>warning</td><td>repo</td><td>Branch protection does not require status checks</td></tr>
+            <tr><td><code>required-reviews</code></td><td>info</td><td>repo</td><td>Branch protection does not require reviews</td></tr>
+            <tr><td><code>actions-disabled</code></td><td>warning</td><td>repo</td><td>Actions is disabled on the repository</td></tr>
+            <tr><td><code>workflow-permissions-write</code></td><td>warning</td><td>repo</td><td>Default workflow token permissions are read-write</td></tr>
+            <tr><td><code>dependabot-alerts-disabled</code></td><td>warning</td><td>repo</td><td>Dependabot alerts are disabled</td></tr>
+            <tr><td><code>secret-scanning-disabled</code></td><td>warning</td><td>repo</td><td>Secret scanning is not enabled</td></tr>
+            <tr><td><code>secret-scanning-push-protection</code></td><td>info</td><td>repo</td><td>Push protection is not enabled</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Local scanning is static and conservative. The GitHub audit needs a token with read access to the repositories and settings endpoints. A classic token needs <code>repo</code> for private repositories or <code>public_repo</code> for public ones; a fine-grained token can request Administration read, Actions read, Dependabot alerts read, and Metadata read. Settings endpoints that answer <code>403</code> because of plan or permission limits are reported as notes so an audit completes rather than stopping on the first restricted endpoint.</p>
+
+        <h2>A rollout that does not stall delivery</h2>
+        <p>Turning on eighteen rules at once in fail mode on an active repository produces a red pipeline nobody reads. The rollout that works is three phases.</p>
+        <p><strong>Phase 1: observe.</strong> Run the scan locally and the audit with a token, read the reports, and pick the rules that matter. Fix the errors first: <code>invalid-yaml</code>, <code>script-injection</code>, <code>write-all-permissions</code>. These are genuine bugs and the fixes are small. Commit an explicit <code>permissions: contents: read</code> at the top of every workflow, add <code>timeout-minutes</code> to jobs, and add <code>concurrency</code> groups with <code>cancel-in-progress: true</code> to build workflows.</p>
+        <p><strong>Phase 2: repository switches.</strong> Turn on Dependabot alerts, Dependabot security updates, secret scanning, and push protection in repository settings. Protect the default branch and require status checks and reviews. Switch the default workflow token permission to read-only in the repository's Actions settings. None of these need a pull request, and each closes a category of finding permanently.</p>
+        <p><strong>Phase 3: ratchet.</strong> Add a workflow that fails on error-level findings, then move the threshold to warnings once the backlog is clear. The CLI supports <code>--fail-on error|warning|info</code> for exactly this.</p>
+        <pre><code>- name: CI audit
+  run: npx --yes @logismikolabs/ci-audit scan . --fail-on warning --report ci-audit.md</code></pre>
+        <p>The composite Action packages the same CLI: <code>logismikolabs/ci-audit@v0.1.0</code> with <code>args: scan . --report ci-audit.md</code>. For the settings audit, run <code>ci-audit audit org/repo</code> with a token passed through <code>GITHUB_TOKEN</code> or a <code>--token-env</code> variable name. Keep the audit in a scheduled job rather than on every pull request: settings change rarely, and the audit consumes API rate limit.</p>
+
+        <h2>SHA pinning without a maintenance burden</h2>
+        <p>A 40 character SHA looks unreadable next to <code>@v7</code>, which is why most teams add a comment: <code>uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7</code>. Reading the workflow still tells you which major version you are on, the commit is immutable, and Dependabot's Actions ecosystem can bump both the SHA and the comment when a new release appears. The same pinning logic applies to reusable workflows and to any action you introduce later. The tradeoff worth naming: a pinned SHA does not update itself, so Dependabot or a scheduled update job is part of the strategy, not optional.</p>
+
+        <h2>Limits, stated plainly</h2>
+        <ul>
+          <li><strong>Static checks only.</strong> <code>ci-audit</code> does not execute workflows or inspect action inputs. A pinned SHA is not verified against the action's official repository, so a SHA from a fork passes.</li>
+          <li><strong>The tag warning is policy, not a vulnerability.</strong> Tag refs are common and convenient. The tool reports them as warnings so the choice is deliberate.</li>
+          <li><strong>Script injection matching is pattern based.</strong> It knows the well-known untrusted GitHub context paths; it cannot follow values that moved into environment variables and were assembled elsewhere.</li>
+          <li><strong>A fixed settings list.</strong> Rulesets, environments, organisation policies, and secret scanning alert counts are not examined. Endpoints that answer <code>403</code> become notes, which is honest but means an audit with a weak token can look cleaner than the repository is.</li>
+          <li><strong>Local scan scope.</strong> Outside the workflows and Dependabot config, the local scan does not examine other repository configuration.</li>
+        </ul>
+
+        <h2>Where this fits</h2>
+        <p>CI hygiene is one of the few security areas where a small team can reach a strong baseline in a week: explicit permissions, SHA pins, timeouts, safe handling of untrusted input, branch protection, and secret scanning. None of it requires expertise in cryptography, and all of it can be checked automatically afterwards.</p>
+        <p>Tool: <code>@logismikolabs/ci-audit</code> (MIT, one dependency on the YAML parser), local scan and GitHub API audit with terminal, Markdown, and JSON reports; source and docs at <a href="https://github.com/logismikolabs/ci-audit">github.com/logismikolabs/ci-audit</a>. Also available as the Action <code>logismikolabs/ci-audit@v0.1.0</code>.</p>
+
+        <div class="callout">
+          <p><strong>Worried about your CI surface?</strong> Request a free written audit at <a href="../audit/">logismikolabs.com/audit/</a>, or see our <a href="../#services">product engineering consulting</a> for a repository and CI review.</p>
+        </div>
+      </div>
+
+    <aside class="related" aria-label="Keep reading">
+      <h3>Keep reading</h3>
+      <ul>
+        <li><a href="./release-readiness-audit.html">The release-readiness audit we run before launch</a></li>
+        <li><a href="./security-headers-measured.html">Security headers, measured: what production sites miss most</a></li>
+        <li><a href="./api-contract-drift.html">Catching API contract drift from real browser traffic</a></li>
+      </ul>
+      <a class="back-link" href="./">All writing</a>
+    </aside>
+
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://logismikolabs.com/"},{"@type":"ListItem","position":2,"name":"Writing","item":"https://logismikolabs.com/writing/"},{"@type":"ListItem","position":3,"name":"CI supply chain hardening without slowing the team","item":"https://logismikolabs.com/writing/ci-supply-chain-hardening.html"}]}]}</script>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container container-wide footer-row">
+      <div><strong>Logismiko Labs</strong> · Software studio for AI, web, and mobile.</div>
+      <div>
+        <a href="/accessibility/">Accessibility</a> · <a href="https://github.com/logismikolabs">GitHub</a> · <a href="https://www.instagram.com/logismikolabs/">Instagram</a> · <a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a> · <a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){var toggle=document.getElementById('nav-toggle');if(!toggle)return;document.querySelectorAll('.nav-links a').forEach(function(link){link.addEventListener('click',function(){toggle.checked=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&toggle.checked)toggle.checked=false;});})();</script>
+  <script src="./post.js" defer></script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>

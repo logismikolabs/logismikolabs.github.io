@@ -4,11 +4,111 @@
     <title>Logismiko Labs · Writing</title>
     <link>https://logismikolabs.com/writing/</link>
     <description>Engineering notes from Logismiko Labs on mobile budgets, store review, visual QA, AI engineering, and product consulting.</description>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
     <language>en-US</language>
     <managingEditor>logismikolabs@gmail.com (Logismiko Labs)</managingEditor>
     <webMaster>logismikolabs@gmail.com (Logismiko Labs)</webMaster>
     <atom:link href="https://logismikolabs.com/writing/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Security headers, measured: what production sites miss most</title>
+      <link>https://logismikolabs.com/writing/security-headers-measured.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/security-headers-measured.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A security header baseline for web apps: what each header buys, the failures that show up most, a safe Content-Security-Policy rollout, and how to gate headers in CI.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Web engineering</category>
+      <category>security headers</category>
+    </item>
+    <item>
+      <title>Performance budgets in CI with headless Chromium</title>
+      <link>https://logismikolabs.com/writing/vitalscheck-performance-budgets.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/vitalscheck-performance-budgets.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Measure LCP, CLS, TTFB, transfer size, and request count in headless Chromium, set budgets that catch regressions without flaking, and gate performance in CI.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Web engineering</category>
+      <category>performance</category>
+    </item>
+    <item>
+      <title>The release-readiness audit we run before launch</title>
+      <link>https://logismikolabs.com/writing/release-readiness-audit.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/release-readiness-audit.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>The pre-launch audit we run with open-source gates: security headers, performance budgets, accessibility baselines, design tokens, locales, API contracts, visual QA, and the written report that comes back.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Consulting</category>
+      <category>launch</category>
+    </item>
+    <item>
+      <title>Tool design for coding agents: lessons from two MCP servers</title>
+      <link>https://logismikolabs.com/writing/tool-design-for-coding-agents.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/tool-design-for-coding-agents.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Practical lessons from building two stdio MCP servers: small tools, schema design, error surfaces, boundaries, annotations, testing, and npm plus registry distribution.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>AI engineering</category>
+      <category>mcp</category>
+    </item>
+    <item>
+      <title>An LLM-as-judge gate you can actually trust</title>
+      <link>https://logismikolabs.com/writing/llm-as-judge-gate.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/llm-as-judge-gate.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Building a trustworthy LLM-as-judge gate: deterministic checks first, rubric anchors, calibration and agreement, bias hedges, cost sampling, and wiring the judge into CI.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>AI engineering</category>
+      <category>llm evaluation</category>
+    </item>
+    <item>
+      <title>Catching API contract drift from real browser traffic</title>
+      <link>https://logismikolabs.com/writing/api-contract-drift.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/api-contract-drift.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>API contract drift between the OpenAPI document and real responses, and how contractcheck records browser traffic and flags undocumented endpoints, undeclared statuses, and schema drift.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Web engineering</category>
+      <category>openapi</category>
+    </item>
+    <item>
+      <title>CI supply chain hardening without slowing the team</title>
+      <link>https://logismikolabs.com/writing/ci-supply-chain-hardening.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/ci-supply-chain-hardening.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>GitHub Actions supply chain hardening: pinned actions, least-privilege permissions, script injection, pull_request_target risks, and a gradual ci-audit rollout that does not stall delivery.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Consulting</category>
+      <category>github actions</category>
+    </item>
+    <item>
+      <title>Design tokens that stay honest</title>
+      <link>https://logismikolabs.com/writing/design-tokens-that-stay-honest.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/design-tokens-that-stay-honest.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Design token formats, alias resolution, CSS custom property drift, WCAG contrast pairs with alpha compositing, and a token check pipeline in CI with tokencheck and web-design-system.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Web engineering</category>
+      <category>design tokens</category>
+    </item>
+    <item>
+      <title>Localisation QA before you enter a new market</title>
+      <link>https://logismikolabs.com/writing/localisation-qa.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/localisation-qa.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Localisation QA for translation catalogs: missing keys, placeholder mismatches, source key scans, pseudo-localisation for layout tests, and a CI gate with localecheck.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Web engineering</category>
+      <category>localisation</category>
+    </item>
+    <item>
+      <title>Accessibility gates that don't lie: baselines, ignores, and manual checks</title>
+      <link>https://logismikolabs.com/writing/accessibility-gates.html</link>
+      <guid isPermaLink="false">https://logismikolabs.com/writing/accessibility-gates.html</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Accessibility regression gates: the twelve a11ycheck rules, baseline diffing, honest rule ignores, and the manual pass automation cannot replace.</description>
+      <author>logismikolabs@gmail.com (Logismiko Labs)</author>
+      <category>Web engineering</category>
+      <category>accessibility</category>
+    </item>
     <item>
       <title>Over-the-air updates that fit a size budget</title>
       <link>https://logismikolabs.com/writing/ota-updates-that-fit-a-budget.html</link>
