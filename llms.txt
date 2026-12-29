@@ -15,9 +15,13 @@
 - Mobile Application Development: Cross-platform applications (Flutter, Expo/React Native, Capacitor), mobile architecture, API integration, and Google Play / App Store readiness.
 - Product Engineering and Consulting: Architecture and technical strategy, system design, engineering reviews, modernization and scalability, and CI/CD quality improvements.
 
+## Free Site Audit
+
+- Free site audit: https://logismikolabs.com/audit/ (run the studio's open-source checks on any URL and request a written audit with a ranked fix list)
+
 ## Studio Projects & Engineering Experiments
 
-- Studio projects index: https://logismikolabs.com/projects/ (all twelve studio projects with category filters)
+- Studio projects index: https://logismikolabs.com/projects/ (all fifteen studio projects with category filters)
 - mobile-engineering-standards: Measurable production standards for Android and iOS apps (universal budgets, store rules, five stack tracks), with a doctor CLI, agent skill, and GitHub Action. Docs: https://logismikolabs.com/mobile-engineering-standards/ Repository: https://github.com/logismikolabs/mobile-engineering-standards
 - screencap: Playwright-powered TypeScript library and CLI to auto-discover pages (link crawling, sitemap.xml, robots.txt) and capture screenshots across desktop, tablet, and mobile viewports. Docs: https://logismikolabs.com/screencap/ Repository: https://github.com/logismikolabs/screencap
 - screencheck: Automated visual QA and consistency review for web apps, pairing screencap with zero-key local heuristics, baseline pixel diffing, and pluggable Vision LLMs. Docs: https://logismikolabs.com/screencheck/ Repository: https://github.com/logismikolabs/screencheck
@@ -30,6 +34,9 @@
 - ci-audit: GitHub Actions workflow linter and repository hygiene audit through the GitHub API. Docs: https://logismikolabs.github.io/ci-audit/ Page: https://logismikolabs.com/projects/ci-audit/ Repository: https://github.com/logismikolabs/ci-audit
 - localecheck: Translation catalog QA, placeholder checks, source key usage, and pseudo-localisation. Docs: https://logismikolabs.github.io/localecheck/ Page: https://logismikolabs.com/projects/localecheck/ Repository: https://github.com/logismikolabs/localecheck
 - tokencheck: Design-token alias validation, CSS custom property drift, unused tokens, and WCAG contrast pairs. Docs: https://logismikolabs.github.io/tokencheck/ Page: https://logismikolabs.com/projects/tokencheck/ Repository: https://github.com/logismikolabs/tokencheck
+- headerscheck: HTTP security header and cookie hygiene audit: HSTS, CSP, frame isolation, referrer and permissions policy, content-type sniffing, and cookie flags with a zero-dependency CLI and library. Page: https://logismikolabs.com/projects/headerscheck/ Repository: https://github.com/logismikolabs/headerscheck
+- auditkit-mcp: MCP server exposing security header, design token, and translation catalog audits to coding agents over stdio. Page: https://logismikolabs.com/projects/auditkit-mcp/ Repository: https://github.com/logismikolabs/auditkit-mcp
+- vitalscheck: Performance budget gate measuring LCP, CLS, TTFB, transfer size, and request count in headless Chromium. Page: https://logismikolabs.com/projects/vitalscheck/ Repository: https://github.com/logismikolabs/vitalscheck
 
 ## Writing
 
