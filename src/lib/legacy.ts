@@ -1,8 +1,9 @@
 import { readFileSync, readdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 
-const root = fileURLToPath(new URL('../content/legacy/', import.meta.url));
+// Astro bundles prerendered pages into dist/.prerender before running them, so
+// paths are resolved from the project root (the build runs with cwd = repo root).
+const root = join(process.cwd(), 'src', 'content', 'legacy');
 
 export interface LegacyPage {
   title: string;
