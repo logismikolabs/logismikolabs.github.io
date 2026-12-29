@@ -30,7 +30,7 @@ function flattenPostPages() {
           rmSync(join(out, 'writing', slug), { recursive: true, force: true });
           moved += 1;
         }
-        logger.info(`Moved ${moved} post pages to /writing/<slug>.html`);
+        if (logger) logger.info(`Moved ${moved} post pages to /writing/<slug>.html`);
       },
     },
   };
