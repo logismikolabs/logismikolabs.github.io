@@ -1,17 +1,21 @@
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Astro bundles prerendered pages into dist/.prerender before running them, so
 // paths are resolved from the project root (the build runs with cwd = repo root).
-const root = join(process.cwd(), 'src', 'content', 'legacy');
+const contentRoot = join(process.cwd(), 'src', 'content');
+const root = join(contentRoot, 'legacy');
 
-export interface LegacyPage {
+interface LegacyMeta {
   title: string;
   canonical: string;
   metaHtml: string;
   jsonLdHtml: string;
-  mainHtml: string;
   scriptsHtml: string;
+}
+
+export interface LegacyPage extends LegacyMeta {
+  mainHtml: string;
 }
 
 export interface PostEntry {
@@ -46,6 +50,15 @@ function read(rel: string): string {
   return readFileSync(join(root, rel), 'utf8');
 }
 
+let cachedMeta: Record<string, LegacyMeta> | null = null;
+
+function metaMap(): Record<string, LegacyMeta> {
+  if (cachedMeta) return cachedMeta;
+  const file = join(contentRoot, 'legacy-meta.json');
+  cachedMeta = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  return cachedMeta;
+}
+
 export function listPostSlugs(): string[] {
   return readdirSync(join(root, 'writing'))
     .filter((file) => file.endsWith('.html') && file !== 'index.html')
@@ -73,6 +86,10 @@ const SCRIPT_RE = /<script\b[^>]*>[\s\S]*?<\/script>/gi;
 
 export function loadLegacy(rel: string): LegacyPage {
   const html = read(rel);
+  const meta = metaMap()[rel];
+  if (meta) {
+    return { ...meta, mainHtml: html.trim() };
+  }
   const titleMatch = html.match(/<title>([\s\S]*?)<\/title>/i);
   const canonicalMatch = html.match(/<link rel="canonical" href="([^"]+)"\s*\/?>/i);
   const head = (html.match(/<head>([\s\S]*?)<\/head>/i) || ['', ''])[1];
@@ -90,7 +107,7 @@ export function loadLegacy(rel: string): LegacyPage {
     canonical: canonicalMatch ? canonicalMatch[1] : '',
     metaHtml: metas.join('\n  '),
     jsonLdHtml: jsonLd.join('\n  '),
-    mainHtml: mainMatch ? mainMatch[1].trim() : '',
+    mainHtml: mainMatch ? mainMatch[1].trim() : html.trim(),
     scriptsHtml: scripts.join('\n  '),
   };
 }
@@ -107,9 +124,12 @@ function metaContents(head: string, attr: string, name: string): string[] {
 }
 
 export function postEntry(slug: string): PostEntry {
-  const html = read(`writing/${slug}.html`);
-  const head = (html.match(/<head>([\s\S]*?)<\/head>/i) || ['', ''])[1];
-  const jsonLdBlocks = head.match(JSONLD_RE) || [];
+  const rel = `writing/${slug}.html`;
+  const html = read(rel);
+  const meta = metaMap()[rel];
+  const head = meta ? meta.metaHtml : (html.match(/<head>([\s\S]*?)<\/head>/i) || ['', ''])[1];
+  const jsonLdSource = meta ? meta.jsonLdHtml : head;
+  const jsonLdBlocks = jsonLdSource.match(JSONLD_RE) || [];
   let headline = '';
   let description = '';
   let published = '';
@@ -124,8 +144,8 @@ export function postEntry(slug: string): PostEntry {
     } catch {
       continue;
     }
-    const nodes = Array.isArray((data as { '@graph'?: unknown[]})?.['@graph'])
-      ? ((data as { '@graph': unknown[] })['@graph'])
+    const nodes = Array.isArray((data as { '@graph'?: unknown[] })?.['@graph'])
+      ? (data as { '@graph': unknown[] })['@graph']
       : [data];
     for (const node of nodes) {
       const item = node as Record<string, unknown>;
@@ -140,6 +160,7 @@ export function postEntry(slug: string): PostEntry {
     }
   }
   const titleTag = html.match(/<title>([\s\S]*?)<\/title>/i);
+  const fallbackTitle = meta ? decodeEntities(meta.title) : titleTag ? decodeEntities(titleTag[1]) : '';
   const metaDescription = metaContent(head, 'name', 'description') || '';
   const timeMatch = html.match(/<time datetime="(\d{4}-\d{2}-\d{2})"/i);
   const publishedDate = published || metaContent(head, 'property', 'article:published_time') || (timeMatch ? timeMatch[1] : '') || '1970-01-01';
@@ -152,7 +173,7 @@ export function postEntry(slug: string): PostEntry {
   const sectionName = section || metaContent(head, 'property', 'article:section') || '';
   return {
     slug,
-    title: headline || (titleTag ? decodeEntities(titleTag[1]).split(' | ')[0].trim() : slug),
+    title: headline || fallbackTitle.split(' | ')[0].trim() || slug,
     description: description || metaDescription,
     published: publishedDate,
     modified: modifiedDate,

@@ -1,0 +1,33 @@
+name: One-off cleanup
+
+on:
+  push:
+    paths:
+      - scripts/strip-legacy.mjs
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - name: Generate package-lock.json
+        run: npm install --no-audit --no-fund
+      - name: Strip legacy pages
+        run: node scripts/strip-legacy.mjs
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json src/content
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git commit -m "Strip legacy pages to body fragments and add the lockfile"
+          git push
