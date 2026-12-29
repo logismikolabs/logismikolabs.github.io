@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>auditkit-mcp | Logismiko Labs</title>
+  <meta name="description" content="MCP server that lets coding agents audit web projects: HTTP security headers and cookies, design tokens and contrast pairs, and translation catalogs over stdio." />
+  <meta name="author" content="Logismiko Labs" />
+  <meta name="theme-color" content="#080d17" />
+  <link rel="canonical" href="https://logismikolabs.com/projects/auditkit-mcp/" />
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://logismikolabs.com/" },
+      { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://logismikolabs.com/#projects" },
+      { "@type": "ListItem", "position": 3, "name": "auditkit-mcp", "item": "https://logismikolabs.com/projects/auditkit-mcp/" }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="../../">
+        <img src="../../favicon.svg" alt="" width="26" height="26" />
+        <span>Logismiko Labs</span>
+      </a>
+      <button type="button" class="qnav-trigger" data-qnav-trigger hidden aria-haspopup="dialog">
+        <svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span class="qnav-label">Search</span>
+        <kbd class="qnav-kbd" aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <input type="checkbox" id="nav-toggle" class="nav-toggle">
+      <label for="nav-toggle" class="nav-toggle-btn">
+        <span class="menu-icon" aria-hidden="true"><span class="menu-icon-middle"></span></span>
+        <span class="visually-hidden">Toggle navigation menu</span>
+      </label>
+      <nav class="nav-links">
+        <a href="../../#projects">Work</a>
+        <a href="/services/">Services</a>
+        <a href="../../#process">Process</a>
+        <a href="../../writing/">Writing</a>
+        <a class="nav-cta" href="../../#contact">Discuss a project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="project-page">
+    <div class="container">
+      <a class="project-back" href="../../#projects"><span aria-hidden="true">←</span> All studio projects</a>
+      <div class="project-hero">
+        <div>
+          <p class="section-label">Agent Tooling · MCP</p>
+          <h1>auditkit-mcp</h1>
+          <p class="project-lede">A stdio Model Context Protocol server that lets coding agents audit security headers and cookies, design tokens and contrast pairs, and translation catalogs themselves, then fix what they find.</p>
+          <div class="project-links">
+            <a class="pill-link primary-link" href="https://github.com/logismikolabs/auditkit-mcp">GitHub <span aria-hidden="true">↗</span></a>
+            <a class="pill-link" href="/projects/headerscheck/">headerscheck <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="work-visual" aria-hidden="true">
+          <svg viewBox="0 0 320 150" focusable="false">
+            <rect x="10" y="14" width="184" height="122" rx="10" fill="#0c1627" stroke="#243044"/>
+            <text x="22" y="32" fill="#93a4bb" font-size="9" font-family="DM Mono, monospace">tools/call</text>
+            <rect x="22" y="42" width="160" height="22" rx="5" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".5"/>
+            <circle cx="34" cy="53" r="3" fill="#2dd4bf"/>
+            <text x="44" y="56" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">check_headers</text>
+            <rect x="22" y="70" width="160" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+            <circle cx="34" cy="81" r="3" fill="#06b6d4"/>
+            <text x="44" y="84" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">check_tokens</text>
+            <rect x="22" y="98" width="160" height="22" rx="5" fill="#101b2e" stroke="#243044"/>
+            <circle cx="34" cy="109" r="3" fill="#06b6d4"/>
+            <text x="44" y="112" fill="#e2e8f0" font-size="9" font-family="DM Mono, monospace">check_locales</text>
+            <text x="206" y="34" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">MCP STDIO</text>
+            <rect x="206" y="44" width="102" height="24" rx="6" fill="#101b2e" stroke="#2dd4bf" stroke-opacity=".5"/>
+            <text x="214" y="60" fill="#5eead4" font-size="10" font-family="DM Mono, monospace">initialize</text>
+            <rect x="206" y="76" width="102" height="24" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="214" y="92" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">tools/list</text>
+            <rect x="206" y="108" width="102" height="24" rx="6" fill="#101b2e" stroke="#243044"/>
+            <text x="214" y="124" fill="#93a4bb" font-size="10" font-family="DM Mono, monospace">json-rpc</text>
+          </svg>
+        </div>
+      </div>
+
+      <ul class="project-summary-list">
+        <li><b>3</b><span>MCP tools</span></li>
+        <li><b>0</b><span>API keys needed</span></li>
+        <li><b>1</b><span>Stdio server</span></li>
+      </ul>
+
+      <section class="project-section">
+        <h2>The problem</h2>
+        <p>Coding agents can change a header, a design token, or a catalog key faster than a person can review, but they rarely check the result against the same standards the team uses. The audit feedback lives in separate CLI tools that an agent does not know how to run or read.</p>
+      </section>
+      <section class="project-section">
+        <h2>The approach</h2>
+        <p>One small stdio MCP server with three tools, each wrapping a sibling Logismiko Labs library, so an agent can call the audit in the same loop as its edits.</p>
+        <ul>
+          <li><code>check_headers</code> wraps <a href="/projects/headerscheck/">headerscheck</a>: fetch a URL and list missing or weak security headers and cookie flags</li>
+          <li><code>check_tokens</code> wraps <a href="/projects/tokencheck/">tokencheck</a>: broken aliases, invalid colours, CSS drift, and contrast pair failures</li>
+          <li><code>check_locales</code> wraps <a href="/projects/localecheck/">localecheck</a>: missing keys, placeholder mismatches, and untranslated strings</li>
+          <li>Concise text results in the MCP tool response; thrown errors come back as <code>isError: true</code> with the message</li>
+          <li>Protocol: initialize with version negotiation, ping, tools/list, and tools/call over newline-delimited JSON-RPC, with no dependencies beyond the wrapped libraries</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Limits</h2>
+        <p>It is a thin wrapper: header checks fetch one URL and follow redirects without auditing each hop, token and locale tools take inline JSON rather than file paths, and browser-based checks stay in <a href="/projects/a11ycheck/">a11ycheck</a> and <a href="/projects/visualqa-mcp/">visualqa-mcp</a>. Messages are handled one at a time.</p>
+      </section>
+      <section class="project-section">
+        <h2>Related notes</h2>
+        <p>Add it to an MCP client with <code>npx -y @logismikolabs/auditkit-mcp</code>, or read <a href="../../writing/ai-agent-architecture.html">the AI agent architecture note</a> for where audits fit in an agent workflow.</p>
+        <div class="project-links">
+          <a class="pill-link primary-link" href="https://github.com/logismikolabs/auditkit-mcp">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="pill-link" href="/audit/">Free site audit <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../../">
+            <img src="../../favicon.svg" alt="" width="26" height="26" />
+            <span>Logismiko Labs</span>
+          </a>
+          <p>Engineering-led software development studio for AI, web, and cross-platform mobile applications.</p>
+          <p><a href="/accessibility/">Accessibility statement</a></p>
+          <p><a href="/audit/">Free site audit</a></p>
+        </div>
+        <div>
+          <h3>Studio Projects</h3>
+          <ul>
+            <li><a href="../mobile-engineering-standards/">Mobile Engineering Standards</a></li>
+            <li><a href="../web-design-system/">Web Design System</a></li>
+            <li><a href="../screencap/">screencap</a></li>
+            <li><a href="../screencheck/">screencheck</a></li>
+            <li><a href="../pngtool/">pngtool</a></li>
+            <li><a href="../promptcheck/">promptcheck</a></li>
+            <li><a href="../a11ycheck/">a11ycheck</a></li>
+            <li><a href="../visualqa-mcp/">visualqa-mcp</a></li>
+            <li><a href="../contractcheck/">contractcheck</a></li>
+            <li><a href="../ci-audit/">ci-audit</a></li>
+            <li><a href="../localecheck/">localecheck</a></li>
+            <li><a href="../tokencheck/">tokencheck</a></li>
+            <li><a href="../headerscheck/">headerscheck</a></li>
+            <li><a href="../auditkit-mcp/">auditkit-mcp</a></li>
+            <li><a href="../vitalscheck/">vitalscheck</a></li>
+            <li><a href="../">All studio projects</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Writing</h3>
+          <ul>
+            <li><a href="../../writing/">All engineering notes</a></li>
+            <li><a href="../../#services">Services</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Connect</h3>
+          <ul>
+            <li><a href="mailto:logismikolabs@gmail.com">logismikolabs@gmail.com</a></li>
+            <li><a href="https://github.com/logismikolabs">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/company/logismikolabs">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Logismiko Labs</span>
+        <span>India (IST) · Remote-first for Indian &amp; international clients</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      var toggle = document.getElementById('nav-toggle');
+      if (!toggle) return;
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () { toggle.checked = false; });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.checked) toggle.checked = false;
+      });
+    })();
+  </script>
+  <script src="/quicknav.js" defer></script>
+</body>
+</html>
