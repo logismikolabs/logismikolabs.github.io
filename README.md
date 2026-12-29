@@ -10,7 +10,7 @@ Website for [Logismiko Labs](https://logismikolabs.com/): project index, brand s
 - `src/lib/legacy.ts`: loads page metadata from `src/content/legacy-meta.json` and page bodies from `src/content/legacy/`, and builds the post metadata used by the RSS feed and sitemap.
 - `src/content/legacy/`: page bodies, one HTML fragment per page at its original path. Each file holds only the markup that goes inside `<main id="main-content">`; the layout renders the head, header, and footer.
 - `src/content/legacy-meta.json`: one entry per page, keyed by its path under `src/content/legacy/`, with `title`, `canonical`, `metaHtml` (meta description, Open Graph, Twitter, robots, article tags), `jsonLdHtml`, and `scriptsHtml` (page-specific inline script, if any).
-- `public/`: static files served as they are: `styles.css`, `quicknav.js`, `home.js` (homepage hero and project brief form), `writing/styles.css`, `writing/post.js`, `assets/`, `favicon.svg`, `robots.txt`, `CNAME`, `site.webmanifest`, `llms.txt`.
+- `public/`: static files served as they are: `styles.css`, `quicknav.js`, `home.js` (homepage hero and project brief form), `writing/styles.css`, `writing/post.js`, `assets/` (banner, project icons, and `assets/writing/<slug>.svg` article illustrations), `favicon.svg`, `robots.txt`, `CNAME`, `site.webmanifest`, `llms.txt`.
 
 Subpath documentation sites (`/screencap/`, `/screencheck/`, `/pngtool/`, `/mobile-engineering-standards/`, `/web-design-system/`) are built and deployed from their own repositories by GitHub Pages workflows; they are not part of this repo.
 

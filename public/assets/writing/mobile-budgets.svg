@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A mobile budget dashboard with delivery size, cold start, battery, and network meters">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="990" cy="120" r="190" fill="#a78bfa" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- dashboard panel -->
+    <rect x="100" y="50" width="1000" height="320" rx="18" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <rect x="132" y="82" width="150" height="12" rx="6" fill="#f8fafc" opacity=".85"/>
+    <text x="1068" y="94" text-anchor="end" fill="#7f90a8" font-size="12">quality gates in CI</text>
+    <!-- gauge 1 -->
+    <g transform="translate(320 250)">
+      <path d="M-110 0a110 110 0 0 1 220 0" fill="none" stroke="#0c1421" stroke-width="20" stroke-linecap="round"/>
+      <path d="M-110 0a110 110 0 0 1 154-89" fill="none" stroke="#2dd4bf" stroke-width="20" stroke-linecap="round"/>
+      <text x="0" y="-20" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">15 / 25 MB</text>
+      <text x="0" y="18" text-anchor="middle" fill="#7f90a8" font-size="12">delivery size</text>
+    </g>
+    <!-- gauge 2 -->
+    <g transform="translate(610 250)">
+      <path d="M-110 0a110 110 0 0 1 220 0" fill="none" stroke="#0c1421" stroke-width="20" stroke-linecap="round"/>
+      <path d="M-110 0a110 110 0 0 1 96-101" fill="none" stroke="#fbbf24" stroke-width="20" stroke-linecap="round"/>
+      <text x="0" y="-20" text-anchor="middle" fill="#f8fafc" font-size="18" font-weight="700">2.5 s</text>
+      <text x="0" y="18" text-anchor="middle" fill="#7f90a8" font-size="12">cold start</text>
+    </g>
+    <!-- gauge 3 bars -->
+    <g transform="translate(830 160)">
+      <text x="0" y="0" fill="#7f90a8" font-size="12">battery wake</text>
+      <rect x="0" y="14" width="200" height="12" rx="6" fill="#0c1421"/>
+      <rect x="0" y="14" width="118" height="12" rx="6" fill="#a78bfa"/>
+      <text x="0" y="64" fill="#7f90a8" font-size="12">data per session</text>
+      <rect x="0" y="78" width="200" height="12" rx="6" fill="#0c1421"/>
+      <rect x="0" y="78" width="86" height="12" rx="6" fill="#60a5fa"/>
+      <text x="0" y="128" fill="#7f90a8" font-size="12">background work</text>
+      <rect x="0" y="142" width="200" height="12" rx="6" fill="#0c1421"/>
+      <rect x="0" y="142" width="142" height="12" rx="6" fill="#fb7185"/>
+    </g>
+  </g>
+</svg>

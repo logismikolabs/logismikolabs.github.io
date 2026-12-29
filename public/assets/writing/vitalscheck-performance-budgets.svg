@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A performance budget dashboard with LCP, CLS, and TTFB gauges and a transfer size bar checked in CI">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="610" cy="250" r="200" fill="#2dd4bf" opacity=".05"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="96" y="60" width="1008" height="300" rx="18" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="128" y="98" fill="#7f90a8" font-size="12">HEADLESS CHROMIUM · ONE LOAD</text>
+    <text x="1072" y="98" text-anchor="end" fill="#2dd4bf" font-size="12">within budget</text>
+    <!-- gauge LCP -->
+    <g transform="translate(266 268)">
+      <path d="M-100 0a100 100 0 0 1 200 0" fill="none" stroke="#0c1421" stroke-width="18" stroke-linecap="round"/>
+      <path d="M-100 0a100 100 0 0 1 152-72" fill="none" stroke="#2dd4bf" stroke-width="18" stroke-linecap="round"/>
+      <text x="0" y="-18" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">LCP</text>
+      <text x="0" y="14" text-anchor="middle" fill="#7f90a8" font-size="11">2.5 s budget</text>
+    </g>
+    <!-- gauge CLS -->
+    <g transform="translate(566 268)">
+      <path d="M-100 0a100 100 0 0 1 200 0" fill="none" stroke="#0c1421" stroke-width="18" stroke-linecap="round"/>
+      <path d="M-100 0a100 100 0 0 1 96-92" fill="none" stroke="#a78bfa" stroke-width="18" stroke-linecap="round"/>
+      <text x="0" y="-18" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">CLS</text>
+      <text x="0" y="14" text-anchor="middle" fill="#7f90a8" font-size="11">0.1 budget</text>
+    </g>
+    <!-- gauge TTFB -->
+    <g transform="translate(866 268)">
+      <path d="M-100 0a100 100 0 0 1 200 0" fill="none" stroke="#0c1421" stroke-width="18" stroke-linecap="round"/>
+      <path d="M-100 0a100 100 0 0 1 60-106" fill="none" stroke="#fbbf24" stroke-width="18" stroke-linecap="round"/>
+      <text x="0" y="-18" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">TTFB</text>
+      <text x="0" y="14" text-anchor="middle" fill="#7f90a8" font-size="11">origin speed</text>
+    </g>
+    <g font-size="12" fill="#abb9ce">
+      <text x="128" y="326">transfer size</text>
+      <rect x="266" y="316" width="480" height="12" rx="6" fill="#0c1421"/>
+      <rect x="266" y="316" width="312" height="12" rx="6" fill="#60a5fa"/>
+      <text x="790" y="326">request count</text>
+      <rect x="928" y="316" width="140" height="12" rx="6" fill="#0c1421"/>
+      <rect x="928" y="316" width="76" height="12" rx="6" fill="#67e8f9"/>
+    </g>
+    <text x="600" y="394" text-anchor="middle" fill="#7f90a8" font-size="12">lab budgets catch regressions in CI; field data decides what matters</text>
+  </g>
+</svg>

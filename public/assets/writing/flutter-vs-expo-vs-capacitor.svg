@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Three stack cards comparing Flutter, Expo, and Capacitor on size, start, and native access">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="210" cy="90" r="190" fill="#2dd4bf" opacity=".06"/>
+  <circle cx="1010" cy="340" r="200" fill="#a78bfa" opacity=".07"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- decision beam -->
+    <rect x="110" y="352" width="980" height="6" rx="3" fill="#243044"/>
+    <rect x="586" y="340" width="28" height="32" rx="5" fill="#2dd4bf"/>
+    <path d="M600 316v24" stroke="#2dd4bf" stroke-width="3"/>
+    <!-- Flutter card -->
+    <rect x="120" y="62" width="286" height="268" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <g transform="translate(162 96)" fill="none" stroke="#2dd4bf" stroke-width="3">
+      <path d="M38 0 76 38 58 56 20 18Z" fill="#2dd4bf" opacity=".9"/>
+      <path d="M38 42 58 62 38 82 20 62Z" fill="#2dd4bf" opacity=".55" stroke="none"/>
+      <path d="M56 60 74 42 92 60 74 78Z" fill="#67e8f9" opacity=".6" stroke="none"/>
+    </g>
+    <text x="268" y="112" fill="#f8fafc" font-size="17" font-weight="700">Flutter</text>
+    <text x="268" y="136" fill="#7f90a8" font-size="12">own render engine</text>
+    <g font-size="12" fill="#abb9ce">
+      <text x="152" y="220">delivery size</text>
+      <rect x="152" y="230" width="220" height="8" rx="4" fill="#0c1421"/>
+      <rect x="152" y="230" width="168" height="8" rx="4" fill="#fb7185"/>
+      <text x="152" y="266">cold start</text>
+      <rect x="152" y="276" width="220" height="8" rx="4" fill="#0c1421"/>
+      <rect x="152" y="276" width="128" height="8" rx="4" fill="#fbbf24"/>
+      <text x="152" y="312">native access</text>
+      <rect x="152" y="322" width="220" height="8" rx="4" fill="#0c1421"/>
+      <rect x="152" y="322" width="196" height="8" rx="4" fill="#2dd4bf"/>
+    </g>
+    <!-- Expo card -->
+    <rect x="457" y="40" width="286" height="290" rx="16" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <g transform="translate(500 78)" fill="none" stroke="#a78bfa" stroke-width="2.5">
+      <circle cx="44" cy="44" r="40"/>
+      <ellipse cx="44" cy="44" rx="44" ry="17" transform="rotate(35 44 44)"/>
+      <ellipse cx="44" cy="44" rx="44" ry="17" transform="rotate(-35 44 44)"/>
+      <circle cx="44" cy="44" r="9" fill="#a78bfa" stroke="none"/>
+    </g>
+    <text x="604" y="108" fill="#f8fafc" font-size="17" font-weight="700">Expo</text>
+    <text x="604" y="132" fill="#7f90a8" font-size="12">React Native tooling</text>
+    <g font-size="12" fill="#abb9ce">
+      <text x="489" y="198">delivery size</text>
+      <rect x="489" y="208" width="222" height="8" rx="4" fill="#0c1421"/>
+      <rect x="489" y="208" width="120" height="8" rx="4" fill="#2dd4bf"/>
+      <text x="489" y="244">cold start</text>
+      <rect x="489" y="254" width="222" height="8" rx="4" fill="#0c1421"/>
+      <rect x="489" y="254" width="132" height="8" rx="4" fill="#fbbf24"/>
+      <text x="489" y="290">native access</text>
+      <rect x="489" y="300" width="222" height="8" rx="4" fill="#0c1421"/>
+      <rect x="489" y="300" width="170" height="8" rx="4" fill="#60a5fa"/>
+    </g>
+    <!-- Capacitor card -->
+    <rect x="794" y="62" width="286" height="268" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <g transform="translate(836 96)" fill="none" stroke="#60a5fa" stroke-width="3">
+      <rect x="8" y="22" width="40" height="40" rx="8"/>
+      <path d="M48 34h18a10 10 0 0 1 10 10v6"/>
+      <path d="M70 54l8 10 8-10"/>
+      <circle cx="28" cy="42" r="4" fill="#60a5fa" stroke="none"/>
+    </g>
+    <text x="942" y="112" fill="#f8fafc" font-size="17" font-weight="700">Capacitor</text>
+    <text x="942" y="136" fill="#7f90a8" font-size="12">web view + native plugins</text>
+    <g font-size="12" fill="#abb9ce">
+      <text x="826" y="220">delivery size</text>
+      <rect x="826" y="230" width="222" height="8" rx="4" fill="#0c1421"/>
+      <rect x="826" y="230" width="96" height="8" rx="4" fill="#2dd4bf"/>
+      <text x="826" y="266">cold start</text>
+      <rect x="826" y="276" width="222" height="8" rx="4" fill="#0c1421"/>
+      <rect x="826" y="276" width="150" height="8" rx="4" fill="#fbbf24"/>
+      <text x="826" y="312">native access</text>
+      <rect x="826" y="322" width="222" height="8" rx="4" fill="#0c1421"/>
+      <rect x="826" y="322" width="184" height="8" rx="4" fill="#2dd4bf"/>
+    </g>
+    <text x="600" y="398" text-anchor="middle" fill="#7f90a8" font-size="12">decision inputs: delivery size · cold start · native access · team skills · store rules</text>
+  </g>
+</svg>

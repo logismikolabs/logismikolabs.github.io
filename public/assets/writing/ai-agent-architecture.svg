@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="An AI agent loop with typed tools, guardrails, an approval gate, and observability">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="600" cy="200" r="220" fill="#a78bfa" opacity=".05"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- model core -->
+    <rect x="480" y="142" width="240" height="136" rx="20" fill="#101827" stroke="#a78bfa" stroke-width="1.5"/>
+    <text x="600" y="192" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">model</text>
+    <text x="600" y="218" text-anchor="middle" fill="#7f90a8" font-size="12">plan · call · observe</text>
+    <rect x="524" y="238" width="152" height="10" rx="5" fill="#0c1421"/>
+    <rect x="524" y="238" width="104" height="10" rx="5" fill="#a78bfa" opacity=".7"/>
+    <!-- tools -->
+    <g>
+      <rect x="112" y="86" width="200" height="72" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="136" y="126" fill="#2dd4bf" font-size="13">read_docs()</text>
+      <rect x="112" y="274" width="200" height="72" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="136" y="304" fill="#2dd4bf" font-size="13">search()</text>
+      <text x="136" y="324" fill="#7f90a8" font-size="11">typed input schema</text>
+    </g>
+    <!-- guardrail gate -->
+    <g>
+      <path d="M398 92v236" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 8"/>
+      <rect x="356" y="168" width="86" height="84" rx="12" fill="#101827" stroke="#fbbf24" stroke-width="1.5"/>
+      <text x="399" y="202" text-anchor="middle" fill="#fbbf24" font-size="11">guard</text>
+      <text x="399" y="222" text-anchor="middle" fill="#fbbf24" font-size="11">rail</text>
+    </g>
+    <!-- approval -->
+    <rect x="790" y="86" width="230" height="86" rx="14" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="814" y="122" fill="#2dd4bf" font-size="13">human approval</text>
+    <text x="814" y="146" fill="#7f90a8" font-size="11">high-impact writes</text>
+    <!-- observability -->
+    <rect x="790" y="262" width="230" height="86" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="814" y="298" fill="#60a5fa" font-size="13">trace + logs</text>
+    <text x="814" y="322" fill="#7f90a8" font-size="11">every step recorded</text>
+    <!-- loop arrows -->
+    <g fill="none" stroke="#243044" stroke-width="3">
+      <path d="M340 122c80-26 96-26 138 8"/>
+      <path d="M340 310c80 26 96 26 138-8"/>
+      <path d="M290 210h166"/>
+      <path d="M720 180c40 0 46-14 66-24"/>
+      <path d="M720 254c40 0 46 20 66 34"/>
+    </g>
+    <g fill="none" stroke="#2dd4bf" stroke-width="2.5">
+      <path d="m466 118 12 12-12 12"/>
+      <path d="m466 290 12 12-12 12"/>
+    </g>
+    <text x="600" y="392" text-anchor="middle" fill="#7f90a8" font-size="12">least privilege · idempotent retries · approval gates</text>
+  </g>
+</svg>

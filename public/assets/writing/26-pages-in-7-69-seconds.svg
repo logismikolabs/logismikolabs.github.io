@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Twenty six page tiles captured by four parallel workers next to a stopwatch reading 7.69 seconds">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="980" cy="110" r="180" fill="#2dd4bf" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="96" y="78" fill="#7f90a8" font-size="12">26 PAGES DISCOVERED</text>
+    <g fill="#1b2536">
+      <rect x="96" y="96" width="56" height="42" rx="6"/><rect x="162" y="96" width="56" height="42" rx="6"/><rect x="228" y="96" width="56" height="42" rx="6"/><rect x="294" y="96" width="56" height="42" rx="6"/><rect x="360" y="96" width="56" height="42" rx="6"/><rect x="426" y="96" width="56" height="42" rx="6"/><rect x="492" y="96" width="56" height="42" rx="6"/>
+      <rect x="96" y="148" width="56" height="42" rx="6"/><rect x="162" y="148" width="56" height="42" rx="6"/><rect x="228" y="148" width="56" height="42" rx="6"/><rect x="294" y="148" width="56" height="42" rx="6"/><rect x="360" y="148" width="56" height="42" rx="6"/><rect x="426" y="148" width="56" height="42" rx="6"/><rect x="492" y="148" width="56" height="42" rx="6"/>
+      <rect x="96" y="200" width="56" height="42" rx="6"/><rect x="162" y="200" width="56" height="42" rx="6"/><rect x="228" y="200" width="56" height="42" rx="6"/><rect x="294" y="200" width="56" height="42" rx="6"/><rect x="360" y="200" width="56" height="42" rx="6"/><rect x="426" y="200" width="56" height="42" rx="6"/><rect x="492" y="200" width="56" height="42" rx="6"/>
+      <rect x="96" y="252" width="56" height="42" rx="6"/><rect x="162" y="252" width="56" height="42" rx="6"/><rect x="228" y="252" width="56" height="42" rx="6"/><rect x="294" y="252" width="56" height="42" rx="6"/><rect x="360" y="252" width="56" height="42" rx="6"/>
+    </g>
+    <g fill="#2dd4bf">
+      <rect x="96" y="96" width="56" height="42" rx="6" opacity=".85"/>
+      <rect x="228" y="148" width="56" height="42" rx="6" opacity=".7"/>
+      <rect x="426" y="200" width="56" height="42" rx="6" opacity=".55"/>
+      <rect x="162" y="252" width="56" height="42" rx="6" opacity=".4"/>
+    </g>
+    <!-- concurrency lanes -->
+    <rect x="620" y="86" width="236" height="228" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="650" y="124" fill="#7f90a8" font-size="12">CONCURRENCY 4</text>
+    <g fill="#0c1421" stroke="#1b2536">
+      <rect x="650" y="144" width="176" height="30" rx="8"/>
+      <rect x="650" y="186" width="176" height="30" rx="8"/>
+      <rect x="650" y="228" width="176" height="30" rx="8"/>
+      <rect x="650" y="270" width="176" height="30" rx="8"/>
+    </g>
+    <g fill="#2dd4bf">
+      <rect x="654" y="148" width="112" height="22" rx="6"/><rect x="654" y="190" width="126" height="22" rx="6"/><rect x="654" y="232" width="96" height="22" rx="6"/><rect x="654" y="274" width="136" height="22" rx="6"/>
+    </g>
+    <!-- stopwatch -->
+    <circle cx="992" cy="200" r="92" fill="#101827" stroke="#243044" stroke-width="12"/>
+    <path d="M992 108a92 92 0 0 1 66 31" fill="none" stroke="#2dd4bf" stroke-width="12" stroke-linecap="round"/>
+    <text x="992" y="196" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700">7.69 s</text>
+    <text x="992" y="222" text-anchor="middle" fill="#7f90a8" font-size="12">26 pages</text>
+    <text x="600" y="386" text-anchor="middle" fill="#7f90a8" font-size="12">discover · capture · multi-viewport sweep</text>
+  </g>
+</svg>

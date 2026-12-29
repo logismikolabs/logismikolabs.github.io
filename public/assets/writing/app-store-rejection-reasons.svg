@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A store submission sheet with rejection reasons checked off beside two store review cards">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="960" cy="80" r="180" fill="#fb7185" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- submission sheet -->
+    <rect x="110" y="52" width="400" height="316" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <rect x="142" y="82" width="150" height="12" rx="6" fill="#f8fafc" opacity=".85"/>
+    <rect x="142" y="106" width="96" height="8" rx="4" fill="#7f90a8" opacity=".5"/>
+    <g font-size="13">
+      <rect x="142" y="138" width="336" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <circle cx="162" cy="155" r="6" fill="#fb7185"/>
+      <text x="182" y="160" fill="#e2e8f0">crashes on launch</text>
+      <rect x="142" y="180" width="336" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <circle cx="162" cy="197" r="6" fill="#fb7185"/>
+      <text x="182" y="202" fill="#e2e8f0">privacy declaration missing</text>
+      <rect x="142" y="222" width="336" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <circle cx="162" cy="239" r="6" fill="#fbbf24"/>
+      <text x="182" y="244" fill="#e2e8f0">payment path outside rules</text>
+      <rect x="142" y="264" width="336" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <circle cx="162" cy="281" r="6" fill="#fbbf24"/>
+      <text x="182" y="286" fill="#e2e8f0">metadata overpromises</text>
+    </g>
+    <text x="142" y="334" fill="#7f90a8" font-size="12">fix each category before submission</text>
+    <!-- arrow -->
+    <path d="M536 210h74" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="m600 198 14 12-14 12" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+    <!-- two store cards -->
+    <rect x="646" y="82" width="200" height="256" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <rect x="682" y="112" width="128" height="70" rx="12" fill="#0c1421" stroke="#243044"/>
+    <circle cx="746" cy="146" r="20" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+    <path d="m737 146 7 7 12-14" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round"/>
+    <text x="746" y="214" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">App Store</text>
+    <text x="746" y="238" text-anchor="middle" fill="#7f90a8" font-size="12">guidelines</text>
+    <rect x="682" y="262" width="128" height="8" rx="4" fill="#0c1421"/>
+    <rect x="682" y="262" width="84" height="8" rx="4" fill="#2dd4bf"/>
+    <rect x="682" y="282" width="128" height="8" rx="4" fill="#0c1421"/>
+    <rect x="682" y="282" width="58" height="8" rx="4" fill="#fbbf24"/>
+    <rect x="866" y="82" width="200" height="256" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <g transform="translate(916 120)" fill="none" stroke="#a78bfa" stroke-width="3">
+      <path d="M0 40c16-24 38-24 50 0-12 24-34 24-50 0Z"/>
+      <path d="M0 40v26M50 40v26"/>
+      <circle cx="44" cy="6" r="5" fill="#a78bfa" stroke="none"/>
+    </g>
+    <text x="966" y="214" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700">Google Play</text>
+    <text x="966" y="238" text-anchor="middle" fill="#7f90a8" font-size="12">policy checks</text>
+    <rect x="902" y="262" width="128" height="8" rx="4" fill="#0c1421"/>
+    <rect x="902" y="262" width="102" height="8" rx="4" fill="#2dd4bf"/>
+    <rect x="902" y="282" width="128" height="8" rx="4" fill="#0c1421"/>
+    <rect x="902" y="282" width="72" height="8" rx="4" fill="#fbbf24"/>
+  </g>
+</svg>

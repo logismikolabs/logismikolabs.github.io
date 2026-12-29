@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A PNG file broken into IHDR and IDAT chunks flowing into a pixel grid and a dHash fingerprint">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="980" cy="120" r="180" fill="#2dd4bf" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- png doc -->
+    <rect x="100" y="84" width="250" height="252" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="130" y="126" fill="#f8fafc" font-size="15" font-weight="700">chart.png</text>
+    <rect x="130" y="148" width="190" height="40" rx="8" fill="#0c1421" stroke="#2dd4bf"/>
+    <text x="146" y="173" fill="#2dd4bf" font-size="13">IHDR</text>
+    <rect x="130" y="200" width="190" height="40" rx="8" fill="#0c1421" stroke="#a78bfa"/>
+    <text x="146" y="225" fill="#a78bfa" font-size="13">IDAT</text>
+    <rect x="130" y="252" width="190" height="40" rx="8" fill="#0c1421" stroke="#243044"/>
+    <text x="146" y="277" fill="#7f90a8" font-size="13">IEND</text>
+    <!-- funnel to pixels -->
+    <path d="M370 170h70l40 60-40 60h-70" fill="none" stroke="#243044" stroke-width="2"/>
+    <g transform="translate(510 148)">
+      <g fill="#1b2b44">
+        <rect width="34" height="34" rx="4"/><rect x="40" width="34" height="34" rx="4"/><rect x="80" width="34" height="34" rx="4"/><rect x="120" width="34" height="34" rx="4"/>
+        <rect y="40" width="34" height="34" rx="4"/><rect x="40" y="40" width="34" height="34" rx="4" fill="#2dd4bf" opacity=".7"/><rect x="80" y="40" width="34" height="34" rx="4"/><rect x="120" y="40" width="34" height="34" rx="4"/>
+        <rect y="80" width="34" height="34" rx="4"/><rect x="40" y="80" width="34" height="34" rx="4"/><rect x="80" y="80" width="34" height="34" rx="4" fill="#a78bfa" opacity=".7"/><rect x="120" y="80" width="34" height="34" rx="4"/>
+        <rect y="120" width="34" height="34" rx="4"/><rect x="40" y="120" width="34" height="34" rx="4"/><rect x="80" y="120" width="34" height="34" rx="4"/><rect x="120" y="120" width="34" height="34" rx="4"/>
+      </g>
+    </g>
+    <!-- dhash fingerprint -->
+    <path d="M712 210h56" stroke="#243044" stroke-width="3"/>
+    <path d="m756 198 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="790" y="84" width="310" height="252" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="820" y="124" fill="#7f90a8" font-size="12">PERCEPTUAL HASH</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" fill="#2dd4bf">
+      <text x="820" y="168">8 x 8 luminance</text>
+      <text x="820" y="200">64 bits</text>
+      <text x="820" y="232">a3f1 · 90c2 · 5b7d · e104</text>
+      <text x="820" y="264">diff = hamming distance</text>
+      <text x="820" y="296">tile: vertical stack</text>
+    </g>
+    <text x="600" y="392" text-anchor="middle" fill="#7f90a8" font-size="12">zero external dependencies · Node.js built-ins only</text>
+  </g>
+</svg>

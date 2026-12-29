@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="An OpenAPI document compared with recorded browser responses, with undocumented endpoints and schema drift highlighted">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="600" cy="120" r="200" fill="#fbbf24" opacity=".05"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- spec -->
+    <rect x="94" y="66" width="380" height="290" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="126" y="104" fill="#7f90a8" font-size="12">OPENAPI DOCUMENT</text>
+    <g font-size="12">
+      <rect x="126" y="122" width="316" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <text x="144" y="144" fill="#e2e8f0">GET /v1/orders → 200</text>
+      <rect x="126" y="166" width="316" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <text x="144" y="188" fill="#e2e8f0">status: 200</text>
+      <rect x="126" y="210" width="316" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <text x="144" y="232" fill="#e2e8f0">schema: id, total, items</text>
+      <rect x="126" y="254" width="316" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <text x="144" y="276" fill="#e2e8f0">not declared: /v1/search</text>
+    </g>
+    <text x="126" y="326" fill="#7f90a8" font-size="12">the contract you publish</text>
+    <!-- drift -->
+    <path d="M486 210h72" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 8"/>
+    <path d="M542 198l14 12-14 12" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <text x="522" y="180" text-anchor="middle" fill="#fbbf24" font-size="12">drift</text>
+    <!-- actual traffic -->
+    <rect x="578" y="66" width="380" height="290" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="610" y="104" fill="#7f90a8" font-size="12">RECORDED BROWSER TRAFFIC</text>
+    <g font-size="12">
+      <rect x="610" y="122" width="316" height="34" rx="8" fill="#0c1421" stroke="#1b2536"/>
+      <text x="628" y="144" fill="#e2e8f0">GET /v1/orders → 200</text>
+      <rect x="610" y="166" width="316" height="34" rx="8" fill="#0c1421" stroke="#fb7185"/>
+      <text x="628" y="188" fill="#fb7185">GET /v1/search → 429</text>
+      <rect x="610" y="210" width="316" height="34" rx="8" fill="#0c1421" stroke="#fbbf24"/>
+      <text x="628" y="232" fill="#fbbf24">new field: promoCode</text>
+      <rect x="610" y="254" width="316" height="34" rx="8" fill="#0c1421" stroke="#fb7185"/>
+      <text x="628" y="276" fill="#fb7185">error body differs</text>
+    </g>
+    <text x="610" y="326" fill="#7f90a8" font-size="12">what the server actually returns</text>
+    <!-- rules chips -->
+    <rect x="988" y="112" width="130" height="44" rx="12" fill="#101827" stroke="#243044"/>
+    <text x="1053" y="139" text-anchor="middle" fill="#2dd4bf" font-size="11">endpoint</text>
+    <rect x="988" y="172" width="130" height="44" rx="12" fill="#101827" stroke="#243044"/>
+    <text x="1053" y="199" text-anchor="middle" fill="#2dd4bf" font-size="11">status</text>
+    <rect x="988" y="232" width="130" height="44" rx="12" fill="#101827" stroke="#243044"/>
+    <text x="1053" y="259" text-anchor="middle" fill="#2dd4bf" font-size="11">schema</text>
+    <text x="600" y="392" text-anchor="middle" fill="#7f90a8" font-size="12">record once · commit the fixture · gate the spec</text>
+  </g>
+</svg>

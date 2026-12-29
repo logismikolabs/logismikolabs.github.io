@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A token spend dashboard with a budget cap, model routing, and a cache">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="920" cy="300" r="180" fill="#fbbf24" opacity=".05"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- dashboard -->
+    <rect x="96" y="70" width="580" height="282" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="128" y="108" fill="#7f90a8" font-size="12">SPEND OVER TIME</text>
+    <polyline points="128,296 208,270 288,282 368,236 448,248 528,196 608,206 644,186" fill="none" stroke="#fbbf24" stroke-width="3"/>
+    <line x1="128" y1="196" x2="644" y2="196" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 6"/>
+    <text x="644" y="180" text-anchor="end" fill="#fb7185" font-size="11">budget cap</text>
+    <line x1="128" y1="320" x2="644" y2="320" stroke="#243044" stroke-width="2"/>
+    <!-- routing -->
+    <rect x="716" y="70" width="390" height="128" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="746" y="106" fill="#7f90a8" font-size="12">ROUTE BY DIFFICULTY</text>
+    <rect x="746" y="126" width="128" height="46" rx="10" fill="#0c1421" stroke="#2dd4bf"/>
+    <text x="810" y="154" text-anchor="middle" fill="#2dd4bf" font-size="12">small model</text>
+    <path d="M882 149h54" stroke="#243044" stroke-width="3"/>
+    <path d="m928 139 12 10-12 10" fill="none" stroke="#243044" stroke-width="2.5"/>
+    <rect x="952" y="126" width="128" height="46" rx="10" fill="#0c1421" stroke="#a78bfa"/>
+    <text x="1016" y="154" text-anchor="middle" fill="#a78bfa" font-size="12">strong model</text>
+    <!-- cache -->
+    <rect x="716" y="222" width="390" height="130" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="746" y="258" fill="#7f90a8" font-size="12">CACHE + TRIM</text>
+    <rect x="746" y="278" width="118" height="52" rx="10" fill="#0c1421" stroke="#60a5fa"/>
+    <text x="805" y="309" text-anchor="middle" fill="#60a5fa" font-size="12">cache hit</text>
+    <rect x="884" y="278" width="118" height="52" rx="10" fill="#0c1421" stroke="#243044"/>
+    <text x="943" y="309" text-anchor="middle" fill="#abb9ce" font-size="11">context</text>
+    <rect x="1022" y="278" width="58" height="52" rx="10" fill="#0c1421" stroke="#243044"/>
+    <text x="1051" y="309" text-anchor="middle" fill="#abb9ce" font-size="11">trim</text>
+  </g>
+</svg>

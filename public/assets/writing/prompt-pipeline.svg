@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A prompt template moving through versioned diffs, regression tests, staged rollout, and rollback">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="300" cy="120" r="180" fill="#a78bfa" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="104" y="96" fill="#7f90a8" font-size="12">VERSIONED TEMPLATE</text>
+    <!-- template card -->
+    <rect x="104" y="116" width="286" height="200" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <rect x="128" y="140" width="66" height="24" rx="12" fill="#2dd4bf" opacity=".2"/>
+    <text x="161" y="157" text-anchor="middle" fill="#2dd4bf" font-size="12">v2</text>
+    <rect x="208" y="148" width="150" height="8" rx="4" fill="#6ee7b7"/>
+    <rect x="128" y="184" width="238" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="128" y="204" width="196" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="128" y="232" width="238" height="8" rx="4" fill="#67e8f9" opacity=".8"/>
+    <rect x="128" y="252" width="168" height="8" rx="4" fill="#cbd5e1"/>
+    <rect x="128" y="280" width="120" height="26" rx="8" fill="#0c1421" stroke="#243044"/>
+    <text x="188" y="297" text-anchor="middle" fill="#abb9ce" font-size="11">template vars</text>
+    <!-- diff -->
+    <path d="M398 210h50" stroke="#243044" stroke-width="3"/>
+    <path d="m438 198 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="460" y="136" width="196" height="160" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="486" y="172" fill="#7f90a8" font-size="12">DIFF</text>
+    <rect x="486" y="188" width="144" height="9" rx="4" fill="#fb7185" opacity=".6"/>
+    <rect x="486" y="210" width="144" height="9" rx="4" fill="#6ee7b7" opacity=".6"/>
+    <rect x="486" y="232" width="104" height="9" rx="4" fill="#6ee7b7" opacity=".4"/>
+    <rect x="486" y="254" width="126" height="9" rx="4" fill="#cbd5e1" opacity=".5"/>
+    <!-- tests -->
+    <path d="M666 210h46" stroke="#243044" stroke-width="3"/>
+    <path d="m702 198 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="724" y="116" width="176" height="200" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="750" y="152" fill="#7f90a8" font-size="12">GOLDEN SET</text>
+    <g fill="#2dd4bf">
+      <circle cx="760" cy="184" r="7"/><circle cx="798" cy="184" r="7"/><circle cx="836" cy="184" r="7"/><circle cx="874" cy="184" r="7" fill="#fbbf24"/>
+      <circle cx="760" cy="218" r="7"/><circle cx="798" cy="218" r="7"/><circle cx="836" cy="218" r="7" fill="#2dd4bf" opacity=".5"/><circle cx="874" cy="218" r="7"/>
+      <circle cx="760" cy="252" r="7"/><circle cx="798" cy="252" r="7"/><circle cx="836" cy="252" r="7"/><circle cx="874" cy="252" r="7"/>
+    </g>
+    <!-- rollout -->
+    <path d="M910 206h46" stroke="#243044" stroke-width="3"/>
+    <path d="m946 194 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="968" y="116" width="150" height="200" rx="14" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="992" y="152" fill="#2dd4bf" font-size="12">ROLLOUT</text>
+    <rect x="992" y="176" width="102" height="12" rx="6" fill="#0c1421"/>
+    <rect x="992" y="176" width="20" height="12" rx="6" fill="#2dd4bf"/>
+    <rect x="992" y="204" width="102" height="12" rx="6" fill="#0c1421"/>
+    <rect x="992" y="204" width="58" height="12" rx="6" fill="#2dd4bf"/>
+    <rect x="992" y="232" width="102" height="12" rx="6" fill="#0c1421"/>
+    <rect x="992" y="232" width="102" height="12" rx="6" fill="#2dd4bf"/>
+    <text x="1043" y="280" text-anchor="middle" fill="#7f90a8" font-size="11">rollback = pin</text>
+    <text x="600" y="384" text-anchor="middle" fill="#7f90a8" font-size="12">every production answer records its prompt version</text>
+  </g>
+</svg>

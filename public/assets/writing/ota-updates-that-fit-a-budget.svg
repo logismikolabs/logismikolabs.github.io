@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A small update bundle travelling over the air to a phone, measured against a payload budget with a rollback path">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="930" cy="110" r="180" fill="#2dd4bf" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- cloud / update source -->
+    <path d="M150 190a56 56 0 0 1 18-106 70 70 0 0 1 132 24 48 48 0 0 1-4 82Z" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="224" y="150" text-anchor="middle" fill="#7f90a8" font-size="12">update channel</text>
+    <rect x="176" y="214" width="96" height="76" rx="12" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="224" y="246" text-anchor="middle" fill="#2dd4bf" font-size="16" font-weight="700">Δ</text>
+    <text x="224" y="268" text-anchor="middle" fill="#abb9ce" font-size="11">bundle delta</text>
+    <!-- over the air waves -->
+    <path d="M420 230c60-50 130 50 190 0s130 50 190 0" fill="none" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="10 10"/>
+    <path d="M420 290c60-40 130 40 190 0s130 40 190 0" fill="none" stroke="#67e8f9" stroke-width="2" opacity=".6" stroke-dasharray="6 10"/>
+    <!-- phone -->
+    <rect x="836" y="46" width="250" height="318" rx="30" fill="#101827" stroke="#243044" stroke-width="2"/>
+    <rect x="866" y="96" width="190" height="112" rx="12" fill="#0c1421" stroke="#1b2536"/>
+    <text x="961" y="146" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">JS bundle</text>
+    <text x="961" y="170" text-anchor="middle" fill="#7f90a8" font-size="11">applied over the air</text>
+    <rect x="866" y="230" width="190" height="12" rx="6" fill="#0c1421"/>
+    <rect x="866" y="230" width="74" height="12" rx="6" fill="#2dd4bf"/>
+    <text x="866" y="268" fill="#7f90a8" font-size="11">payload budget</text>
+    <rect x="866" y="286" width="190" height="12" rx="6" fill="#0c1421"/>
+    <rect x="866" y="286" width="150" height="12" rx="6" fill="#60a5fa"/>
+    <text x="866" y="324" fill="#7f90a8" font-size="11">shipped native shell</text>
+    <!-- rollback path -->
+    <path d="M961 372c-150 34-500 30-720-14" fill="none" stroke="#fb7185" stroke-width="2" stroke-dasharray="6 8"/>
+    <path d="m254 344-16 12 16 12" fill="none" stroke="#fb7185" stroke-width="2"/>
+    <text x="600" y="396" text-anchor="middle" fill="#fb7185" font-size="12">staged rollout with a revert path to the previous update id</text>
+  </g>
+</svg>

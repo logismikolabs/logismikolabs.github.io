@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="An app package broken into its native, asset, font, and bundle layers next to a delivery size budget gauge">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="180" cy="110" r="180" fill="#2dd4bf" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- package layers inside phone outline -->
+    <rect x="120" y="46" width="252" height="328" rx="34" fill="#101827" stroke="#243044" stroke-width="2"/>
+    <rect x="146" y="82" width="200" height="70" rx="10" fill="#8b5cf6" opacity=".85"/>
+    <text x="160" y="122" fill="#f8fafc" font-size="14" font-weight="700">native libs</text>
+    <rect x="146" y="160" width="200" height="56" rx="10" fill="#60a5fa" opacity=".8"/>
+    <text x="160" y="193" fill="#0b1322" font-size="14" font-weight="700">JS bundle</text>
+    <rect x="146" y="224" width="200" height="46" rx="10" fill="#2dd4bf" opacity=".85"/>
+    <text x="160" y="253" fill="#0b1322" font-size="14" font-weight="700">fonts</text>
+    <rect x="146" y="278" width="200" height="42" rx="10" fill="#fbbf24" opacity=".85"/>
+    <text x="160" y="305" fill="#0b1322" font-size="14" font-weight="700">images</text>
+    <rect x="146" y="328" width="200" height="26" rx="8" fill="#fb7185" opacity=".8"/>
+    <text x="160" y="346" fill="#0b1322" font-size="12" font-weight="700">assets, misc</text>
+    <!-- budget ruler -->
+    <rect x="440" y="86" width="660" height="248" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="474" y="128" fill="#7f90a8" font-size="12">DELIVERY SIZE AGAINST BUDGET</text>
+    <line x1="480" y1="224" x2="1064" y2="224" stroke="#243044" stroke-width="14" stroke-linecap="round"/>
+    <line x1="480" y1="224" x2="912" y2="224" stroke="#fb7185" stroke-width="14" stroke-linecap="round"/>
+    <line x1="696" y1="176" x2="696" y2="272" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 5"/>
+    <line x1="840" y1="176" x2="840" y2="272" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="696" y="162" text-anchor="middle" fill="#2dd4bf" font-size="12">15 MB simple</text>
+    <text x="840" y="162" text-anchor="middle" fill="#fbbf24" font-size="12">25 MB medium</text>
+    <circle cx="912" cy="224" r="13" fill="#fb7185"/>
+    <text x="912" y="266" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">total</text>
+    <text x="480" y="306" fill="#7f90a8" font-size="12">what users download is not the same as what you upload</text>
+  </g>
+</svg>

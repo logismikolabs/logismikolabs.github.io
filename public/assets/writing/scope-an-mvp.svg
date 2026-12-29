@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="An MVP scope drawn as one core loop kept inside the boundary while extra features are set aside">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="360" cy="210" r="190" fill="#2dd4bf" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <rect x="94" y="54" width="620" height="316" rx="18" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="126" y="92" fill="#7f90a8" font-size="12">EVERYTHING THE PRODUCT COULD BE</text>
+    <!-- core loop -->
+    <circle cx="330" cy="222" r="118" fill="#0c1421" stroke="#2dd4bf" stroke-width="2"/>
+    <path d="M330 140a82 82 0 0 1 70 124" fill="none" stroke="#2dd4bf" stroke-width="4"/>
+    <path d="m398 252 4 16-16-2" fill="none" stroke="#2dd4bf" stroke-width="3"/>
+    <text x="330" y="212" text-anchor="middle" fill="#f8fafc" font-size="16" font-weight="700">core loop</text>
+    <text x="330" y="238" text-anchor="middle" fill="#7f90a8" font-size="12">one job done well</text>
+    <text x="330" y="260" text-anchor="middle" fill="#2dd4bf" font-size="11">in the written scope</text>
+    <!-- extras set aside -->
+    <g fill="#1b2536" stroke="#243044">
+      <rect x="500" y="122" width="164" height="48" rx="10"/>
+      <rect x="500" y="190" width="164" height="48" rx="10"/>
+      <rect x="500" y="258" width="164" height="48" rx="10"/>
+    </g>
+    <g font-size="12" fill="#7f90a8">
+      <text x="522" y="152">nice to have</text>
+      <text x="522" y="220">non-goal</text>
+      <text x="522" y="288">phase two</text>
+    </g>
+    <!-- scope document -->
+    <path d="M756 210h52" stroke="#243044" stroke-width="3"/>
+    <path d="m798 198 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="826" y="94" width="278" height="230" rx="16" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="856" y="132" fill="#2dd4bf" font-size="12">WRITTEN SCOPE</text>
+    <g font-size="12" fill="#e2e8f0">
+      <circle cx="864" cy="166" r="5" fill="#2dd4bf"/><text x="880" y="170">deliverables</text>
+      <circle cx="864" cy="198" r="5" fill="#2dd4bf"/><text x="880" y="202">quality targets</text>
+      <circle cx="864" cy="230" r="5" fill="#2dd4bf"/><text x="880" y="234">milestones</text>
+      <circle cx="864" cy="262" r="5" fill="#fbbf24"/><text x="880" y="266">exclusions, stated up front</text>
+    </g>
+  </g>
+</svg>

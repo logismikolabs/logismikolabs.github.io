@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="A seed and hash producing the same candlestick chart every time, rendered in 285 milliseconds">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="950" cy="320" r="180" fill="#2dd4bf" opacity=".05"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- seed -->
+    <rect x="96" y="96" width="200" height="140" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="124" y="132" fill="#7f90a8" font-size="12">SEED</text>
+    <text x="124" y="168" fill="#f8fafc" font-size="15" font-weight="700">0x5f3a</text>
+    <text x="124" y="196" fill="#2dd4bf" font-size="12">hash verified</text>
+    <text x="124" y="218" fill="#7f90a8" font-size="11">same seed, same bars</text>
+    <!-- chart -->
+    <path d="M350 210h48" stroke="#243044" stroke-width="3"/>
+    <path d="m388 198 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="418" y="58" width="478" height="304" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="450" y="96" fill="#7f90a8" font-size="12">525,600 ONE-MINUTE BARS · 285 ms</text>
+    <line x1="450" y1="314" x2="864" y2="314" stroke="#243044" stroke-width="2"/>
+    <line x1="450" y1="122" x2="450" y2="314" stroke="#243044" stroke-width="2"/>
+    <g stroke="#2dd4bf" stroke-width="2">
+      <line x1="486" y1="240" x2="486" y2="288"/><rect x="478" y="252" width="16" height="24" rx="3" fill="#2dd4bf"/>
+      <line x1="534" y1="222" x2="534" y2="272"/><rect x="526" y="234" width="16" height="22" rx="3" fill="#2dd4bf"/>
+      <line x1="582" y1="232" x2="582" y2="282"/><rect x="574" y="244" width="16" height="24" rx="3" fill="#fb7185"/>
+      <line x1="630" y1="190" x2="630" y2="248"/><rect x="622" y="200" width="16" height="30" rx="3" fill="#2dd4bf"/>
+      <line x1="678" y1="168" x2="678" y2="222"/><rect x="670" y="180" width="16" height="26" rx="3" fill="#fb7185"/>
+      <line x1="726" y1="150" x2="726" y2="206"/><rect x="718" y="164" width="16" height="24" rx="3" fill="#2dd4bf"/>
+      <line x1="774" y1="170" x2="774" y2="222"/><rect x="766" y="182" width="16" height="22" rx="3" fill="#2dd4bf"/>
+      <line x1="822" y1="138" x2="822" y2="190"/><rect x="814" y="150" width="16" height="24" rx="3" fill="#fb7185"/>
+    </g>
+    <!-- two runs match -->
+    <path d="M910 210h44" stroke="#243044" stroke-width="3"/>
+    <rect x="954" y="96" width="170" height="140" rx="16" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="982" y="134" fill="#2dd4bf" font-size="12">RUN A</text>
+    <text x="982" y="170" fill="#f8fafc" font-size="15" font-weight="700">hash ✓</text>
+    <text x="982" y="200" fill="#7f90a8" font-size="11">identical bytes</text>
+    <rect x="954" y="252" width="170" height="110" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="982" y="288" fill="#7f90a8" font-size="12">RUN B</text>
+    <text x="982" y="322" fill="#2dd4bf" font-size="13">same hash</text>
+    <text x="982" y="344" fill="#7f90a8" font-size="11">reproducible bug</text>
+  </g>
+</svg>

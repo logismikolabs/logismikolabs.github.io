@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { listPostSlugs, loadLegacy } from '../../lib/legacy';
+import { illustrations } from '../../lib/illustrations';
 
 export function getStaticPaths() {
   return listPostSlugs().map((slug) => ({ params: { slug } }));
@@ -8,6 +9,9 @@ export function getStaticPaths() {
 
 const { slug } = Astro.params;
 const page = loadLegacy(`writing/${slug}.html`);
+const alt = (illustrations[slug] ?? '').replace(/"/g, '&quot;');
+const hero = `<figure class="post-hero"><img src="/assets/writing/${slug}.svg" width="1200" height="420" alt="${alt}" loading="lazy" decoding="async" /></figure>`;
+const mainHtml = alt ? page.mainHtml.replace('<p class="lede">', `${hero}\n        <p class="lede">`) : page.mainHtml;
 ---
 
 <BaseLayout
@@ -20,5 +24,5 @@ const page = loadLegacy(`writing/${slug}.html`);
   scriptsHtml={page.scriptsHtml}
   postScript
 >
-  <Fragment set:html={page.mainHtml} />
+  <Fragment set:html={mainHtml} />
 </BaseLayout>

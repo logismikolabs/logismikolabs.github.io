@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="An MCP server exposing three small read-only tools over stdio, each wrapping a sibling audit library">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="930" cy="300" r="180" fill="#2dd4bf" opacity=".05"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- client -->
+    <rect x="96" y="110" width="210" height="196" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="124" y="148" fill="#7f90a8" font-size="12">CODING AGENT</text>
+    <rect x="124" y="168" width="154" height="10" rx="5" fill="#243044"/>
+    <rect x="124" y="190" width="112" height="10" rx="5" fill="#1b2536"/>
+    <rect x="124" y="212" width="136" height="10" rx="5" fill="#1b2536"/>
+    <text x="124" y="278" fill="#7f90a8" font-size="11">stdio JSON-RPC</text>
+    <!-- connection -->
+    <path d="M318 208h72" stroke="#2dd4bf" stroke-width="3" stroke-dasharray="8 8"/>
+    <circle cx="354" cy="208" r="8" fill="#2dd4bf"/>
+    <!-- protocol layer -->
+    <rect x="402" y="70" width="330" height="280" rx="18" fill="#101827" stroke="#2dd4bf" stroke-width="1.5"/>
+    <text x="434" y="110" fill="#2dd4bf" font-size="12">MCP SERVER · THIN WRAPPER</text>
+    <g font-size="12">
+      <rect x="434" y="130" width="266" height="42" rx="10" fill="#0c1421" stroke="#243044"/>
+      <text x="452" y="156" fill="#abb9ce">initialize · protocol versions</text>
+      <rect x="434" y="184" width="266" height="42" rx="10" fill="#0c1421" stroke="#243044"/>
+      <text x="452" y="210" fill="#abb9ce">tools/list · schemas as prompts</text>
+      <rect x="434" y="238" width="266" height="42" rx="10" fill="#0c1421" stroke="#243044"/>
+      <text x="452" y="264" fill="#abb9ce">tools/call · isError results</text>
+    </g>
+    <rect x="434" y="300" width="128" height="28" rx="14" fill="#0c1421" stroke="#6ee7b7"/>
+    <text x="498" y="319" text-anchor="middle" fill="#6ee7b7" font-size="11">readOnlyHint</text>
+    <!-- tools -->
+    <path d="M744 142h54" stroke="#243044" stroke-width="3"/>
+    <path d="M744 210h54" stroke="#243044" stroke-width="3"/>
+    <path d="M744 278h54" stroke="#243044" stroke-width="3"/>
+    <g>
+      <rect x="810" y="106" width="300" height="70" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="834" y="136" fill="#f8fafc" font-size="13">check_headers</text>
+      <text x="834" y="158" fill="#7f90a8" font-size="11">url → findings</text>
+      <rect x="810" y="188" width="300" height="70" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="834" y="218" fill="#f8fafc" font-size="13">check_tokens</text>
+      <text x="834" y="240" fill="#7f90a8" font-size="11">json → aliases, drift, contrast</text>
+      <rect x="810" y="270" width="300" height="70" rx="14" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="834" y="300" fill="#f8fafc" font-size="13">check_locales</text>
+      <text x="834" y="322" fill="#7f90a8" font-size="11">catalogs → missing keys</text>
+    </g>
+  </g>
+</svg>

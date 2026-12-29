@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="An architecture review across system layers with boundary checks and a ranked fix plan">
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="#152238" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="1200" height="420" fill="#0b1322"/>
+  <rect width="1200" height="420" fill="url(#g)"/>
+  <circle cx="280" cy="110" r="180" fill="#2dd4bf" opacity=".06"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <!-- layers -->
+    <g>
+      <rect x="104" y="72" width="430" height="58" rx="12" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="136" y="106" fill="#f8fafc" font-size="13">client apps</text>
+      <rect x="104" y="146" width="430" height="58" rx="12" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="136" y="180" fill="#f8fafc" font-size="13">API boundary · versions · contracts</text>
+      <rect x="104" y="220" width="430" height="58" rx="12" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="136" y="254" fill="#f8fafc" font-size="13">services · queues · retries</text>
+      <rect x="104" y="294" width="430" height="58" rx="12" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+      <text x="136" y="328" fill="#f8fafc" font-size="13">data ownership · migrations</text>
+    </g>
+    <g fill="#2dd4bf">
+      <circle cx="492" cy="101" r="11"/><circle cx="492" cy="175" r="11"/><circle cx="492" cy="249" r="11"/><circle cx="492" cy="323" r="11"/>
+    </g>
+    <g fill="none" stroke="#0b1322" stroke-width="2.5" stroke-linecap="round">
+      <path d="m487 101 4 4 7-8"/><path d="m487 175 4 4 7-8"/><path d="m487 249 4 4 7-8"/><path d="m487 323 4 4 7-8"/>
+    </g>
+    <!-- fix plan -->
+    <path d="M560 210h52" stroke="#243044" stroke-width="3"/>
+    <path d="m602 198 14 12-14 12" fill="none" stroke="#243044" stroke-width="3"/>
+    <rect x="630" y="72" width="474" height="280" rx="16" fill="#101827" stroke="#243044" stroke-width="1.5"/>
+    <text x="662" y="110" fill="#7f90a8" font-size="12">RANKED FIX PLAN</text>
+    <g font-size="13">
+      <rect x="662" y="130" width="410" height="46" rx="10" fill="#0c1421" stroke="#fb7185"/>
+      <text x="682" y="158" fill="#fb7185">1</text><text x="708" y="158" fill="#e2e8f0">boundary leak · highest impact</text>
+      <rect x="662" y="188" width="410" height="46" rx="10" fill="#0c1421" stroke="#fbbf24"/>
+      <text x="682" y="216" fill="#fbbf24">2</text><text x="708" y="216" fill="#e2e8f0">data ownership split</text>
+      <rect x="662" y="246" width="410" height="46" rx="10" fill="#0c1421" stroke="#2dd4bf"/>
+      <text x="682" y="274" fill="#2dd4bf">3</text><text x="708" y="274" fill="#e2e8f0">observability and failure states</text>
+    </g>
+    <text x="662" y="328" fill="#7f90a8" font-size="12">every finding has an owner and an order</text>
+  </g>
+</svg>

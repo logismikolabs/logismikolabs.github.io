@@ -105,6 +105,8 @@ article { padding: 56px 0 72px; }
 h1 { font-size: 2.25rem; line-height: 1.18; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--white); }
 .meta { color: var(--muted); font-size: 0.95rem; margin: 0 0 28px; }
 .lede { font-size: 1.12rem; color: #e2e8f0; margin: 0 0 28px; }
+.post-hero { margin: 0 0 28px; border: 1px solid var(--stroke); border-radius: 16px; overflow: hidden; background: #0b1322; }
+.post-hero img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 420; }
 article h2 { font-size: 1.45rem; letter-spacing: -0.01em; margin: 36px 0 10px; color: var(--white); }
 article p { margin: 0 0 16px; color: var(--muted); }
 article ul, article ol { margin: 0 0 16px; padding-left: 22px; display: grid; gap: 6px; color: var(--muted); }
